@@ -15,6 +15,8 @@ function updateSection(now){
   const v=m.vessels.find(v=>v.id===S.occl);
   if(!v)return;
   caseState.progress=started?Math.max(0,Math.min(1,(now-started)/700)):1;
+  if(S.pciProgress!==caseState.progress)redraw=true;
+  S.pciProgress=caseState.progress;
   if(caseState.progress===1)started=0;
   if(S.withdrawing && caseState.progress>=.4){
     S.withdrawing=false;
@@ -30,6 +32,7 @@ function showStage(index,reset=false){
   S.pci=index;
   S.occl=$("stenWhere").value;
   S.sten=index===3?after:before;
+  place();
   const newBaseline=reset || (prev===3 && index!==3);
   if(newBaseline) {
     // Begin a new comparison with an established lesion. Never carry
@@ -37,8 +40,8 @@ function showStage(index,reset=false){
     stHistory.length=0;
     H.refreshSupply(true);
   } else H.refreshSupply(false);
-  m.syncOccl();
   if(reset){
+    detailView(false);
     camera.tree="all";$("layer").value="all";
     m.view(anatomyViews[S.occl]);
     m.focusPart("");
@@ -69,7 +72,7 @@ $("next").onclick=()=>showStage((caseState.stage+1)%4);
 $("restart").onclick=()=>showStage(0,true);
 $("stenIn").onchange=$("stenWhere").onchange=()=>showStage(0,true);
 $("result").onchange=()=>showStage(caseState.stage);
-$("locate").onclick=()=>{m.focusPart("");m.view(anatomyViews[S.occl]);};
+
 const stHistory=[];
 const leadNames=sim.GRID12.flat();
 function recordST(){

@@ -523,6 +523,35 @@ dialog{max-height:90dvh}
 #metrics strong{white-space:nowrap}
 #status #caption{line-height:1.4}
 #analysis .note{white-space:normal}
+#placement{border-top:1px solid var(--edge);background:#101a25;padding:12px 21px 14px;font-size:13px;color:#cad9e8}
+.posHeader,.ends{justify-content:space-between}
+.posHeader>div,.forkRow{gap:10px}
+#positionText{font-weight:600;color:#6be4cf;margin-left:4px}
+#placement select{height:30px;font-size:13px}
+#placement .menu:after{right:12px}
+#track{position:relative;margin:7px 0 0}
+#track #position{position:relative;background:transparent;--fill:transparent;cursor:ew-resize;height:26px}
+#rail{position:absolute;height:6px;top:10px;left:7px;right:7px;border-radius:4px;background:#354656}
+#rail>i{background:#ffbf65;height:100%;position:absolute;border-radius:4px}
+#ticks b{position:absolute;top:-3px;height:12px;width:2px;background:#d3dfea;box-shadow:0 0 0 1px #111924;transform:translateX(-1px)}
+#ticks b.chosen{height:17px;top:-6px;background:#fff}
+#ticks b.chosen:before{content:"";position:absolute;background:#fff;width:6px;height:6px;transform:rotate(45deg);top:-3px;left:-2px}
+.ends{color:#9cb4c8;font-size:12px}
+#trackTitle{color:#c6d6e5}
+.forkRow{margin-top:9px;min-height:34px}
+.forkRow .menu{width:37%;max-width:230px;flex-shrink:0}
+#forkText{line-height:1.35;color:#aec4d6}
+#forkText strong{color:#ffcb83;font-weight:600}
+#locate[aria-pressed=true]{color:var(--mint);border-color:#45beaf}
+#viewer.big #placement{display:none}
+@media(max-width:600px){
+ #placement{font-size:12px;padding:10px 12px}
+ #placement select{font-size:12px;padding-left:8px;padding-right:24px;text-overflow:ellipsis}
+ .forkRow .menu{width:44%}
+ .posHeader>div,.forkRow{gap:6px}
+ #locate{font-size:12px;padding:0 8px}
+ #trackTitle{font-size:11px}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -557,7 +586,7 @@ dialog{max-height:90dvh}
 <label class="menu" data-icon="cube"><select id="view" aria-label="Camera view">
 <option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="back">Back</option><option value="above">Above</option><option value="below">Below</option><option value="custom" disabled>Custom</option>
 </select></label>
-<select id="layer" hidden><option value="all">Both trees</option></select><button class="menu" id="locate">Locate</button>
+<select id="layer" hidden><option value="all">Both trees</option></select><button class="menu" id="locate" aria-pressed="false">Close-up</button>
 <button id="labels" aria-label="Labels" aria-pressed="true">Labels <i></i></button>
 <button id="expand" data-icon="expand" aria-label="Expand viewer" title="Expand viewer"></button>
 </div>
@@ -566,6 +595,22 @@ dialog{max-height:90dvh}
 <span class="hint row" data-icon="mouse">Drag to rotate <b>·</b> Scroll to zoom</span>
 <div class="row tools"><button id="out" data-icon="minus" aria-label="Zoom out"></button><button id="in" data-icon="plus" aria-label="Zoom in"></button><button id="home" data-icon="home" aria-label="Restore view"></button></div>
 </div>
+</div>
+<div id="placement" role="group" aria-label="Treatment position">
+  <div class="row posHeader">
+    <label for="position">Lesion centre <output id="positionText" for="position"></output></label>
+    <div class="row"><label for="extent">Stent span</label>
+      <div class="menu"><select id="extent"><option value="12">12%</option><option value="30" selected>30%</option><option value="50">50%</option></select></div>
+    </div>
+  </div>
+  <div id="track"><div id="rail"><i></i><div id="ticks"></div></div>
+    <input id="position" type="range" min="0" max="100" step="1" value="74" aria-describedby="trackHelp">
+  </div>
+  <div class="row ends" id="trackHelp"><span>Origin</span><span id="trackTitle"></span><span>End</span></div>
+  <div class="row forkRow">
+    <div class="menu"><select id="fork" aria-label="Track a branch opening"></select></div>
+    <div id="forkText" role="status"></div>
+  </div>
 </div>
 <div id="motion" class="row">
 <button id="animate" aria-label="Pause animation"></button>
@@ -626,9 +671,10 @@ dialog{max-height:90dvh}
 <dialog id="help"><form method="dialog"><button data-icon="close" aria-label="Close guide"></button></form>
 <h2>Stenting the coronary arteries</h2>
 <p>Percutaneous coronary intervention (PCI) can widen a narrowed artery. The balloon expands a mesh tube called a stent. The stent stays behind to help hold the artery open.</p>
-<p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The coloured ring marks it on the moving model. Locate restores its view. Choosing another target or initial narrowing starts a new comparison.</p>
+<p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The gold section marks the lesion. Close-up centres the moving segment. The stent is shown through the vessel wall. Turn the model if a nearer vessel hides part of it. Choosing another target or initial narrowing starts a new comparison.</p>
+<p>Move the lesion and stent together. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
 <p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
-<p>The inflation view holds the heartbeat and ECG. Forward markers stop in the treated segment and its branches. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
+<p>The inflation view holds the heartbeat and ECG. Forward markers stop from the balloon onward. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
 <p>This simplified example assumes a crossable narrowing and an uncomplicated result. It omits access, device sizing, side-branch compromise, clot, tissue injury, poor microvascular reperfusion and late complications. It is for learning the mechanism, not for planning treatment.</p>
 <p>Turn the two arterial trees to see them from inside and out. Pale dots follow forward flow. Vessels farther away look darker. Select a vessel or a name to highlight its course. Use the arrow keys to turn and + or − to zoom.</p>
 <p>The two short open ends mark the origins at the aorta. The right coronary artery (RCA) is rose. The left main usually divides into the red left anterior descending artery (LAD) and the orange circumflex (LCx). The diagonals spread over the front of the left ventricle. Septal branches turn inward between the ventricles.</p>
@@ -1033,7 +1079,7 @@ const makeHeart = () => {
     iL += (target - iL) * (1 - Math.exp(-dt / 2.5));     /* ischaemia builds and fades over a few seconds */
     sd.level = sten >= 100 ? 1 : iL;
   }
-  function affected(){ return S.occl && S.sten > 0 && (transmural() || iL > .03) ? new Set(downstream(S.occl, S.dom)) : new Set(); }
+  function affected(){ return S.occl && S.sten > 0 && (transmural() || iL > .03) ? S.territories || new Set(downstream(S.occl, S.dom)) : new Set(); }
   function affectedSegs(){ const a = affected(), out = new Set(); a.forEach(s => (OWN[s] || []).forEach(n => out.add(n))); return out; }
   function effects(){
     const a = affected(), segs = affectedSegs(), tr = transmural(), L = tr ? 1 : iL;
@@ -1280,9 +1326,8 @@ function createCoronaryModel(node,sim,onSelect){
       const j=Math.min(line.length-2,Math.floor(i/samples)), t=i/samples-j;
       const p=R3D.catmull(line[Math.max(0,j-1)],line[j],line[j+1],line[Math.min(line.length-1,j+2)],t);
       v.rest.set(p,3*i);
-      if(i) v.length+=Math.hypot(p[0]-v.rest[i*3-3],p[1]-v.rest[i*3-2],p[2]-v.rest[i*3-1]);
-      v.distance[i]=v.length;
     }
+    lengths(v,line);
     for(let i=0;i<n;i++) v.radius[i]=(width+(end-width)*v.distance[i]/v.length)*.5;
     vessels.push(v); byId.set(id,v);
     return v;
@@ -1369,14 +1414,18 @@ function createCoronaryModel(node,sim,onSelect){
   }
   function syncOccl(){
     if(dom!==S.dom) return build();
-    blocked=new Set(S.occl && S.sten?sim.downstream(S.occl,S.dom):[]);
+    mapSite();
   }
   function step(dt,real=dt){
     if(cam.spin) cam.yaw+=real*14;
     const supply=Math.min(1,H.supply().ratio);
     for(const v of vessels){
       const vent=v.side==="right" && v.seg!=="pda" && v.seg!=="pl" ? .22:.9;
-      const factor=blocked.has(v.seg)?(S.pci===2 || S.withdrawing || S.sten>=100 ? 0:supply):1;
+      const factor=v.affected?(S.pci===2 || S.withdrawing || S.sten>=100 ? 0:supply):1;
+      if(v.zone==="target"){
+        v.inlet=Math.max(0,S.Pa-vent*S.el*S.Plv)/95;
+        v.inletOffset=((v.inletOffset||0)+v.inlet*.85*dt)%.23;
+      }
       v.flow=Math.max(0,S.Pa-vent*S.el*S.Plv)/95*factor;
       v.offset=(v.offset+v.flow*.85*dt)%.23;
     }
@@ -1395,7 +1444,7 @@ function createCoronaryModel(node,sim,onSelect){
       p[i+2]=.12*u*u+((z-.12*u*u)*c-(x-.21*u*u)*s)*radius;
     }
     if(v.parent) for(let j=0;j<3;j++) p[j]=v.parent.hp[3*v.index+j];
-    xform(p,v.cp,v.sp,v.n,true);
+
   }
 
   const ctx=node.getContext("2d"), tile=document.createElement("canvas"),surface=tile.getContext("2d");
@@ -1447,6 +1496,20 @@ function createCoronaryModel(node,sim,onSelect){
     const l=Math.max(0,Math.floor(x+Math.min(0,dx)-pad)), r=Math.min(W-1,Math.ceil(x+Math.max(0,dx)+pad));
     const top=Math.max(0,Math.floor(y+Math.min(0,dy)-pad)), bot=Math.min(Y-1,Math.ceil(y+Math.max(0,dy)+pad));
     const data=buffer.data;
+    const treated=v.zone==="target" && v.distance[k+1]>=S.site.lo && v.distance[k]<=S.site.hi;
+    const norm=treated?Math.sqrt(inv):0;
+    // Use the bisecting plane at each bend for the axial mesh coordinate.
+    let skew0=0,skew1=0;
+    if(treated){
+      if(k){
+        const ax=v.sp[a]-v.sp[a-2], ay=v.sp[a+1]-v.sp[a-1];
+        skew0=(dx*ay-dy*ax)/(Math.hypot(ax,ay)/norm+dx*ax+dy*ay||1);
+      }
+      if(k<v.n-2){
+        const bx=v.sp[a+4]-v.sp[a+2],by=v.sp[a+5]-v.sp[a+3];
+        skew1=(dx*by-dy*bx)/(Math.hypot(bx,by)/norm+dx*bx+dy*by||1);
+      }
+    }
     for(let j=top;j<=bot;j++) for(let i=l;i<=r;i++){
       const px=i-x,py=j-y, t=clamp((px*dx+py*dy)*inv,0,1);
       const sx=px-dx*t, sy=py-dy*t, rr=start+dr*t, dd=sx*sx+sy*sy;
@@ -1464,12 +1527,26 @@ function createCoronaryModel(node,sim,onSelect){
       const p=4*index;
       zbuf[index]=d;ids[index]=id;
       data[p]=table[3*level];data[p+1]=table[3*level+1];data[p+2]=table[3*level+2];data[p+3]=255*alpha;
+      if(treated){
+        const lateral=(dx*sy-dy*sx)*norm;
+        const u=(px*dx+py*dy)*inv;
+        const a0=u+lateral*norm*skew0,a1=1-u-lateral*norm*skew1;
+        const fraction=a0+a1>.3?clamp(a0/(a0+a1),0,1):t;
+        const along=v.distance[k]+fraction*(v.distance[k+1]-v.distance[k]);
+        implant(data,p,along,lateral/rr,rr,nz);
+      }
     }
   }
   function dots(v,id){
-    if(!cam.flow||v.flow<=0||v.length<.28) return;
+    if(v.zone==="target"){
+      stream(v,id,v.inlet,v.inletOffset,0,S.site.lo);
+      stream(v,id,v.flow,v.offset,S.site.lo,v.length);
+    }else stream(v,id,v.flow,v.offset,0,v.length);
+  }
+  function stream(v,id,flow,offset,from,to){
+    if(!cam.flow||!flow||v.length<.28) return;
     let k=0;
-    for(let s=v.offset;s<v.length;s+=.23){
+    for(let s=offset;s<to;s+=.23){ if(s<from)continue;
       while(k<v.n-2&&v.distance[k+1]<s) k++;
       const t=(s-v.distance[k])/(v.distance[k+1]-v.distance[k]||1),a=k*2;
       const x=v.sp[a]+(v.sp[a+2]-v.sp[a])*t, y=v.sp[a+1]+(v.sp[a+3]-v.sp[a+1])*t;
@@ -1479,36 +1556,90 @@ function createCoronaryModel(node,sim,onSelect){
       ctx.moveTo(x+radius*.31,y);ctx.arc(x,y,radius*.31,0,2*Math.PI);
     }
   }
-  // Project a location marker aligned to the selected artery. The detailed
-  // mesh in the cutaway is schematic, as is the length of this locator.
-  function markLesion(){
-    const v=byId.get(S.occl);
-    if(!v?.visible)return;
-    const k=Math.round(samples*.55),x=v.sp[k*2],y=v.sp[k*2+1];
-    const r=Math.max(7,v.radius[k]*F+2),colour=["#ffce70","#e1edf9","#78cbff","#51f5d4"][S.pci];
-    ctx.save();ctx.translate(x,y);
-    ctx.rotate(Math.atan2(v.sp[k*2+3]-v.sp[k*2-1],v.sp[k*2+2]-v.sp[k*2-2]));
-    ctx.beginPath();ctx.arc(0,0,r+8,0,Math.PI*2);ctx.strokeStyle=colour+"66";ctx.lineWidth=1.5;ctx.stroke();
-    if(S.pci===0){
-      ctx.beginPath();ctx.arc(0,0,r+3,0,Math.PI*2);
-      ctx.fillStyle="#401729";ctx.fill();
-      ctx.strokeStyle=colour;ctx.lineWidth=2;ctx.stroke();
-      ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fillStyle="#ffba58";ctx.fill();
-      ctx.fillStyle="#401729";ctx.beginPath();ctx.arc(0,0,r*(1-S.sten/100),0,Math.PI*2);ctx.fill();
-    }else{
-      const a=S.pci===1?r*.39:r*.93;
-      ctx.fillStyle=S.pci===2?"#338bce":"#492235b8";
-      ctx.fillRect(-r*1.35,-a,r*2.7,a*2);
-      ctx.strokeStyle=colour;ctx.lineWidth=1.4;ctx.strokeRect(-r*1.35,-a,r*2.7,a*2);
-      ctx.beginPath();
-      for(let j=0;j<4;j++){
-        const u=(j-2)*.675*r;
-        ctx.moveTo(u,-a);ctx.lineTo(u+.675*r,a);
-        ctx.moveTo(u,a);ctx.lineTo(u+.675*r,-a);
+  // Use arc length on the relaxed vessel as a material coordinate. Resizing
+  // changes the display samples, never a branch's location on the segment.
+  function lengths(v,line){
+    let last=line[0], k=0;
+    for(let j=0;j<line.length-1;j++){
+      for(let i=1;i<=12;i++){
+        const p=R3D.catmull(line[Math.max(0,j-1)],line[j],line[j+1],line[Math.min(line.length-1,j+2)],i/12);
+        v.length+=Math.hypot(p[0]-last[0],p[1]-last[1],p[2]-last[2]);
+        if(i%(12/samples)===0)v.distance[++k]=v.length;
+        last=p;
       }
-      ctx.strokeStyle="#f1fbff";ctx.lineWidth=1;ctx.stroke();
     }
-    ctx.restore();
+    v.length=v.distance[k];
+  }
+  function mapSite(){
+    const target=byId.get(S.occl);
+    if(!target)return;
+    const start=(S.position-S.extent/2)/100, end=(S.position+S.extent/2)/100;
+    S.site={id:target.id,start,end,lo:start*target.length,hi:end*target.length};
+    const width=target.radius[0]+(target.radius[target.n-1]-target.radius[0])*S.position/100;
+    S.site.turns=clamp(Math.round((S.site.hi-S.site.lo)/(1.45*width)),2,24);
+    blocked.clear();
+    for(const v of vessels){
+      if(v===target)v.zone="target";
+      else if(v.parent===target){
+        v.origin=target.distance[v.index]/target.length;
+        v.zone=v.origin<start?"upstream":v.origin>end?"downstream":"covered";
+      }else v.zone=v.parent?.zone||"other";
+      if(v.parent!==target)v.origin=null;
+      v.affected=v.zone==="target"||v.zone==="covered"||v.zone==="downstream";
+      if(v.affected)blocked.add(v.seg);
+    }
+    S.territories=blocked;
+    dirty=true;
+  }
+  // Shade the inside of the visible vessel at the same depth as its wall.
+  // Axial and circumferential coordinates form two opposed sets of struts.
+  // The host tube's depth and vessel ID tests handle all other crossings.
+  const lerpInk=(a,b,t)=>a+(b-a)*t;
+  function implant(data,p,along,side,rr,nz){
+    const t=(along-S.site.lo)/(S.site.hi-S.site.lo);
+    if(t<0||t>1)return;
+    const stage=S.pci, u=Math.abs(side), end=Math.min(t,1-t);
+    let r,g,b;
+    if(!stage){
+      const lumen=1-S.sten*.01*Math.sin(t*Math.PI)**2;
+      if(u<lumen && end>.035) return;
+      r=255;g=174;b=55;
+    }else{
+      const progress=S.pciProgress??1;
+      if(stage===1 && t>progress)return;
+      const radius=stage===1?.26:stage===2?.26+.74*progress:1;
+      if(u>radius)return;
+      const angle=Math.asin(clamp(side/radius,-1,1))/Math.PI;
+      const turns=S.site.turns;
+      const a=t*turns, b0=angle*(stage===1?2:4);
+      const stripe=Math.min(Math.abs(a+b0-Math.round(a+b0)),Math.abs(a-b0-Math.round(a-b0)));
+      const wire=clamp(.97*ratio/rr,.045,.185);
+      const edge=Math.min(stripe,end*turns/1.6);
+      const steel=clamp(1.45-edge/wire,0,1);
+      const balloon=stage===1||stage===2;
+      r=lerpInk(balloon?60:22,219,steel);
+      g=lerpInk(balloon?155:112,245,steel);
+      b=lerpInk(balloon?236:115,255,steel);
+    }
+    const light=.45+.6*nz;
+    data[p]=r*light;data[p+1]=g*light;data[p+2]=b*light;
+  }
+  const wholeCentre=centre.c;
+  function centreView(){
+    const v=byId.get(S.occl);
+    if(!cam.detail||!v){
+      centre.c=wholeCentre;centre.r=1.48/cam.zoom;
+      return;
+    }
+    // Follow the moving lesion even during rotation. The heart's radius is
+    // independent of the window, so zooming remains centred on the device.
+    const s=(S.site.lo+S.site.hi)/2;
+    let k=0;
+    while(k<v.n-2&&v.distance[k+1]<s)k++;
+    const t=(s-v.distance[k])/(v.distance[k+1]-v.distance[k]);
+    const pos=j=>v.hp[3*k+j]*(1-t)+v.hp[3*k+3+j]*t;
+    centre.c=toChest([pos(0),pos(1),pos(2)]);
+    centre.r=clamp((S.site.hi-S.site.lo)*1.12,.24,1.3)/cam.zoom;
   }
   function callouts(){
     labels.length=0; picks.length=0;
@@ -1517,9 +1648,9 @@ function createCoronaryModel(node,sim,onSelect){
     const limit=narrow?6:9;
     ctx.font=(narrow?"500 11px":"500 14px")+' "Segoe UI",Arial,sans-serif';
     for(let i=0;i<vessels.length;i++){
-      const v=vessels[i],active=selected===v.id;
+      const v=vessels[i],active=selected===v.id||v.id===S.watch;
       if(!v.visible||(!v.label&&!active)) continue;
-      const k=Math.round((v.n-1)*v.at),x=v.sp[2*k],y=v.sp[2*k+1],z=v.cp[3*k+2];
+      const k=v.id===S.watch&&cam.detail?Math.min(samples,v.n-1):Math.round((v.n-1)*v.at),x=v.sp[2*k],y=v.sp[2*k+1],z=v.cp[3*k+2];
       if(y<55||y>h-50||x<6||x>w-6) continue;
       if(!active && zbuf[Math.floor(y*ratio)*W+Math.floor(x*ratio)]>z+.12) continue;
       const a=candidates[i] ||= {};
@@ -1561,13 +1692,14 @@ function createCoronaryModel(node,sim,onSelect){
     dirty=false;
     const sq=clamp((126-S.Vlv)/79,-.7,1.4);
     const kick=S.rhythm==="afib"?0:.09*clamp((S.Pla-6)/6,0,1);
-    centre.r=1.48/cam.zoom;
+    for(const v of vessels)pose(v,sq,kick);
+    centreView();
     F=begin(w,h,centre); scale=F*ratio;
     let x0=W,y0=Y,x1=0,y1=0;
     for(const v of vessels){
       v.visible=cam.tree==="all"||cam.tree===v.side;
       if(!v.visible) continue;
-      pose(v,sq,kick);
+      xform(v.hp,v.cp,v.sp,v.n,true);
       for(let k=0;k<v.n;k++){
         const x=v.sp[2*k]*ratio,y=v.sp[2*k+1]*ratio;
         x0=Math.min(x,x0);x1=Math.max(x,x1);
@@ -1582,7 +1714,7 @@ function createCoronaryModel(node,sim,onSelect){
     for(let i=0;i<vessels.length;i++){
       const v=vessels[i];
       if(!v.visible) continue;
-      const focus=v.id===selected||v.id===hover;
+      const focus=v.id===selected||v.id===hover||v.id===S.watch;
       const table=focus?colours.selected:blocked.has(v.seg)&&S.sten===100?colours.blocked:colours[v.colour];
       for(let j=0;j<v.n-1;j++){
         const light=focus?1.1:clamp(.83+.32*v.cp[3*j+2],.42,1.12)*(selected?.78:1);
@@ -1599,7 +1731,7 @@ function createCoronaryModel(node,sim,onSelect){
     ctx.beginPath();
     for(let i=0;i<vessels.length;i++) if(vessels[i].visible) dots(vessels[i],i+1);
     ctx.fillStyle="#fff6e3d9";ctx.fill();
-    markLesion();callouts();
+    callouts();
   }
   function pick(e){
     const r=node.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -1651,7 +1783,7 @@ function createCoronaryModel(node,sim,onSelect){
     if(d){stop();turn(...d);}
     else if(e.key==="+"||e.key==="=") zoom(1.2);
     else if(e.key==="-") zoom(1/1.2);
-    else if(e.key==="Home")view("front");
+    else if(e.key==="Home")document.querySelector("#home").click();
     else return;
     e.preventDefault();
   });
@@ -1740,7 +1872,7 @@ function branches(){
 function anatomy(){
   S.dom=$("dom").value;
   m.variants($("ramus").checked,$("sa").checked);
-  branches();redraw=true;
+  branches();if(S.occl)reposition();redraw=true;
 }
 // Explanatory longitudinal section. Radii describe a circular lumen at its narrowest point.
 function makeSection(canvas) {
@@ -1780,7 +1912,7 @@ function makeSection(canvas) {
     c.strokeStyle=steel;c.lineWidth=r>12?1.55:1.15;c.stroke();
     c.restore();
   }
-  return ({stage,before,after,progress,phase,markers})=>{
+  return ({stage,before,after,progress,phase,markers,forkX,forkZone,forkName})=>{
     const f=stage===2?progress:stage===3?1:0;
     const removing=stage===3&&progress<1;
     const carried=stage===1||stage===2||removing;
@@ -1818,6 +1950,37 @@ function makeSection(canvas) {
       c.restore();channel(side,radius,outer);c.lineWidth=1.4;c.strokeStyle="#ffc375";c.stroke();
 
     }
+    // One opening, rotated into the plane of this educational section.
+    // Draw its mouth before the mesh so the struts remain visible across it.
+    if(forkX>20 && forkX<460){
+      const x=forkX, h=mid-radius(x), out=mid-outer(x)-16;
+      const paused=(stage===2 || (removing&&progress<.4))&&forkZone!=="upstream";
+      c.save();
+      const depth=Math.max(0,out);
+      c.beginPath();c.moveTo(x-15,0);c.lineTo(x-17,depth+6);
+      c.lineTo(x+17,depth+6);c.lineTo(x+15,0);
+      c.fillStyle="#a3434c";c.fill();
+      c.beginPath();c.moveTo(x-10,0);
+      for(let i=-11;i<=11;i++)c.lineTo(x+i,mid-radius(x+i)+1);
+      c.lineTo(x+10,0);c.closePath();
+      c.fillStyle=paused?"#5d3441":"#922130";c.fill();
+      for(const d of [-1,1])line(x+d*10,0,x+d*11,mid-radius(x+d*11),"#ee946f",1.3);
+      if(!paused&&markers){
+        for(let i=phase*25;i<h-4;i+=25){
+          c.beginPath();c.ellipse(x,h-4-i,2,4,0,0,Math.PI*2);
+          c.fillStyle="#ff9991";c.fill();
+        }
+      }
+      c.font="bold 14px Arial";
+      c.textBaseline="middle";
+      c.textAlign=x>240?"right":"left";
+      const dx=x>240?-1:1;
+      const labelX=x+dx*21;
+      c.strokeStyle="#121a27";c.lineWidth=4;c.lineJoin="round";
+      c.strokeText(forkName,labelX,11,190);
+      c.fillStyle="#e0f9f4";c.fillText(forkName,labelX,11,190);
+      c.restore();
+    }
     if(stage!==2 && !removing && markers){
       for(let i=0;i<24;i++){
         const row=i%3, x=(Math.floor(i/3)*64 + row*23 + phase*64)%512-16, free=radius(x);
@@ -1848,6 +2011,76 @@ function makeSection(canvas) {
     if(stage===3)mesh(240,mid,meshRadius);
   };
 }
+const fork=$("fork"),position=$("position"),extent=$("extent");
+function place(){
+  const span=+extent.value, margin=span/2+1;
+  S.extent=span;
+  S.position=Math.max(margin,Math.min(100-margin,+position.value));
+  position.value=S.position;
+  m.syncOccl();
+  const v=m.vessels.find(v=>v.id===S.occl);
+  const forks=m.vessels.filter(c=>c.parent===v&&!["ladMid","ladDist","rcaDist"].includes(c.id)).sort((a,b)=>a.origin-b.origin);
+  const watch=fork.value;
+  fork.replaceChildren();
+  $("ticks").replaceChildren();
+  for(const branch of forks){
+    const percent=(branch.origin*100).toFixed(1)+"%";
+    fork.add(new Option(branch.name+" · "+percent,branch.id));
+    const tick=document.createElement("b");
+    tick.style.left=branch.origin*100+"%";
+    tick.dataset.id=branch.id;
+    $("ticks").append(tick);
+  }
+  if(forks.some(c=>c.id===watch))fork.value=watch;
+  else if(v.id==="ladProx")fork.value="d1";
+  else if(forks.some(c=>c.zone==="covered"))fork.value=forks.find(c=>c.zone==="covered").id;
+  fork.parentElement.hidden=!forks.length;
+  const band=$("rail").firstElementChild;
+  band.style.left=(S.position-span/2)+"%";
+  band.style.width=span+"%";
+  $("positionText").textContent=S.position+"%";
+  position.setAttribute("aria-valuetext",S.position+"% along "+v.name);
+  $("trackTitle").textContent=v.name+" · "+(S.position-span/2)+"–"+(S.position+span/2)+"%";
+  describeFork();
+}
+function describeFork(){
+  const v=m.vessels.find(v=>v.id===fork.value);
+  for(const b of $("ticks").children)b.classList.toggle("chosen",b.dataset.id===fork.value);
+  S.watch=v?.id;
+  // The cutaway magnifies the treatment interval, with the same longitudinal
+  // scale on either side. An off-screen opening is omitted, never moved.
+  caseState.forkX=v?119+242*(v.origin-S.site.start)/(S.site.end-S.site.start):null;
+  caseState.forkZone=v?.zone;
+  caseState.forkName=v?.label||v?.name;
+  if(!v){
+    $("forkText").textContent="No branch openings on this segment.";
+    return;
+  }
+  const inflation=S.pci===2;
+  const detail={
+    upstream:["Before the stent",inflation?"Forward supply is preserved.":"This opening is clear of the balloon."],
+    covered:["Inside the span",inflation?"The balloon covers this opening.":S.pci===3?"The branch stays open through the mesh.":"The mesh will cross this opening."],
+    downstream:["Beyond the stent",inflation?"Forward supply is interrupted.":"The opening lies beyond the mesh."]
+  }[v.zone];
+  $("forkText").innerHTML="<strong>"+detail[0]+"</strong> · "+detail[1];
+  fork.setAttribute("aria-label","Track branch opening, "+v.name);
+}
+function detailView(on){
+  camera.detail=on;
+  camera.zoom=1;
+  $("locate").setAttribute("aria-pressed",on);
+  $("locate").textContent=on?"Overview":"Close-up";
+  redraw=true;
+}
+$("locate").onclick=()=>detailView(!camera.detail);
+fork.onchange=()=>{describeFork();m.focusPart("");redraw=true;};
+function reposition(){
+  place();
+  stHistory.length=0;
+  H.refreshSupply(true);m.step(0);
+  redraw=true;
+}
+position.oninput=extent.onchange=reposition;
 const section=makeSection($("cut"));
 const stages=[
   ["Narrowed artery","Plaque leaves a small channel for blood. Compare the diameter loss with the much larger loss of open area.","Show delivery →"],
@@ -1865,6 +2098,8 @@ function updateSection(now){
   const v=m.vessels.find(v=>v.id===S.occl);
   if(!v)return;
   caseState.progress=started?Math.max(0,Math.min(1,(now-started)/700)):1;
+  if(S.pciProgress!==caseState.progress)redraw=true;
+  S.pciProgress=caseState.progress;
   if(caseState.progress===1)started=0;
   if(S.withdrawing && caseState.progress>=.4){
     S.withdrawing=false;
@@ -1880,6 +2115,7 @@ function showStage(index,reset=false){
   S.pci=index;
   S.occl=$("stenWhere").value;
   S.sten=index===3?after:before;
+  place();
   const newBaseline=reset || (prev===3 && index!==3);
   if(newBaseline) {
     // Begin a new comparison with an established lesion. Never carry
@@ -1887,8 +2123,8 @@ function showStage(index,reset=false){
     stHistory.length=0;
     H.refreshSupply(true);
   } else H.refreshSupply(false);
-  m.syncOccl();
   if(reset){
+    detailView(false);
     camera.tree="all";$("layer").value="all";
     m.view(anatomyViews[S.occl]);
     m.focusPart("");
@@ -1919,7 +2155,7 @@ $("next").onclick=()=>showStage((caseState.stage+1)%4);
 $("restart").onclick=()=>showStage(0,true);
 $("stenIn").onchange=$("stenWhere").onchange=()=>showStage(0,true);
 $("result").onchange=()=>showStage(caseState.stage);
-$("locate").onclick=()=>{m.focusPart("");m.view(anatomyViews[S.occl]);};
+
 const stHistory=[];
 const leadNames=sim.GRID12.flat();
 function recordST(){
@@ -1964,7 +2200,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("help").open) ex
 $("animate").onclick=()=>play(state.paused);
 $("speed").onchange=e=>state.speed=+e.target.value;
 $("view").onchange=e=>m.view(e.target.value);
-$("home").onclick=()=>m.view("front");
+$("home").onclick=()=>{detailView(false);m.view("front");};
 $("in").onclick=()=>m.zoom(1.2);
 $("out").onclick=()=>m.zoom(1/1.2);
 for(const [id,key] of [["labels","labels"],["dots","flow"]]) $(id).onclick=()=>{

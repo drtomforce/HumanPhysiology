@@ -36,7 +36,7 @@ function makeSection(canvas) {
     c.strokeStyle=steel;c.lineWidth=r>12?1.55:1.15;c.stroke();
     c.restore();
   }
-  return ({stage,before,after,progress,phase,markers})=>{
+  return ({stage,before,after,progress,phase,markers,forkX,forkZone,forkName})=>{
     const f=stage===2?progress:stage===3?1:0;
     const removing=stage===3&&progress<1;
     const carried=stage===1||stage===2||removing;
@@ -73,6 +73,37 @@ function makeSection(canvas) {
       }
       c.restore();channel(side,radius,outer);c.lineWidth=1.4;c.strokeStyle="#ffc375";c.stroke();
 
+    }
+    // One opening, rotated into the plane of this educational section.
+    // Draw its mouth before the mesh so the struts remain visible across it.
+    if(forkX>20 && forkX<460){
+      const x=forkX, h=mid-radius(x), out=mid-outer(x)-16;
+      const paused=(stage===2 || (removing&&progress<.4))&&forkZone!=="upstream";
+      c.save();
+      const depth=Math.max(0,out);
+      c.beginPath();c.moveTo(x-15,0);c.lineTo(x-17,depth+6);
+      c.lineTo(x+17,depth+6);c.lineTo(x+15,0);
+      c.fillStyle="#a3434c";c.fill();
+      c.beginPath();c.moveTo(x-10,0);
+      for(let i=-11;i<=11;i++)c.lineTo(x+i,mid-radius(x+i)+1);
+      c.lineTo(x+10,0);c.closePath();
+      c.fillStyle=paused?"#5d3441":"#922130";c.fill();
+      for(const d of [-1,1])line(x+d*10,0,x+d*11,mid-radius(x+d*11),"#ee946f",1.3);
+      if(!paused&&markers){
+        for(let i=phase*25;i<h-4;i+=25){
+          c.beginPath();c.ellipse(x,h-4-i,2,4,0,0,Math.PI*2);
+          c.fillStyle="#ff9991";c.fill();
+        }
+      }
+      c.font="bold 14px Arial";
+      c.textBaseline="middle";
+      c.textAlign=x>240?"right":"left";
+      const dx=x>240?-1:1;
+      const labelX=x+dx*21;
+      c.strokeStyle="#121a27";c.lineWidth=4;c.lineJoin="round";
+      c.strokeText(forkName,labelX,11,190);
+      c.fillStyle="#e0f9f4";c.fillText(forkName,labelX,11,190);
+      c.restore();
     }
     if(stage!==2 && !removing && markers){
       for(let i=0;i<24;i++){

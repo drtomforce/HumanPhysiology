@@ -39,19 +39,71 @@ s=s[:a]+read('controls.html')+s[b:]
 sub('</main>',extra+'</main>')
 sub('class="note">Last 1.5 s','class="note" id="stageNote">Last 1.5 s')
 sub('<span>Illustrative anatomy · Branch patterns vary between people.</span>','<span id="footerText">Teaching prototype · Illustrative results, schematic devices and compressed time. No patient-specific predictions.</span>')
-between('<label class="menu"><select id="layer"','<button id="labels"', '<select id="layer" hidden><option value="all">Both trees</option></select><button class="menu" id="locate">Locate</button>\n')
+between('<label class="menu"><select id="layer"','<button id="labels"', '<select id="layer" hidden><option value="all">Both trees</option></select><button class="menu" id="locate" aria-pressed="false">Close-up</button>\n')
 sub('<h2>Model guide</h2>', '''<h2>Stenting the coronary arteries</h2>
 <p>Percutaneous coronary intervention (PCI) can widen a narrowed artery. The balloon expands a mesh tube called a stent. The stent stays behind to help hold the artery open.</p>
-<p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The coloured ring marks it on the moving model. Locate restores its view. Choosing another target or initial narrowing starts a new comparison.</p>
+<p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The gold section marks the lesion. Close-up centres the moving segment. The stent is shown through the vessel wall. Turn the model if a nearer vessel hides part of it. Choosing another target or initial narrowing starts a new comparison.</p>
+<p>Move the lesion and stent together. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
 <p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
-<p>The inflation view holds the heartbeat and ECG. Forward markers stop in the treated segment and its branches. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
+<p>The inflation view holds the heartbeat and ECG. Forward markers stop from the balloon onward. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
 <p>This simplified example assumes a crossable narrowing and an uncomplicated result. It omits access, device sizing, side-branch compromise, clot, tissue injury, poor microvascular reperfusion and late complications. It is for learning the mechanism, not for planning treatment.</p>''')
 between('<p>Choose a narrowing and watch all 12 leads.', '<p>Diameters, lengths', '')
 sub('return { S, rec, beat, advance, ecg, stFor,','''// Settle the comparative starting state or update capacity at fixed time.
   return { refreshSupply(settle){ updateSupply(settle?1e3:0); }, S, rec, beat, advance, ecg, stFor,''')
-sub('const factor=blocked.has(v.seg)?S.sten>=100?0:supply:1;', 'const factor=blocked.has(v.seg)?(S.pci===2 || S.withdrawing || S.sten>=100 ? 0:supply):1;')
+sub('<div id="motion" class="row">',read('placement.html')+'<div id="motion" class="row">')
+sub('new Set(downstream(S.occl, S.dom))','S.territories || new Set(downstream(S.occl, S.dom))')
+between('      if(i) v.length+=', '    for(let i=0;i<n;i++) v.radius', '    }\n    lengths(v,line);\n')
+sub('    blocked=new Set(S.occl && S.sten?sim.downstream(S.occl,S.dom):[]);','    mapSite();')
+sub('const factor=blocked.has(v.seg)?S.sten>=100?0:supply:1;', """const factor=v.affected?(S.pci===2 || S.withdrawing || S.sten>=100 ? 0:supply):1;
+      if(v.zone==="target"){
+        v.inlet=Math.max(0,S.Pa-vent*S.el*S.Plv)/95;
+        v.inletOffset=((v.inletOffset||0)+v.inlet*.85*dt)%.23;
+      }""")
+sub('  function dots(v,id){', """  function dots(v,id){
+    if(v.zone==="target"){
+      stream(v,id,v.inlet,v.inletOffset,0,S.site.lo);
+      stream(v,id,v.flow,v.offset,S.site.lo,v.length);
+    }else stream(v,id,v.flow,v.offset,0,v.length);
+  }
+  function stream(v,id,flow,offset,from,to){""")
+sub('if(!cam.flow||v.flow<=0||v.length<.28)', 'if(!cam.flow||!flow||v.length<.28)')
+sub('for(let s=v.offset;s<v.length;s+=.23){', 'for(let s=offset;s<to;s+=.23){ if(s<from)continue;')
 between('  function markLesion(){','  function callouts(){',read('marker.js'))
-between('function lesion(){','function play(on){', read('cutaway.js')+read('stages.js'))
+sub('markLesion();callouts();','callouts();')
+sub('    centre.r=1.48/cam.zoom;\n    F=begin', '    for(const v of vessels)pose(v,sq,kick);\n    centreView();\n    F=begin')
+sub('    xform(p,v.cp,v.sp,v.n,true);','')
+sub('      pose(v,sq,kick);','      xform(v.hp,v.cp,v.sp,v.n,true);')
+sub('const focus=v.id===selected||v.id===hover;', 'const focus=v.id===selected||v.id===hover||v.id===S.watch;')
+sub('active=selected===v.id;', 'active=selected===v.id||v.id===S.watch;')
+sub('const k=Math.round((v.n-1)*v.at),x=', 'const k=v.id===S.watch&&cam.detail?Math.min(samples,v.n-1):Math.round((v.n-1)*v.at),x=')
+sub('else if(e.key==="Home")view("front");', 'else if(e.key==="Home")document.querySelector("#home").click();')
+sub('    const data=buffer.data;',"""    const data=buffer.data;
+    const treated=v.zone==="target" && v.distance[k+1]>=S.site.lo && v.distance[k]<=S.site.hi;
+    const norm=treated?Math.sqrt(inv):0;
+    // Use the bisecting plane at each bend for the axial mesh coordinate.
+    let skew0=0,skew1=0;
+    if(treated){
+      if(k){
+        const ax=v.sp[a]-v.sp[a-2], ay=v.sp[a+1]-v.sp[a-1];
+        skew0=(dx*ay-dy*ax)/(Math.hypot(ax,ay)/norm+dx*ax+dy*ay||1);
+      }
+      if(k<v.n-2){
+        const bx=v.sp[a+4]-v.sp[a+2],by=v.sp[a+5]-v.sp[a+3];
+        skew1=(dx*by-dy*bx)/(Math.hypot(bx,by)/norm+dx*bx+dy*by||1);
+      }
+    }""")
+sub('data[p+3]=255*alpha;',"""data[p+3]=255*alpha;
+      if(treated){
+        const lateral=(dx*sy-dy*sx)*norm;
+        const u=(px*dx+py*dy)*inv;
+        const a0=u+lateral*norm*skew0,a1=1-u-lateral*norm*skew1;
+        const fraction=a0+a1>.3?clamp(a0/(a0+a1),0,1):t;
+        const along=v.distance[k]+fraction*(v.distance[k+1]-v.distance[k]);
+        implant(data,p,along,lateral/rr,rr,nz);
+      }""")
+between('function lesion(){','function play(on){', read('cutaway.js')+read('placement.js')+read('stages.js'))
+sub('  branches();redraw=true;', '  branches();if(S.occl)reposition();redraw=true;')
+sub('$("home").onclick=()=>m.view("front");','$("home").onclick=()=>{detailView(false);m.view("front");};')
 sub('  state.paused=!on;', '  state.paused=!on;\n  on=on&&S.pci!==2;')
 between('$("stenIn").oninput=lesion;', '$("rhythm").onchange=', '')
 between('$("layer").onchange=e=>{', '$("home").onclick', '')

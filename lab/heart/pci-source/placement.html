@@ -1,0 +1,16 @@
+<div id="placement" role="group" aria-label="Treatment position">
+  <div class="row posHeader">
+    <label for="position">Lesion centre <output id="positionText" for="position"></output></label>
+    <div class="row"><label for="extent">Stent span</label>
+      <div class="menu"><select id="extent"><option value="12">12%</option><option value="30" selected>30%</option><option value="50">50%</option></select></div>
+    </div>
+  </div>
+  <div id="track"><div id="rail"><i></i><div id="ticks"></div></div>
+    <input id="position" type="range" min="0" max="100" step="1" value="74" aria-describedby="trackHelp">
+  </div>
+  <div class="row ends" id="trackHelp"><span>Origin</span><span id="trackTitle"></span><span>End</span></div>
+  <div class="row forkRow">
+    <div class="menu"><select id="fork" aria-label="Track a branch opening"></select></div>
+    <div id="forkText" role="status"></div>
+  </div>
+</div>

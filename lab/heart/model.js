@@ -1,7 +1,7 @@
 "use strict";
 function createCoronaryModel({ O, $, esc, Heart, R3D, makeCanvas, smooth, clamp, gauss, lerp, mulb, owner, downstream,
   OCCL_LABEL, ART_VAR, D2R, TH_ANT, TH_POST, VH, U_TOP, angD, segmentAt, shapeR, h2w, w2h,
-  RA_C, LA_C, AO_ROOT, PT_ROOT, OST }){
+  RA_C, LA_C, AO_ROOT, PT_ROOT, OST, trace, leadGrid }){
 const { v3, catmull, rgb, cmix, rgbs, newell, centroid } = R3D;
 /* the coronary tree as curves over the wall. Points are [u, θ] on the surface or { p } fixed in heart coordinates. */
 function vesselDefs(dom){
@@ -9,21 +9,21 @@ function vesselDefs(dom){
   const A = (seg, part, w, pts, o = {}) => V.push({ kind: "a", seg, part, w, pts, ...o });
   const W = (part, w, pts, o = {}) => V.push({ kind: "v", seg: "", part, w, pts, ...o });
   A("lm", "lm", .085, [{ p: OST.lm }, [-.085, 2], [-.06, 16]], { label: "Left main", la: .6 });
-  A("ladProx", "lad", .07, [[-.06, 16], [-.01, 23], [.1, 25], [.22, 25.5]]);
+  A("ladProx", "lad", .07, [[-.06, 16], [-.01, 23], [.12, 25.5], [.22, 25.5]]);
   A("ladMid", "lad", .06, [[.22, 25.5], [.42, 25.5], [.62, 27]], { label: "LAD", la: .5 });
   A("ladDist", "lad", .05, [[.62, 27], [.8, 31], [.93, 48], [.985, 100]]);
   A("d1", "d1", .04, [[.12, 25.5], [.26, 42], [.44, 58], [.64, 70]], { label: "Diagonal", la: .7 });
   A("ladMid", "d1", .032, [[.42, 25.5], [.56, 41], [.74, 54]], { name: "second diagonal" });
-  const lcxEnd = dom === "left" ? [[0, 150], [0, 180], [0, 200]] : dom === "co" ? [[0, 145], [-.002, 168]] : [];
-  A("lcx", "lcx", .065, [[-.06, 16], [-.035, 40], [-.016, 75], [-.01, 112], ...lcxEnd], { label: "Circumflex", la: dom === "right" ? .55 : .3 });
+  const lcxEnd = dom === "left" ? [[0, 150], [-.002, 168], [0, 180], [0, 200]] : dom === "co" ? [[0, 145], [-.002, 168]] : [];
+  A("lcx", "lcx", .065, [[-.06, 16], [-.035, 40], [-.015, 84], [-.01, 112], ...lcxEnd], { label: "Circumflex", la: dom === "right" ? .55 : .3 });
   A("om", "om", .04, [[-.015, 84], [.18, 91], [.42, 97], [.68, 103]], { label: "Marginal", la: .65 });
-  A("rcaProx", "rca", .075, [{ p: OST.rca }, [-.07, -16], [-.03, -45], [-.012, -80]], { label: "RCA", la: .7 });
+  A("rcaProx", "rca", .075, [{ p: OST.rca }, [-.065, -20], [-.055, -30], [-.03, -45], [-.012, -80]], { label: "RCA", la: .7 });
   A("rcaProx", "rca", .03, [[-.065, -20], [.04, -10], [.15, -2]], { name: "conus" });
   A("rcaProx", "rca", .028, [[-.055, -30], { p: [RA_C[0] + .2, RA_C[1] + .42, RA_C[2] + .16] }], { name: "SA nodal" });
-  A("rcaDist", "rca", .068, dom === "left" ? [[-.012, -80], [-.006, -100], [0, -118]] : [[-.012, -80], [-.006, -110], [0, -138], [0, -160]]);
+  A("rcaDist", "rca", .068, dom === "left" ? [[-.012, -80], [-.008, -86], [-.006, -100], [0, -118]] : [[-.012, -80], [-.008, -86], [-.006, -110], [0, -138], [0, -160]]);
   A("rcaDist", "rca", .033, [[-.008, -86], [.25, -82], [.5, -74], [.72, -62]], { name: "acute marginal" });
   A("pda", "pda", .05, dom === "left" ? [[0, 200], [.25, 199.5], [.55, 198], [.82, 190]] : [[0, -160], [.25, -160.5], [.55, -162], [.82, -170]], { label: "PDA", la: .55 });
-  A("pl", "pl", .04, dom === "right" ? [[0, -160], [-.002, -176], [.15, -186], [.38, -194], [.6, -200]] : [[-.004, 168], [.18, 164], [.4, 159], [.62, 155]]);
+  A("pl", "pl", .04, dom === "right" ? [[0, -160], [-.002, -176], [.15, -186], [.38, -194], [.6, -200]] : [[-.002, 168], [.18, 164], [.4, 159], [.62, 155]]);
   W("gcv", .042, [[.84, 41], [.55, 34], [.25, 33], [.035, 33], [.016, 58], [.012, 100], [.012, 150]]);
   W("cs", .08, [[.012, 150], [.008, 182], [.004, 214], { p: [RA_C[0] + .22, RA_C[1] - .26, RA_C[2] - .3] }]);
   W("acv", .03, [[.46, -34], [.22, -44], [.03, -54], { p: [RA_C[0] + .16, RA_C[1] - .06, RA_C[2] + .42] }]);
@@ -32,13 +32,15 @@ function vesselDefs(dom){
 }
 
 
-  const node = $("#corCanvas"), cv = makeCanvas(node);
+  const stripHeight=190;
+  let overlay=true;
+  const node = $("#corCanvas"), cv = makeCanvas(node, () => overlay ? stripHeight : 0);
   const DC = 7;
-  const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !O.reducedMotion, ghost: false, veins: true, labels: true };
+  const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: false, ghost: false, veins: true, labels: true };
   let vessels = [], dom = null, hover = null, pickSegs = [];
   const segVal = new Float32Array(18); let rvVal = 0;
   const EDV0 = 126, ESV0 = 47;   /* mL: this page's healthy heart at rest */
-  let K = 0, KR = 0, LNG = 1, atr = 1, aoPulse = 1, clock = 0, lastDt = 0;
+  let K = 0, KR = 0, LNG = 1, atr = 1, aoPulse = 1, elapsed = 0, lastDt = 0;
 
   const { meshes, mesh, sphere: makeSphere, tube: makeTube, begin, xform, rotN, faceDir } =
     R3D.scene(cam, h2w, DC);
@@ -187,15 +189,16 @@ function vesselDefs(dom){
     return { CEN, buildVent, buildSpheres, buildTubes, low,
       count: meshes.reduce((n,m) => n + m.faces.length, 0) };
   }
-  let slow = false, samples = 0, cost = 0;
+  let slow = false, warmup = 12, samples = 0, cost = 0;
   let shape = geometry(cv.w < 480);
   /* ---------- vessels ---------- */
   function buildVessels(d){
     dom = d;
+    const per = 4;
     vessels = vesselDefs(d).map(v => {
       const S = [];
       for (let i = 0; i < v.pts.length - 1; i++){
-        const a = v.pts[i], b = v.pts[i + 1], per = 4;
+        const a = v.pts[i], b = v.pts[i + 1];
         if (Array.isArray(a) && Array.isArray(b)){
           const p0 = v.pts[Math.max(0, i - 1)], p3 = v.pts[Math.min(v.pts.length - 1, i + 2)];
           const q0 = Array.isArray(p0) ? p0 : a, q3 = Array.isArray(p3) ? p3 : b;
@@ -216,7 +219,20 @@ function vesselDefs(dom){
       const n = S.length, out = { ...v, S, n, hp: new Float32Array(n * 3), cp: new Float32Array(n * 3), sp: new Float32Array(n * 2), face: new Float32Array(n), len: 1 };
       return out;
     });
+    // Every branch starts at a sampled knot of an earlier parent. Copy
+    // the deformed centre there so different radii never pull a fork apart.
+    const parents = new Map();
     vessels.forEach(v => {
+      if(v.kind==="a"){
+        const start=v.pts[0];
+        if(Array.isArray(start)){
+          const joint=parents.get(start.join());
+          if(!joint) throw Error("Detached "+v.seg);
+          v.joint=joint;
+        }
+        for(let i=1;i<v.pts.length;i++) if(Array.isArray(v.pts[i]))
+          parents.set(v.pts[i].join(),{parent:v, index:per*i});
+      }
       placeVessel(v);
       let L = 0; for (let i = 1; i < v.n; i++) L += Math.hypot(v.hp[i * 3] - v.hp[i * 3 - 3], v.hp[i * 3 + 1] - v.hp[i * 3 - 2], v.hp[i * 3 + 2] - v.hp[i * 3 - 1]);
       v.len = Math.max(.1, L);
@@ -242,6 +258,10 @@ function vesselDefs(dom){
       p[j+1]=y+n[1]*h;
       p[j+2]=q.dz+(q.z*c-q.x*sn)*sq+n[2]*h;
       if (s.t3>0) for(let k=0;k<3;k++) p[j+k]=lerp(p[j+k],s.P3[k],s.t3);
+    }
+    if(v.joint){
+      const {parent,index}=v.joint;
+      for(let j=0;j<3;j++) v.hp[j]=parent.hp[index*3+j];
     }
   }
   function turnTo(t){
@@ -274,7 +294,8 @@ function vesselDefs(dom){
     if (v.kind === "v") return .3 + .9 * S.el;
     const own = ownerOf(v), right = own === "rca";
     let f = right ? Math.max(0, S.Pa - .22 * S.el * S.Plv) / 95 : Math.max(0, S.Pa - .9 * S.el * S.Plv) / 95;
-    if (tr && aff.has(v.seg)) f *= .03; else if (up.has(v.seg)) f *= .55;
+    if (tr && aff.has(v.seg)) return 0;
+    if (up.has(v.seg)) f *= .55;
     else if (terr.has(v.seg)) f *= Math.min(1, Heart.supply().ratio);   /* past a narrowing: no more than gets through */
     return f;
   }
@@ -294,12 +315,12 @@ function vesselDefs(dom){
     const kick = S.rhythm === "afib" ? 0 : (1-smooth(.2,.6,kl))*clamp((S.Pla-6)/6);
     atr = 1 + .045*kl - .105*kick;
     aoPulse = 1 + .05 * clamp((S.Pa - 80) / 40, -.5, 1.2);
-    sinceDraw += real; clock += dt; lastDt = dt;
+    sinceDraw += real; elapsed += dt; lastDt = dt;
     vessels.forEach(v => {
       v.flow = flowOf(v);
-      if (!dt) return;
+      if (!dt || !v.flow) return;
       const sp = v.flow * (v.kind === "a" ? .95 : .45) * dt / v.len;
-      for (let i = 0; i < v.par.length; i++){ v.par[i] += sp; if (v.par[i] >= 1) v.par[i] -= 1; }
+      for (let i = 0; i < v.par.length; i++){ v.par[i] += sp; if (v.par[i] >= 1) v.par[i] %= 1; }
     });
     if (cam.spin) cam.ty += real * 9;
     const e = 1 - Math.exp(-real / .35);
@@ -307,7 +328,7 @@ function vesselDefs(dom){
   }
 
   /* ---------- drawing ---------- */
-  const CHUNK = 8;
+  const CHUNK = 5;
   function material(m, i, col) {
     let base;
     if (m.kind === "vent"){
@@ -384,7 +405,7 @@ function vesselDefs(dom){
     }
   }
   function drawWall(ctx,w,h,col,selected){
-    scale=window.__exportDpr || Math.min(1,(shape.low?300:500)/h);
+    scale=window.__exportDpr || Math.min(1,(shape.low?300:450)/h);
     stride=Math.ceil(w*scale); rows=Math.ceil(h*scale);
     if(tile.width!==stride || tile.height!==rows || !pixels){
       tile.width=stride; tile.height=rows;
@@ -440,13 +461,47 @@ function vesselDefs(dom){
     ctx.drawImage(tile,0,0,stride/scale,rows/scale);
   }
 
+  // Keep the 3D viewport intact. The translucent strip shares its canvas
+  // (and exported pixels), so there is no second pointer target or clock.
+  function drawOverlay(ctx,w,h,col){
+    const small=w<480, leadH=(stripHeight-28)/3, cw=w/4;
+    const now=Heart.S.t, grid=leadGrid(), ink=O.color("--trace");
+    ctx.save();
+    ctx.translate(0,h);
+    ctx.globalAlpha=.78;
+    ctx.fillStyle=O.color("--paper"); ctx.fillRect(0,0,w,stripHeight);
+    ctx.globalAlpha=1;
+    ctx.font="600 12px system-ui"; ctx.textAlign="left"; ctx.fillStyle=col.ink;
+    ctx.fillText("12-lead ECG",8,18);
+    ctx.textAlign="right"; ctx.fillStyle=col.muted;
+    ctx.font="500 11px system-ui";
+    ctx.fillText("Last 1.5 s   ·   Now →",w-8,18);
+    ctx.translate(0,28);
+    ctx.strokeStyle=O.color("--paper-bold"); ctx.lineWidth=.8;
+    ctx.beginPath();
+    for(let i=0;i<4;i++){ctx.moveTo(i*cw,0);ctx.lineTo(i*cw,leadH*3);}
+    for(let i=0;i<3;i++){ctx.moveTo(0,i*leadH);ctx.lineTo(w,i*leadH);}
+    ctx.stroke();
+    ctx.textAlign="left"; ctx.font=small ? "600 10px system-ui" : "600 11px system-ui";
+    for(let row=0;row<3;row++) for(let c=0;c<4;c++){
+      const name=grid[row][c], st=Heart.stFor(name), x=c*cw, y=row*leadH;
+      const base=y+leadH*.65;
+      ctx.fillStyle=col.ink;
+      ctx.fillText(name + (st>=.06 ? " ▲ ST" : st<=-.06 ? " ▼ ST" : ""),x+5,y+11);
+      ctx.strokeStyle=O.color("--paper-line"); ctx.lineWidth=.75;
+      ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x+cw,base);ctx.stroke();
+      trace(ctx,x+3,cw-6,now-1.5,now,t=>base-Heart.ecg(name,t,st)*leadH/3.5,ink,small?1.15:1.4,1);
+    }
+    ctx.restore();
+  }
+  const items=[], ghosts=[];
   let sinceDraw=0;
   function draw(){
     const { ctx, w, h } = cv;
     // The muscles page also draws at 30 Hz. Step the beat at every tick.
     if (!window.__exportDpr && lastDt>0 && sinceDraw<1/30-1e-6) return;
     sinceDraw=lastDt>0 ? clamp(sinceDraw-1/30,0,1/30) : 0;
-    ctx.clearRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h+(overlay?stripHeight:0));
     const low = !window.__exportDpr && (slow || w < 480);
     if (low !== shape.low) {
       meshes.length = 0;
@@ -464,13 +519,13 @@ function vesselDefs(dom){
     };
     col.atrium = cmix(col.myo, col.myo2, .55); const selPart = (O.state().sel || {}).coronary;
     drawWall(ctx,w,h,col,selPart);
-    const items = [];
+    items.length=0;
     for (const v of vessels) for(let i=0;i<v.n;i++){
       const j=Math.floor(v.sp[2*i+1]*scale)*stride+Math.floor(v.sp[2*i]*scale);
       if(depth[j]>v.cp[3*i+2]+.12) v.face[i]=0;
     }
     /* vessel chunks */
-    const ghosts = [];
+    ghosts.length=0;
     for (const v of vessels){
       if (v.kind === "v" && !cam.veins) continue;
       let i = 0;
@@ -483,19 +538,22 @@ function vesselDefs(dom){
         i = j;
       }
     }
-    pickSegs = [];
+    pickSegs.length=0;
     items.sort((a,b)=>a.z-b.z);
     for(const it of items) drawChunk(ctx,it,col,selPart);
     if (cam.ghost) for (const g of ghosts) drawGhost(ctx, g, col);
     drawClot(ctx, col);
     if (cam.labels) drawLabels(ctx, col);
-    if (!detail.hidden && detail.open) drawLumen(col);
+    if (!detail.hidden && detail.open) drawLumen(col,elapsed);
+    elapsed=0;
     drawSection(ctx,w,h,col);
+    if(overlay) drawOverlay(ctx,w,h,col);
     // Ignore isolated stalls and avoid oscillating between tiers.
     if (!low && !window.__exportDpr) {
+      if (warmup > 0) { warmup--; return; }
       cost += Math.min(20, performance.now()-start);
       if (++samples === 24) {
-        slow = cost / samples > 8;
+        slow = cost / samples > 12;
         cost = samples = 0;
       }
     }
@@ -506,7 +564,9 @@ function vesselDefs(dom){
     if (tr && aff.has(v.seg)) return cmix(c, col.grey, .72);
     return cmix(c, col.isch, .36*(1-clamp(v.flow ?? 1)));
   }
-  function pxW(v, i){ return Math.max(1.4, v.w * 1.15 * F * DC / (DC - v.cp[i * 3 + 2])); }
+  function pxW(v, i){
+    const taper=v.kind==="a" ? 1-.22*i/(v.n-1) : 1;
+    return Math.max(1.4, v.w * taper * 1.15 * F * DC / (DC - v.cp[i * 3 + 2])); }
   function path(ctx, v, i0, i1){
     const p=v.sp;
     ctx.beginPath();
@@ -559,7 +619,7 @@ function vesselDefs(dom){
   }
   function drawClot(ctx, col){
     const c = clotSpot(); if (!c) return;
-    const r = pxW(c.v, c.i) * .85 + 2, pulse = 1 + .08 * Math.sin(clock * 6);
+    const r = pxW(c.v, c.i) * .85 + 2, pulse = aoPulse;
     ctx.save(); ctx.globalAlpha = c.face ? 1 : .55;
     ctx.beginPath(); ctx.arc(c.x, c.y, r * 2.1 * pulse, 0, 7); ctx.strokeStyle = rgbs(col.sel, 1, .9); ctx.lineWidth = 2; ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]);
     /* a clot is dark red; a plaque that only narrows the artery is fatty yellow, smaller the milder it is */
@@ -624,9 +684,10 @@ function vesselDefs(dom){
   }
   /* close-up of the blocked artery: plaque, ruptured cap, clot, red cells piling up. When it is only narrowed:
      a plaque under an intact cap, and red cells speeding up through the gap (the same flow through less area). */
+  let lastBlock=null;
   const cells = Array.from({ length: 34 }, (_, i) => ({ x: mulb(i * 7 + 3), y: mulb(i * 13 + 5) - .5, r: .7 + .5 * mulb(i * 29 + 1) }));
   const detail = $("#arteryDetail"), lumen = $("#arteryLumen").getContext("2d");
-  function drawLumen(col){
+  function drawLumen(col,dt){
     const S = Heart.S, c = clotSpot(), ctx = lumen;
     ctx.setTransform(2, 0, 0, 2, 0, 0);
     ctx.clearRect(0, 0, 300, 160);
@@ -661,15 +722,19 @@ function vesselDefs(dom){
       for (let i = 0; i < 9; i++){ ctx.strokeStyle = "rgba(255,230,200,.35)"; ctx.lineWidth = .8; ctx.beginPath(); const a = mulb(i * 3 + 1), b = mulb(i * 5 + 2); ctx.moveTo(cx + lw * (.02 + .2 * a), mid - R * .5 + R * b); ctx.lineTo(cx + lw * (.05 + .18 * b), mid + R * .5 - R * a * .6); ctx.stroke(); }
     } else if (ph > 1){ ctx.beginPath(); ctx.ellipse(cx, bot, pw, ph, 0, Math.PI, 0); ctx.stroke(); }
     const f = Math.max(0, S.Pa - (owner(S.occl, S.dom) === "rca" ? .22 : .9) * S.el * S.Plv) / 95, stop = (cx - lw * .02 - lx) / lw;
+    if (!blocked || lastBlock!==S.occl) for(const q of cells){ q.beyond=null; q.hold=0; }
+    lastBlock=blocked ? S.occl : null;
     if (blocked){
       /* red cells: they arrive with each beat and pile up against the clot; beyond it the blood stands still */
       cells.forEach((q, i) => {
-        if (q.beyond == null) q.beyond = i % 6 === 0;
-        if (q.beyond){ q.x = stop + .12 + ((q.x - stop - .12 + .004 * lastDt) % (.98 - stop - .12) + (.98 - stop - .12)) % (.98 - stop - .12); }
-        else {
+        if (q.beyond == null){
+          q.beyond = i % 6 === 0;
+          if(q.beyond) q.x=.7+q.x*.26;
+        }
+        if (!q.beyond){
           const cap = stop - .015 - .045 * (i % 4) - .06 * Math.abs(q.y);
-          q.x = Math.min(cap, q.x + f * .3 * lastDt);
-          if (q.x >= cap - 1e-4){ q.hold = (q.hold || 0) + lastDt; if (q.hold > 1.5 + 4 * mulb(i * 31 + Math.floor(clock))){ q.hold = 0; q.x = -.05 - .3 * mulb(i * 11 + Math.floor(clock * 3)); } }
+          q.x = Math.min(cap, q.x + f * .3 * dt);
+          if (q.x >= cap - 1e-4){ q.hold = (q.hold || 0) + dt; if (q.hold > 1.5 + 4 * mulb(i * 31 + Math.floor(S.t))){ q.hold = 0; q.x = -.05 - .3 * mulb(i * 11 + Math.floor(S.t * 3)); } }
         }
         const px = lx + q.x * lw, py = mid + q.y * R * .95;
         ctx.fillStyle = q.beyond ? rgbs(cmix(col.co2, col.isch, .35)) : rgbs(col.o2);
@@ -680,7 +745,7 @@ function vesselDefs(dom){
       const m = Math.min(1, Heart.supply().ratio);
       cells.forEach((q, i) => {
         const x = lx + q.x * lw, gap = Math.max(.08, 1 - sten * plq(x));
-        q.x += f * .3 * m * lastDt / gap; if (q.x > 1.05) q.x -= 1.15;
+        q.x += f * .3 * m * dt / gap; if (q.x > 1.05) q.x -= 1.15;
         const yTop = top + 3, yBot = bot - 3 - open * sten * plq(lx + q.x * lw), py = (yTop + yBot) / 2 + q.y * (yBot - yTop) * .9;
         ctx.fillStyle = rgbs(col.o2); ctx.beginPath(); ctx.ellipse(lx + q.x * lw, py, 4.2 * q.r, 2.6 * q.r * Math.min(1, gap * 1.4), 0, 0, 7); ctx.fill();
       });
@@ -735,6 +800,18 @@ function vesselDefs(dom){
   motion.addEventListener("change", respectMotion);
   respectMotion();
   toggle("Far side", "ghost"); toggle("Labels", "labels");
+  const ecgButton=document.createElement("button"), description=node.getAttribute("aria-label");
+  ecgButton.type="button"; ecgButton.className="chip"; ecgButton.textContent="12-lead ECG";
+  function showECG(on){
+    overlay=on;
+    ecgButton.setAttribute("aria-pressed",String(on));
+    node.setAttribute("aria-label",description+(on?" The 12 ECG leads end at the current beat.":""));
+    node.dataset.exportName="Heart and coronary arteries"+(on?" with 12-lead ECG":"")+", 3D";
+    node.__fit();
+  }
+  ecgButton.onclick=()=>showECG(!overlay);
+  viewHost.appendChild(ecgButton);
+  showECG(true);
   buildVessels(Heart.S.dom);
   O.figureView({
     id: "heart", name: "Heart and coronary arteries", nodes: { "3d": node },
@@ -743,8 +820,8 @@ function vesselDefs(dom){
       if (s.yaw !== undefined){ cam.yaw = cam.ty = s.yaw; cam.pitch = cam.tp = s.pitch; }
       if (s.spin !== undefined){ cam.spin = s.spin; syncSpin(); }
     },
-    reset(){ this.set(this.home); },
+    reset(){ this.set(this.home); showECG(true); },
     faces: [...VIEWS.map(([id, , f]) => { const t = f(); return [id === "above" || id === "below" ? `from ${id}` : `from the ${id}`, t.yaw, t.pitch]; })]
   });
-  return { get low(){return shape.low;}, get faceCount(){return shape.count;}, node, cam, step, draw, syncOccl, focusPart, toggleVeins: on => { cam.veins = on; } };
+  return { get vessels(){return vessels;}, get low(){return shape.low;}, get faceCount(){return shape.count;}, node, cam, step, draw, syncOccl, focusPart, toggleVeins: on => { cam.veins = on; } };
 }

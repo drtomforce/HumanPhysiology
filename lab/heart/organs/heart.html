@@ -1596,7 +1596,7 @@ canvas.trace{ display:block; width:100%; }
           <span><i class="ves st-vein"></i>Cardiac veins (no stripe)</span>
         </div>
         <div class="chips cor-parts" id="corParts" aria-label="Vessels on the model"></div>
-        <p class="cap">Drag to turn the heart (arrow keys work too). White dots are blood: in the left coronary they surge between beats, when the squeeze lets go. Dashed vessels are on the far side. Tap an artery, then block it: the starved wall darkens and bulges out instead of squeezing.</p>
+        <p class="cap">Drag to turn the heart (arrow keys work too). The ECG shows the same beat as the heart. Each trace ends at the right edge of its lead. Triangles mark ST shifts. White dots are blood: in the left coronary they surge between beats, when the squeeze lets go. Dashed vessels are on the far side. The dots stop at a complete blockage. The supply estimate includes a little blood from other routes, which are not drawn. Tap an artery, then block it: the starved wall darkens and bulges out instead of squeezing.</p>
         <div class="fig-tools ride-open" id="rideOxygen"></div>
         <div class="fig-tools ride-open" id="ridePlaque"></div>
       </div>
@@ -6322,13 +6322,13 @@ function mulb(n){ let a = n * 2654435761 | 0; a ^= a >>> 15; a = Math.imul(a, 22
 /* =========================================================================
    CANVAS HELPERS
    ========================================================================= */
-function makeCanvas(node){
+function makeCanvas(node, extraHeight = 0){
   const baseH = +node.getAttribute("height") || 300, c = { node, ctx: node.getContext("2d"), w: 0, h: 0 };
   const fit = () => {
     const w = node.parentElement.clientWidth - (node.offsetLeft - node.parentElement.offsetLeft > 0 ? 0 : 0);
     const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9)));
     const dpr = window.__exportDpr || Math.min(2, window.devicePixelRatio || 1);
-    node.style.height = h + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(h * dpr);
+    const total = h + (extraHeight ? extraHeight() : 0); node.style.height = total + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(total * dpr);
     c.w = cw; c.h = h; c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   new ResizeObserver(fit).observe(node); fit();
@@ -7211,7 +7211,7 @@ const RA_C = [-.74, .29, .01], LA_C = [.06, .37, -.5], AO_ROOT = [-.12, .1, .16]
 const OST = { rca: [-.24, .16, .42], lm: [.08, .17, .3] };
 const Cor3D = createCoronaryModel({ O, $, esc, Heart, R3D, makeCanvas, smooth, clamp, gauss, lerp, mulb, owner, downstream,
   OCCL_LABEL, ART_VAR, D2R, TH_ANT, TH_POST, VH, U_TOP, angD, segmentAt, shapeR, h2w, w2h,
-  RA_C, LA_C, AO_ROOT, PT_ROOT, OST });
+  RA_C, LA_C, AO_ROOT, PT_ROOT, OST, trace, leadGrid: () => GRID12 });
 /* -------------------------------------------------------------------------
    The inside of the heart: chambers, septum and conduction system.
    No drawing here, so the rides can travel through the same heart.
@@ -8397,7 +8397,7 @@ O.onTick((dt, real) => {
   if (O.visible($("#ecg12"))) draw12();
   if (O.visible($("#corFlow"))) drawCorFlow();
   if (O.visible($("#pleth"))) drawPleth();
-  if (O.visible(Cor3D.node) || ($("#arteryDetail").open && O.visible($("#arteryLumen")))){ Cor3D.step(dt, real); Cor3D.draw(); }
+  if (O.visible(Cor3D.node) || ($("#arteryDetail").open && O.visible($("#arteryLumen")))){ Cor3D.step(Math.min(dt, .05), real); Cor3D.draw(); }
   const ph = Heart.S.phase;
   if (ph !== lastPh){ lastPh = ph; $$("#cycleSteps li").forEach(li => li.classList.toggle("on", +li.dataset.ph === ph)); }
   statT += real;

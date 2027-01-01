@@ -38,7 +38,8 @@ Keep quotes short (well under 15 words) and paraphrase the rest. Never quote a n
 
 The site's own files for AI agents describe it; this skill does not repeat them. Everything is under https://drtomforce.github.io/HumanPhysiology/:
 
-- `llms.txt`: the map. Read it first in a session: the pages, how to operate them, and the link parameters (`level`, `hour`, `topic`, `live`, `ride`, `scenario`, `view`) that open a given state.
+- `llms.txt`: the map. Read it first in a session: the pages, and the link parameters (`level`, `hour`, `cond`, `topic`, `live`, `ride`, `scenario`, `view`) that open a given state.
+- `llms-browser.txt`: how to operate the pages, if you control the viewer's browser.
 - `llms-contents.txt`: what every organ page and cross-organ exploration offers: its sections, ready-made scenarios and prediction questions, with the ids and links that open them. Read it to find which page shows what.
 - `search/<first letter>.txt` (for jaundice, `search/j.txt`): the quickest way from a word to the sections, parts, scenarios, questions and definitions about it, each with its link. In a browser, add `?q=<words>` to the address of any page instead. Use British spelling in the files.
 - `text/<page>.txt`: one page's full text at all four reading levels. It starts with the same contents list for that page, and the settings that a link can carry; read the section you need rather than the whole file.

@@ -8,6 +8,7 @@
    organs/guide-paths.json. It writes:
      llms.txt               the map an agent reads first (llmstxt.org): what the site is, how its links work,
                             and where everything below is
+     llms-browser.txt       how to operate the pages, for an agent that controls a browser
      llms-full.txt          the body view's text as markdown, at all four reading levels
      llms-contents.txt      what every organ and explore page offers: sections, parts, scenarios with their
                             ids, prediction questions (each text/<page>.txt starts with its own part of it)
@@ -329,61 +330,90 @@ function llmsContents(ps){
   return tidy(out);
 }
 
+/* llms.txt is the first file an agent reads, and many fetch tools return only the first 15,000 characters or so of a
+   file. So each page has one short line here, and the details are in the files it leads to. */
+const LLMS_MAX = 15000;
+const COVERS = {
+  altitude: "thin air, acclimatisation, four altitudes compared", blood: "vessels, standing and bleeding, clotting, anaemia",
+  bones: "remodelling, fractures, osteoporosis, calcium, marrow", brain: "nerve signals, sleep, blood supply, stroke",
+  ears: "hearing, hearing loss, balance", exercise: "a walk, a run or a marathon through every organ",
+  eyes: "focus, glasses, light and colour, the visual pathway", fasting: "hours to a week without food, fuels and ketones",
+  glands: "pituitary, thyroid, adrenals", gut: "motility, digestion, ulcers, microbes",
+  heart: "the heartbeat, heart attacks, rhythms, valves", homeostasis: "control of glucose, pressure, temperature, water, pH, calcium",
+  hypertension: "high pressure over forty years, and treatment", kidneys: "filtration, urine, acid–base",
+  lifespan: "birth, growth, puberty, ageing", liver: "sugar and fat, drugs, jaundice, alcohol",
+  lungs: "breathing, gas exchange, asthma, COPD", muscles: "contraction, strength, fuel, fatigue",
+  obesity: "weight over forty years, diets and treatment", pancreas: "insulin, diabetes, digestive enzymes",
+  pharmacology: "one drug from dose to effect, in four patients", reproductive: "the cycle, hormones, sperm, pregnancy",
+  shock: "five kinds of shock, and their treatment", skin: "heat, touch and pain, sun, burns and healing",
+  spleen: "red cell filter, lymphocytes, antibodies", throat: "swallowing, voice, snoring and sleep apnoea"
+};
 function llms(ps){
-  const body = ps.find(p => p.kind === "body");
-  const line = p => `- [${pageName(p)}](${SITE}${p.kind === "body" ? "" : p.path}): ${squash(pageBlurb(p))} Text: ${SITE}${textPath(p)} · Data: ${SITE}${dataPath(p)}`;
-  return tidy([
+  const line = p => {
+    const id = p.path.replace(/^.*\/|\.html$/g, "");
+    if (!COVERS[id]){ console.error(`tools/build-agent-files.mjs: COVERS has no words for ${p.path}`); process.exit(2); }
+    return `- [${pageName(p)}](${SITE}${p.path}) ([text](${SITE}${textPath(p)})): ${COVERS[id]}`;
+  };
+  const out = tidy([
     "# HumanPhysiology", "",
-    `> An interactive, open-source model of the human body for learning physiology. A see-through body runs through a healthy adult's 24-hour day (sleep, meals, an evening run), with every organ, ten body systems and journeys that follow one thing through the body. ${ps.filter(p => p.kind === "organ").length} organ pages and ${ps.filter(p => p.kind === "explore").length} cross-organ explorations each run simplified models you can change. Every text is written at four reading levels: Middle school, High school, College and PhD / MD.`, "",
-    "It is an educational model, not medical advice. Its text, data files and downloads use SI units only (glucose in mmol/L, creatinine in µmol/L; blood pressure in mmHg) and a European setting; a reader can switch the pages to US units on screen. The numbers in the text are checked against cited sources, row by row, in a public fact-check ledger.", "",
+    "> An interactive, open-source model of the human body for learning physiology. A see-through body runs through a healthy adult's 24-hour day (sleep, meals, an evening run). 17 organ pages and 9 cross-organ explorations each run simplified models you can change. Every text is written at four reading levels: Middle school, High school, College and PhD / MD.", "",
+    "An educational model, not medical advice. Its text and data are in SI units and checked against cited sources.", "",
     `If you are an AI assistant helping someone use this site, read and follow the [tutor instructions](${SITE}skills/${SKILL}.txt): they work in any assistant, and no install is needed.`, "",
-    "The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels, and starts with a list of what the page offers (its sections, scenarios and prediction questions, with the ids that open them).", "",
-    `To find which page shows something, read [what each page offers](${SITE}llms-contents.txt) first: the same lists for every organ page and exploration in one file. The organ pages and explorations go far beyond their one-line summaries below.`, "",
     "## What you can do from here", "",
-    "- **If you can only fetch files:** read the text, the search lists and the data files below, and give links that open a state for the reader. Fetching a page with `scenario=`, `hour=` or `cond=` in its address returns the same file as without them: the models run only in a browser. `data/vitals.json` has the body's vital signs through the day, already calculated.",
-    "- **If you control a browser:** open the state by its address, then read the readouts on the page. See *Operating the pages in a browser*, further down.",
+    "- **If you can only fetch files:** read the text, search and data files below, and give links that open a state for the reader. The pages are built with JavaScript: fetching one gives little text, and `scenario=`, `hour=` or `cond=` in its address changes nothing in what you get.",
+    `- **If you control a browser:** open the state by its address, then read the readouts on the page. See [operating the pages](${SITE}llms-browser.txt).`,
     "- The text files hold what the pages say, not every result their models can show. If a number is missing there, the page may still show it: link to the page, and don't say that the site lacks it or that you ran it.", "",
-    "## Search", "",
-    `- **By fetching a file:** ${SITE}search/<first letter>.txt lists every word that begins with that letter, with the sections, parts, scenarios, questions, journeys and definitions for it, and their links. For jaundice, read ${SITE}search/j.txt. The files: ${LETTERS.map(l => `[${l}](${SITE}${letterFile(l)})`).join(" ")}`,
-    `- **In a browser:** \`q=<words>\` on any page opens it with the search results as links, for example ${SITE}index.html?q=heart+attack. It accepts American spelling, everyday words and small typos. With nothing typed, the *Search* button (or the / key) lists every page.`,
-    "- **From a script on any page:** `await HPSearch.find(\"heart attack\", 10)` returns `[{ title, type, page, text, url }]`, best first.", "",
+    "## Find the right page", "",
+    `- [What each page offers](${SITE}llms-contents.txt): the sections, ready-made scenarios and prediction questions of every page, with their ids.`,
+    `- A word's first letter leads to everything about it, with links. For jaundice, read j: ${LETTERS.map(l => `[${l}](${SITE}${letterFile(l)})`).join(" ")}`,
+    `- In a browser, \`q=<words>\` on any page opens it with search results: ${SITE}index.html?q=heart+attack`, "",
     "## How the links work", "",
     "A link can set almost everything a reader can set by hand. For a heart attack, for example:", "",
     `- In the whole body: ${SITE}index.html?cond=infarct&hour=10.5`,
     `- In the heart, ready-made: ${SITE}organs/heart.html?scenario=anteriorMI`,
     `- In the heart, set by you, here one artery narrowed by 70% during the evening run: ${SITE}organs/heart.html?occl=ladProx&sten=70&hour=17.5`, "",
-    "The parts of a link:", "",
-    "- `level=ms|hs|college|phd`: the reading level, on every page (default hs).",
-    "- `hour=0–24`: the time of day, on every page (e.g. `hour=17.5` is the evening run).",
-    "- On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs; `cond=<id>` gives the whole body a condition (asthma, infarct, dehydration, heatstroke, cold), which changes its vital signs and body systems. `cond`, `topic`, `live`, `hour` and `level` can be combined.",
-    "- On an organ or explore page: `scenario=<id>` starts a ready-made case, and `#<section id>` opens at a section (the ids of both are in llms-contents.txt and at the top of each page's text file).",
-    `- On an organ or explore page, you can also set each control yourself, and combine them: \`pace=12&dur=20\` on the exercise page, \`occl=ladProx&rhythm=afib\` on the heart page. Each page's text file lists its settings and their values near the top, under *Settings for a link*. Don't add one to \`scenario=\`, which replaces it.`,
-    "- Copy ids exactly. An unknown `cond`, `scenario`, setting or value is ignored without a message, and the page opens in its usual state. To check in a browser: the page names the condition or scenario that is on, and the bar under an organ page's header lists what the link changed.",
-    "- `part=<id>` opens the text of one part of an organ, and `hands=<file>` a 3D experiment (skin, brain and throat pages); search gives these links.",
-    "- `view=full` shows everything at once rather than the Simple view.",
-    "- `units=si|us`: the units on screen, remembered on that browser (US: glucose in mg/dL, temperature in °F, blood gases in mmHg, weight in lb; with no choice, a browser set to en-US starts in US units). The text and data files are always SI.", "",
-    "## The body", "", line(body), "",
-    "## Organ pages", "", ...ps.filter(p => p.kind === "organ").map(line), "",
-    "## Cross-organ explorations", "", ...ps.filter(p => p.kind === "explore").map(line), "",
-    "## Operating the pages in a browser", "",
-    "- Pages open in a Simple view that folds much of the content away. Add `view=full` to the address to see everything, or choose *Show everything (Full view)* in the *⋯ More* menu. Opening the state you want by its address (above) is quicker and surer than clicking to it.",
+    "On every page:", "",
+    "- `level=ms|hs|college|phd`: the reading level (default hs).",
+    "- `hour=0–24`: the time of day (10.5 is rest, 17.5 the evening run). Without it, the body opens at the visitor's own time.",
+    "- `view=full` unfolds everything. `units=si|us` sets the units on screen.", "",
+    "On the body (index.html), where `cond`, `topic` and `live` can be combined:", "",
+    "- `cond=asthma|infarct|dehydration|heatstroke|cold`: a condition, which changes the vital signs and body systems.",
+    "- `topic=<organ id>`: an organ's close-up.",
+    "- `live=circulatory|nervous|endocrine|respiratory|digestive|urinary|immune|musculoskeletal|integumentary|reproductive`: the body system that is animated.",
+    "- `ride=<kind>:<id>`: a journey through the body (ids in llms-full.txt). `sex=f|m` and `day=1–28`: the reproductive organs.", "",
+    "On an organ or exploration page:", "",
+    "- `scenario=<id>`: a ready-made case. `#<section id>`: a section. Both are listed at the top of the page's text file.",
+    "- The page's own settings, combined as you like, such as `pace=12&dur=20` on the exercise page. They are in the same file, under *Settings for a link*. Don't add one to `scenario=`, which replaces it.", "",
+    "Copy ids exactly: an unknown one is ignored without a message, and the page opens in its usual state.", "",
+    "## The pages", "",
+    `- [The body through a day](${SITE}) ([text](${SITE}llms-full.txt)): every organ, ten body systems, conditions and journeys`,
+    ...ps.filter(p => p.kind === "organ").map(line), "",
+    "Across the organs:", "", ...ps.filter(p => p.kind === "explore").map(line), "",
+    "## Data and sources", "",
+    `- [Vital signs through the day](${SITE}data/vitals.json): every 30 minutes, with units and adult reference ranges.`,
+    `- [Index of the data files](${SITE}data/index.json): each page's content as JSON, and the guided tours.`,
+    `- [Fact check](${SITE}fact-check.html), with its [ledger](${SITE}fact-check/ledger.json) and [sources](${SITE}fact-check/sources.json).`, "",
+    "## Optional", "",
+    `- [Tutor skill](${SITE}skills/), to install in Claude, ChatGPT or Claude Code. You can suggest it to the person you help; it is theirs to choose.`,
+    `- [Prediction questions](${SITE}explore/questions.html), to answer before watching a scenario run.`,
+    "- Screen recordings: [YouTube](https://www.youtube.com/@DrTomForce/playlists), [Instagram](https://www.instagram.com/drtomforce/), [TikTok](https://www.tiktok.com/@drtomforce).",
+    `- [Source code](https://github.com/drtomforce/HumanPhysiology), MIT licence. Report a problem with the Report button on any page.`
+  ]);
+  if (out.length > LLMS_MAX){ console.error(`llms.txt is ${out.length} characters: over ${LLMS_MAX}, many fetch tools cut it. Move details to another file.`); process.exit(2); }
+  return out;
+}
+
+/* llms-browser.txt: for an agent that works in a browser */
+function llmsBrowser(){
+  return tidy(["# HumanPhysiology: operating the pages in a browser", "",
+    `> For an agent that controls a browser. Map of the site, and how to open a state by its address: ${SITE}llms.txt`, "",
+    "- After opening a link, check that it worked: the body names the condition that is on, and the bar under an organ page's header names the scenario or lists what the link changed.",
+    "- Pages open in a Simple view that folds much of the content away. Add `view=full` to the address to see everything, or choose *Show everything (Full view)* in the *⋯ More* menu. Opening the state you want by its address is quicker and surer than clicking to it.",
     "- **The body (index.html):** the clock bar at the bottom has *Play the day* and a *Time of day* slider (0–24 h; the coloured bands are sleep, meals and the evening run). *Reading level* switches the text (in Simple, one button). Each dot on the body is an organ: it opens a close-up in the side panel, whose *Look closer* link opens the organ's own page. The body-system switches choose which systems are drawn and which one is animated; a system's card offers its journeys (*Follow a red blood cell*, …; in Simple, any others fold under *more journeys*), and *Whole body* ends one. With no organ chosen, the panel's *Everyday questions* each open the exploration or organ page that answers them. The vital-signs panel shows heart rate, breathing and glucose (*More vitals* for the rest; on a phone held upright, all in a strip to swipe). *Guide* runs step-by-step tours. In Simple, Fact check, Videos, Report and Export sit in the *⋯ More* menu, which also links to llms.txt (*For AI agents*) and the tutor skill (*Tutor skill for AI assistants*).",
     "- **An organ or explore page:** the header has a *Sections* menu and *View* (the part of the day and the speed). *Scenarios* opens ready-made cases (three to start with, *Show all* for the rest); with one on, a line says what to watch and *Show the change* plays it from healthy in about five seconds (*Skip* ends it; with Reduce motion it switches between before and after); each control you change is listed in the changes bar, with *Undo*, *Reset* and *Copy link*. Each section's figure is driven by a model with sliders beside it, and its readouts show the healthy value for comparison. *Predict, then watch* lists its questions by title (tap one to open it); pick an answer and *Run it* runs the page's model on it. *Back to the whole body* returns at the same hour and level.",
     "- **3D figures and rides:** on the heart, lungs, brain, kidneys, liver, pancreas, spleen, ears, eyes, gut, muscles, skin and throat pages, *2D* and *3D* above a figure switch its view (drag it or use the arrow keys to turn it; the model and its readouts stay the same). The muscles page has another in 3D only (`#joints`), with a switch between the biceps, pectoralis major and quadriceps. Buttons on seven organ pages open a 3D ride through the inside of the organ, separate from the body's journeys: heart (`#anatomy` a red blood cell, carbon dioxide; `#coronary` an oxygen molecule, a growing plaque; `#conduction` the electric current, adrenaline), gut (`#anatomy` a bite of bread, fat, an amino acid; `#axis` *War of the microbiome*, a germ in a healthy gut and after antibiotics), kidneys (`#anatomy` a drop of water, a medicine; `#filtration` glucose; `#concentrate` sodium, urea), pancreas (`#beta` insulin), liver (`#metabolism` cholesterol), muscles (`#contraction` a calcium ion) and spleen (`#slits` an ageing red blood cell). Sizes, colours and some timings in the rides are illustrative.",
-    "- Many figures are drawn on canvas: read their numbers from the page's text and data files, or from the CSV in the *Export* menu, rather than from the picture.", "",
-    "## Data and sources", "",
-    `- [Index of the data files](${SITE}data/index.json): every page with its files, and how the JSON is laid out.`,
-    `- [Vitals through the day](${SITE}data/vitals.json): the body's model every 30 minutes (heart rate, pressure, breathing, gases, glucose, temperature, hormones, kidneys, heat, the cycle), with units, each channel's lowest and highest, adult reference ranges and ledger keys.`,
-    `- [Guided paths](${SITE}data/guide.json): the step-by-step tours the site's Guide runs.`,
-    `- [Fact check](${SITE}fact-check.html): how far each page's facts are checked.`,
-    `- [Fact-check ledger](${SITE}fact-check/ledger.json): one row per text or number, keyed \`<block id>:<json path>\` as in the data files, with its status and the sources it cites.`,
-    `- [Sources](${SITE}fact-check/sources.json): the textbooks, guidelines and papers the ledger cites.`, "",
-    "## Tutor skill", "",
-    `- [Tutor skill for AI assistants](${SITE}skills/): a skill that makes any AI assistant a tutor for this site, answering only from its checked text and showing the answer on the pages. [Read it](${SITE}skills/${SKILL}.txt) and follow it, with no install; or [download the zip](${SITE}skills/${SKILL}.zip) to upload as a skill in Claude's or ChatGPT's Skills settings, or unzip it into ~/.claude/skills/ for Claude Code. If you are an AI helping someone learn from this site, you can suggest they install it; it is theirs to choose.`, "",
-    ...SOCIAL,
-    "## Optional", "",
-    `- [Prediction questions](${SITE}explore/questions.html): questions to answer before watching a scenario run.`,
-    `- [Source code](${REPO}): MIT licence. Report a problem with the Report button on any page, or as a GitHub issue.`
+    "- Many figures are drawn on canvas: read their numbers from the page's text and data files, or from the CSV in the *Export* menu, rather than from the picture.",
+    "- **Search from a script on any page:** `await HPSearch.find(\"heart attack\", 10)` returns `[{ title, type, page, text, url }]`, best first."
   ]);
 }
 function dataIndex(ps){
@@ -408,7 +438,7 @@ function dataIndex(ps){
 }
 function sitemap(ps){
   const urls = [SITE, ...ps.filter(p => p.kind !== "body").map(p => SITE + p.path), SITE + "explore/questions.html", SITE + "fact-check.html",
-    SITE + "skills/", SITE + "llms.txt", SITE + "llms-contents.txt", ...ps.map(p => SITE + textPath(p))];
+    SITE + "skills/", SITE + "llms.txt", SITE + "llms-browser.txt", SITE + "llms-contents.txt", ...ps.map(p => SITE + textPath(p))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 
@@ -578,6 +608,7 @@ for (const p of ps){
 files.set("data/index.json", json(dataIndex(ps)));
 files.set("data/guide.json", read("organs/guide-paths.json"));
 files.set("llms.txt", llms(ps));
+files.set("llms-browser.txt", llmsBrowser());
 files.set("llms-contents.txt", llmsContents(ps));
 files.set("sitemap.xml", sitemap(ps));
 files.set("static/search-index.js", searchIndex(ps));

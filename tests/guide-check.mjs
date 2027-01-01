@@ -634,7 +634,13 @@ console.log("phone: the intro's Start the tour");
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(() => { if (!sessionStorage.getItem("x")){ sessionStorage.setItem("x", 1); localStorage.removeItem("hp.guide"); } });
   const page = await ctx.newPage();
-  await page.goto(site + "index.html?hour=12"); await wait(1200);
+  for (const q of ["cond=infarct", "hour=17.5", "topic=heart"]){
+    await page.goto(site + "index.html?" + q); await wait(1200);
+    ok(!await visible(page, ".gx-welcome") && await visible(page, ".gx-btn"), `no welcome card over a view opened by a link from elsewhere (?${q})`);
+  }
+  await page.goto(site + "index.html?hour=12", { referer: site + "organs/heart.html" }); await wait(1200);
+  ok(await visible(page, ".gx-welcome"), "but there is one on coming to the body from another page of the site");
+  await page.goto(site + "index.html"); await wait(1200);
   ok(await visible(page, ".gx-welcome [data-gx-tour]"), "on the first visit the welcome card offers the tour");
   await page.click(".gx-welcome [data-gx-own]"); await wait(500);
   ok(!await visible(page, ".gx-hero"), "once the welcome is closed, no intro strip repeats the offer");

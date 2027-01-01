@@ -9450,6 +9450,8 @@ drawCharts();
   }
 
   /* ---------- the welcome card, on the first visit ---------- */
+  /* the address asks for a state of the body, and the reader did not come from a page of this site */
+  const sentTo = o => ["cond", "topic", "ride", "live", "hour"].some(k => o.has(k)) && !document.referrer.startsWith(rootURL);
   function welcome(){
     const w = document.createElement("div"); w.className = "gx-welcome"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "gxWT");
     const cur = level();
@@ -9518,7 +9520,8 @@ drawCharts();
       setTimeout(() => start(g, i), 400);
     }
     else if (going() && pageAt(going(), st.step) === PAGE) setTimeout(() => start(st.path, st.step), 400);
-    else if (PAGE === "body" && !st.seen && !o.get("q")) welcome();   /* ?q= opens search (static/search.js) */
+    /* not over a view someone was sent to by a link from elsewhere, nor over search (?q=, static/search.js) */
+    else if (PAGE === "body" && !st.seen && !o.get("q") && !sentTo(o)) welcome();
   }
   if (document.readyState === "complete") init(); else addEventListener("load", init);
 })();

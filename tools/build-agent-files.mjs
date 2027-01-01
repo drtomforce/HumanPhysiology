@@ -339,6 +339,7 @@ function llms(ps){
     "## The body's vital signs", "",
     `The body page (index.html) shows these for one healthy adult, and they change through the day. The reference ranges are for rest. Every half hour, with hormones and more, is in [vitals.json](${SITE}data/vitals.json). On the page, all but heart, breathing and glucose are under *More vitals*, so add \`view=full\` to a link that should show them.`, "",
     ...vitalsTable(), "",
+    `Why blood comes back still about 70% full: at rest the tissues take only about a quarter of the oxygen delivered (about 250 of 1000 mL a minute). The rest is a reserve, which hard exercise and shock draw on. See [the shock page](${SITE}explore/shock.html) for the numbers and [gas exchange](${SITE}organs/lungs.html#exchange) for how the blood fills up.`, "",
     "## Search", "",
     `- **By fetching a file:** ${SITE}search/<first letter>.txt lists every word that begins with that letter, with the sections, parts, scenarios, questions, journeys and definitions for it, and their links. For jaundice, read ${SITE}search/j.txt. The files: ${LETTERS.map(l => `[${l}](${SITE}${letterFile(l)})`).join(" ")}`,
     `- **In a browser:** \`q=<words>\` on any page opens it with the search results as links, for example ${SITE}index.html?q=heart+attack. It accepts American spelling, everyday words and small typos. With nothing typed, the *Search* button (or the / key) lists every page.`,

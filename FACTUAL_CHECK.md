@@ -399,6 +399,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8v ✅ | Obesity page (`explore/obesity.html`) | 685 | 2026-12-22 | |
 | 8w ✅ | The *what to watch* line of every scenario (the `look` rows on the 26 organ and explore pages) | 339 | 2026-12-31 | |
 | 8x ✅ | Go deeper notes of the Hands-on experiments (`experiments/`; the rest of their text is in `experiments/FACTS.md`) | 35 | 2026-12-31 | |
+| 8y ✅ | *War of the microbiome* on the gut page (the 13 stops in `sections.axis`; what only its pictures show is in [the script](lab/microbiome-ride-script.md#what-only-the-pictures-show)). Next: an independent verification of its look-ups | 65 | 2027-01-01 | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-12-15 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 

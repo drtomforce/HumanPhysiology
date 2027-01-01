@@ -7576,11 +7576,33 @@ const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math
 
 // localToWorld rotates local axes. Bounds are measured in world space.
 function scene(cam, localToWorld, DC = 7) {
-  let faceItems = [];
+  let faceItems = [], queries=0, threshold=6;
+  const tiles=Array.from({length:256},()=>[]);
+  function tile(x,half){ return Math.max(0,Math.min(15,Math.floor(8*x/half))); }
+  function indexFaces(){
+    for(const list of tiles) list.length=0;
+    for(const it of faceItems){
+      if(it.t) continue;
+      const s=it.m.sp;
+      let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+      if(fibreBounds){
+        left=it.x0; right=it.x1; top=it.y0; bottom=it.y1;
+      }else for(const v of it.f){
+        const x=s[2*v], y=s[2*v+1];
+        if(x<left) left=x;
+        if(x>right) right=x;
+        if(y<top) top=y;
+        if(y>bottom) bottom=y;
+      }
+      const x0=tile(left,CX), x1=tile(right,CX), y1=tile(bottom,CY);
+      for(let y=tile(top,CY);y<=y1;y++) for(let x=x0;x<=x1;x++) tiles[16*y+x].push(it);
+    }
+  }
   const LIGHT = v3.norm([-.45, .6, .75]);
   /* ---------- meshes ---------- */
   const meshes = [];
-  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
+  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f=>({z:0,t:0,m,f,col:"",sp:m.sp,near:0,visible:false,lut:null,rim:null,
+    mid:0,gx:0,gy:0,x:0,y:0,low:0,high:0,x0:0,y0:0,x1:0,y1:0})); meshes.push(m); return m; }
   function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
     const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
     for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
@@ -7632,8 +7654,12 @@ function scene(cam, localToWorld, DC = 7) {
 
   // The model supplies the material. All visible faces share the lighting pass.
   function faces(material, col, selPart, hover, ctx) {
+    queries=0; threshold=cam.detail?1:6;
     const items = faceItems;
     items.length = 0;
+    let count=0;
+    if(cam.detail && !window.__exportDpr) for(const m of meshes) count+=m.faces.length;
+    direct=count>=160;
     /* faces */
     for (const m of meshes){
       const P = m.cp;
@@ -7644,7 +7670,15 @@ function scene(cam, localToWorld, DC = 7) {
       for (let i=0; i<m.faces.length; i++) {
         const f=m.faces[i], item=m.drawItems[i];
         let nx=0, ny=0, nz=0, cx=0, cy=0, cz=0;
-        for (let a=0; a<f.length; a++) {
+        if(cam.detail && f.length===4){
+          const a=f[0]*3,b=f[1]*3,c=f[2]*3,d=f[3]*3;
+          const x=P[c]-P[a],y=P[c+1]-P[a+1],z=P[c+2]-P[a+2];
+          const u=P[d]-P[b],v=P[d+1]-P[b+1],w=P[d+2]-P[b+2];
+          nx=y*w-z*v; ny=z*u-x*w; nz=x*v-y*u;
+          cx=P[a]+P[b]+P[c]+P[d];
+          cy=P[a+1]+P[b+1]+P[c+1]+P[d+1];
+          cz=P[a+2]+P[b+2]+P[c+2]+P[d+2];
+        }else for (let a=0; a<f.length; a++) {
           const p=f[a]*3, q=f[(a+1)%f.length]*3;
           nx += (P[p+1]-P[q+1])*(P[p+2]+P[q+2]);
           ny += (P[p+2]-P[q+2])*(P[p]+P[q]);
@@ -7668,7 +7702,7 @@ function scene(cam, localToWorld, DC = 7) {
         const lam=(x*LIGHT[0]+y*LIGHT[1]+z*LIGHT[2])*inv;
         const front=Math.max(0,z*inv), rim=1-front;
         const half=Math.max(0,.54*lam+.46*front);
-        light[v]=.63+.44*lam+.13*front+.19*rim*rim+.17*Math.pow(half,18);
+        light[v]=.63+.44*lam+.13*front+.19*rim*rim+.17*(cam.detail?power18(half):Math.pow(half,18));
       }
       const boost = m.part === selPart || hover === m.part ? 1.12 : 1;
       for (let i=0; i<m.faces.length; i++) {
@@ -7681,6 +7715,28 @@ function scene(cam, localToWorld, DC = 7) {
         const gain=boost*(m.ao ? m.ao[i] : 1);
         const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
         const mid=(a+b+c+d)*.25;
+        item.lut=null;
+        if(direct){
+          item.lut=shades(base);
+          item.mid=Math.min(511,256*mid*gain);
+          item.gx=item.gy=0;
+          const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5, span=Math.abs(du)+Math.abs(dv);
+          if(span<(m.kind==="tube"?.105:.075)) continue;
+          const p=f[0]*2, q=f[1]*2, r=f[2]*2, t=f[3]*2;
+          const ux=(S[q]+S[r]-S[p]-S[t])*.5, uy=(S[q+1]+S[r+1]-S[p+1]-S[t+1])*.5;
+          const vx=S[r]-S[p]-ux, vy=S[r+1]-S[p+1]-uy;
+          const gx=du*vy-dv*uy, gy=dv*ux-du*vx, det=ux*vy-uy*vx, size=gx*gx+gy*gy;
+          const reach=.25*span*span*det*det/(size||1);
+          // The muscle figures give their small faces the colour halfway.
+          if(!(reach>=(cam.fibres?56.25:1))) continue;
+          item.x=(S[p]+S[q]+S[r]+S[t])*.25;
+          item.y=(S[p+1]+S[q+1]+S[r+1]+S[t+1])*.25;
+          item.gx=256*gain*gx/det;
+          item.gy=256*gain*gy/det;
+          item.low=Math.max(0,256*gain*(mid-span*.5));
+          item.high=Math.min(511,256*gain*(mid+span*.5));
+          continue;
+        }
         // Fit a linear light field in screen coordinates to the four
         // corners. Near-flat and edge-on faces need only one colour.
         const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5;
@@ -7730,10 +7786,206 @@ function scene(cam, localToWorld, DC = 7) {
     disc(.78,.21,.56);
   }
 
+  let bitmap, buffer, pixels, raster, BW=0, BH=0, direct=false;
+  let bands, ordered, fibreBounds=false;
+  function orderFibres(items){
+    if(!bands){
+      bands=new Uint32Array(1024);
+      ordered=[];
+    }
+    bands.fill(0);
+    // Both models are centred near zero. Clamp outliers to the end
+    // bands where the same stable insertion pass handles them.
+    for(let i=0;i<items.length;i++){
+      const b=Math.max(0,Math.min(1023,Math.floor(items[i].z*2+512)));
+      bands[b]++;
+    }
+    for(let b=1;b<bands.length;b++) bands[b]+=bands[b-1];
+    ordered.length=items.length;
+    for(let i=items.length-1;i>=0;i--){
+      const it=items[i], b=Math.max(0,Math.min(1023,Math.floor(it.z*2+512)));
+      ordered[--bands[b]]=it;
+    }
+    for(let i=0;i<items.length;i++){
+      const it=ordered[i], z=it.z;
+      let j=i;
+      while(j && items[j-1].z>z){items[j]=items[j-1];j--}
+      items[j]=it;
+    }
+  }
+  function preview(ctx,items){
+    if(!direct) return false;
+    for(const it of items) if(it.t ? !it.disc : !it.rim && !it.lut) return false;
+    // Only the moving anatomy buffer changes resolution. Labels
+    // are still drawn at full resolution on the original canvas.
+    const px=ctx.getTransform().a, ratio=cam.detail===1?px:cam.detail===2 || CX<=210?Math.min(px,1):.7;
+    const w=Math.round(CX*2*ratio), h=Math.round(CY*2*ratio);
+    if(!w || !h) return false;
+    if(!bitmap || BW!==w || BH!==h){
+      bitmap=document.createElement("canvas");
+      bitmap.width=BW=w; bitmap.height=BH=h;
+      raster=bitmap.getContext("2d");
+      buffer=raster.createImageData(w,h);
+      pixels=new Uint32Array(buffer.data.buffer);
+    }else pixels.fill(0);
+    fibreBounds=true;
+    for(const it of items){
+      // Keep markers interleaved with faces so nearer tissue still hides them.
+      if(it.t){ disc(it,ratio); continue; }
+      const s=it.m.sp, f=it.f, n=f.length;
+      let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity,x=0,y=0;
+      for(let j=0;j<n;j++){
+        const a=s[2*f[j]], b=s[2*f[j]+1];
+        if(a<x0) x0=a;
+        if(a>x1) x1=a;
+        if(b<y0) y0=b;
+        if(b>y1) y1=b;
+        x+=a; y+=b;
+        VX[j]=a*ratio; VY[j]=b*ratio;
+      }
+      it.x0=x0; it.x1=x1; it.y0=y0; it.y1=y1;
+      if(it.rim){
+        // The wall and lumen of opening(), with the same vertical gradients.
+        const lut=shades(it.rim), extent=Math.max(x1-x/n,x/n-x0,y1-y/n,y/n-y0)||1;
+        x*=ratio/n; y*=ratio/n;
+        fill(n,0,lut,277.8,0,-65.3/(extent*ratio),x,y,212.5,343);
+        for(let j=0;j<n;j++){ VX[j]=x+(s[2*f[j]]*ratio-x)*.78; VY[j]=y+(s[2*f[j]+1]*ratio-y)*.78; }
+        fill(n,0,lut,98.6,0,44.8/(extent*ratio),x,y,53.8,143.4);
+      }else fill(n,Math.max(.5,.45*ratio),it.lut,it.mid,it.gx/ratio,it.gy/ratio,it.x*ratio,it.y*ratio,it.low,it.high);
+    }
+    raster.putImageData(buffer,0,0);
+    ctx.drawImage(bitmap,0,0,w/ratio,h/ratio);
+    return true;
+  }
+  // A colour at 512 strengths, from 0 to twice the light. Bases repeat
+  // between faces, so a frame looks up a few dozen of these tables.
+  const tables=new Map();
+  function shades(base){
+    const key=(base[0]*4|0)*1048576+(base[1]*4|0)*1024+(base[2]*4|0);
+    let lut=tables.get(key);
+    if(!lut){
+      if(tables.size>400) tables.clear();
+      lut=new Uint32Array(512);
+      for(let i=0;i<512;i++){
+        const k=(i+.5)/256;
+        lut[i]=0xff000000|(Math.min(255,base[2]*k)<<16)|(Math.min(255,base[1]*k)<<8)|Math.min(255,base[0]*k);
+      }
+      tables.set(key,lut);
+    }
+    return lut;
+  }
+  const css=c=>"rgb("+(c&255)+","+((c>>>8)&255)+","+((c>>>16)&255)+")";
+  function blend(p,color,cover){
+    const a=cover*256|0;
+    if(a<=0) return;
+    const d=pixels[p], old=d>>>24;
+    if(a>=256) pixels[p]=color;
+    else if(old===255)
+      pixels[p]=0xff000000|((((d&0xff00ff)*(256-a)+(color&0xff00ff)*a)/256)&0xff00ff)|((((d>>>8&255)*(256-a)+(color>>>8&255)*a)>>>8)<<8);
+    else{
+      const alpha=a+old*(256-a)/256, k=a/alpha;
+      const r=(d&255)+((color&255)-(d&255))*k, g=(d>>>8&255)+((color>>>8&255)-(d>>>8&255))*k, b=(d>>>16&255)+((color>>>16&255)-(d>>>16&255))*k;
+      pixels[p]=(Math.min(255,alpha)<<24)|(b<<16)|(g<<8)|r;
+    }
+  }
+  function disc(it,ratio){
+    const x=it.x*ratio, y=it.y*ratio, r=it.r*ratio, ring=it.r>2?.35*ratio:0, R=r+ring+1;
+    const base=rgb(it.col), color=0xff000000|base[2]<<16|base[1]<<8|base[0];
+    const right=Math.min(BW,Math.ceil(x+R)), end=Math.min(BH,Math.ceil(y+R));
+    for(let j=Math.max(0,Math.floor(y-R));j<end;j++) for(let i=Math.max(0,Math.floor(x-R));i<right;i++){
+      const d=Math.sqrt((i+.5-x)**2+(j+.5-y)**2);
+      if(d<r+.5) blend(j*BW+i,color,Math.min(1,r+.5-d));
+      if(ring && Math.abs(d-r)<ring+.5) blend(j*BW+i,0xffffffff,.667*Math.min(1,2*ring,ring+.5-Math.abs(d-r)));
+    }
+  }
+  // Fill the convex polygon in VX and VY, grown by e pixels as the outline of
+  // the still view grows it. Every edge bounds each row on one side. Pixels
+  // that an edge crosses are blended by how much of them it covers. The light
+  // is linear on the screen: t at (cx,cy), changing by gx and gy, kept
+  // between low and high.
+  const VX=new Float64Array(64), VY=new Float64Array(64);
+  const EX=new Float64Array(64), ES=new Float64Array(64), EK=new Float64Array(64), ER=new Uint8Array(64);
+  function fill(n,e,lut,t,gx,gy,cx,cy,low,high){
+    let area=0,x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+    for(let j=0,k=n-1;j<n;k=j++){
+      const x=VX[j], y=VY[j];
+      area+=VX[k]*y-x*VY[k];
+      if(x<x0) x0=x;
+      if(x>x1) x1=x;
+      if(y<y0) y0=y;
+      if(y>y1) y1=y;
+    }
+    if(x1+e<0 || y1+e<0 || x0-e>BW || y0-e>BH || Math.abs(area)<1e-6) return;
+    const sign=area>0?1:-1;
+    if(n>3) for(let j=0;j<n;j++){
+      const b=(j+1)%n, c=(j+2)%n;
+      if(sign*((VX[b]-VX[j])*(VY[c]-VY[b])-(VY[b]-VY[j])*(VX[c]-VX[b]))<-.02){
+        // A twisted face: fill it as a fan of triangles.
+        const X=Array.from(VX.subarray(0,n)), Y=Array.from(VY.subarray(0,n));
+        for(let i=1;i<n-1;i++){
+          VX[0]=X[0]; VX[1]=X[i]; VX[2]=X[i+1];
+          VY[0]=Y[0]; VY[1]=Y[i]; VY[2]=Y[i+1];
+          fill(3,e,lut,t,gx,gy,cx,cy,low,high);
+        }
+        return;
+      }
+    }
+    x0-=e; y0-=e; x1+=e; y1+=e;
+    const first=Math.max(0,Math.floor(y0)), last=Math.min(BH,Math.ceil(y1));
+    let edges=0;
+    for(let j=0,k=n-1;j<n;k=j++){
+      const dy=sign*(VY[j]-VY[k]);
+      if(Math.abs(dy)<1e-6) continue;
+      const slope=sign*(VX[j]-VX[k])/dy, long=Math.sqrt(1+slope*slope), right=dy>0;
+      ES[edges]=slope; EK[edges]=1/long; ER[edges]=right?1:0;
+      EX[edges++]=VX[k]+(first+.5-VY[k])*slope+(right?e*long:-e*long);
+    }
+    const even=gx===0 && gy===0;
+    let color=lut[t<0?0:t>511?511:t|0];
+    for(let row=first;row<last;row++){
+      let a=x0,b=x1,ka=1,kb=1;
+      for(let j=0;j<edges;j++){
+        const x=EX[j];
+        EX[j]=x+ES[j];
+        if(ER[j]){ if(x<b){ b=x; kb=EK[j]; } }
+        else if(x>a){ a=x; ka=EK[j]; }
+      }
+      const inset=.5/ka, outset=.5/kb;
+      if(b+outset<=a-inset) continue;
+      const from=Math.max(0,Math.ceil(Math.max(a-inset,x0-.5)-.5)), to=Math.min(BW,Math.ceil(Math.min(b+outset,x1+.5)-.5));
+      if(from>=to) continue;
+      const level=Math.min(1,row+1-y0,y1-row), offset=row*BW;
+      let u=t+gy*(row+.5-cy)+gx*(from+.5-cx);
+      let solid=to, end=to;
+      if(level>=.996){
+        solid=Math.min(to,Math.max(from,Math.ceil(a+inset-.5)));
+        end=Math.max(solid,Math.min(to,Math.floor(b-outset+.5)));
+      }
+      let i=from;
+      for(;i<solid;i++,u+=gx){
+        if(!even) color=lut[(u<low?low:u>high?high:u)|0];
+        blend(offset+i,color,level*Math.min(1,.5+(i+.5-a)*ka)*Math.min(1,.5+(b-i-.5)*kb));
+      }
+      if(even){
+        if(end-i>32) pixels.fill(color,offset+i,offset+end);
+        else for(let p=offset+i;p<offset+end;p++) pixels[p]=color;
+        i=Math.max(i,end);
+      }else for(;i<end;i++,u+=gx) pixels[offset+i]=lut[(u<low?low:u>high?high:u)|0];
+      for(;i<to;i++,u+=gx){
+        if(!even) color=lut[(u<low?low:u>high?high:u)|0];
+        blend(offset+i,color,level*Math.min(1,.5+(b-i-.5)*kb));
+      }
+    }
+  }
+  const power18=x=>{ const a=x*x, b=a*a, c=b*b; return c*c*a; };
   // Custom strokes and opaque polygons share the same depth order.
   function paint(ctx, items, drawChunk, col, selPart) {
-    items.sort((a, b) => a.z - b.z);
+    if(cam.detail && cam.fibres) orderFibres(items);
+    else items.sort((a, b) => a.z - b.z);
+    queries=0; threshold=cam.detail?1:6;
     faceItems = items;
+    fibreBounds=false;
+    if(preview(ctx,items)) return;
     ctx.lineJoin = "round";
     for (const it of items){
       if (it.t === 0){
@@ -7741,14 +7993,22 @@ function scene(cam, localToWorld, DC = 7) {
         if (it.rim) { opening(ctx,S,f,it.rim); continue; }
         ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
         for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
-        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
+        ctx.closePath();
+        const color=it.lut ? css(it.lut[it.mid|0]) : it.col;
+        ctx.fillStyle=color; ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth = .9; ctx.stroke();
       } else drawChunk(ctx, it, col, selPart);
     }
   }
   /* the mesh drawn on top at a screen point */
   function topFace(x, y, item){
-    for (let i = faceItems.length - 1; i >= 0; i--){
-      const it = faceItems[i]; if (it.t) continue;
+    let list=faceItems;
+    if(faceItems.length>100 && CX>0 && CY>0 && Number.isFinite(x) && Number.isFinite(y) && ++queries>=threshold){
+      if(queries===threshold) indexFaces();
+      list=tiles[16*tile(y,CY)+tile(x,CX)];
+    }
+    for (let i = list.length - 1; i >= 0; i--){
+      const it = list[i]; if (it.t) continue;
+      if(fibreBounds && (x<it.x0 || x>it.x1 || y<it.y0 || y>it.y1)) continue;
       const S = it.m.sp, f = it.f; let inside = false;
       // Reject most quads before testing individual edges for label occlusion.
       if (f.length===4) {
@@ -7790,21 +8050,47 @@ return { scene, makeCanvas, turnable, v3, catmull, rgb, cmix, rgbs, newell, cent
 // Opaque anatomy is cached until the camera, the geometry, the resolution or the highlight changes. Moving
 // markers are drawn over it, with the same projection. While the model turns, every frame is new, so it is
 // drawn straight onto the canvas and cached when it stops.
-function anatomyCanvas(node,cam,center){
-  const canvas=R3D.makeCanvas(node), {ctx}=canvas;
+function turningModel(create,compactOnPhone=false){
+  return node=>{
+    const canvas=R3D.makeCanvas(node), full=create(node,canvas,false);
+    const narrow=matchMedia("(max-width:700px)").matches;
+    if(narrow && !compactOnPhone) return full;
+    let active=full, small, stale=true, selected="";
+    return {
+      node,cam:full.cam,
+      get meshes(){return active.meshes},
+      get foot(){return active.foot},
+      focusPart(part){selected=part; full.focusPart(part); small?.focusPart(part)},
+      rebuild(){full.rebuild(); stale=true},
+      draw(){
+        const cam=full.cam;
+        if(cam.detail===3 && !window.__exportDpr){
+          if(!small) small=create(node,canvas,true);
+          Object.assign(small.cam,cam);
+          if(stale){small.rebuild(); small.focusPart(selected); stale=false}
+          active=small;
+        }else active=full;
+        active.draw();
+      },
+      places:()=>active.places(),
+      pick:(x,y)=>active.pick(x,y)
+    };
+  };
+}
+function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false){
+  const {ctx}=canvas;
   const scene=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
-  const low=matchMedia("(max-width:700px)").matches;
+  const low=compact || matchMedia("(max-width:700px)").matches;
   const highlight=R3D.rgb("#ebad35");
-  let yaw,pitch,width,height,scale,selected="",stale=true,turning=false;
+  let yaw,pitch,width,height,scale,selected="",stale=true;
   const id=(m,i)=>m.ids?m.ids[i]:m.part;
   const material=(m,i)=>selected===id(m,i)?highlight:(m.palette?m.palette[i]:m.col);
   function paint(detail,prepare,drawLine){
-    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=turned && turning && ctx.globalAlpha===1;
-    turning=turned;
+    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=!!cam.detail && turned && ctx.globalAlpha===1;
     if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||turned){
       const target=direct?ctx:surface;
-      stale=direct;
+      stale=!!cam.detail;
       width=w; height=h;
       yaw=cam.yaw; pitch=cam.pitch;
       if(direct) ctx.clearRect(0,0,w,h);
@@ -7828,8 +8114,8 @@ function anatomyCanvas(node,cam,center){
     const it=scene.topFace(x,y,true);
     return it?id(it.m,it.m.faces.indexOf(it.f)):"";
   }
-  function tube(part,points,r,color,per=2,rf){
-    const m=scene.tube(part,[0,0,0],points,r,R3D.rgb(color),per,low?6:10,{rf});
+  function tube(part,points,r,color,per=2,rf,sides=low?6:10){
+    const m=scene.tube(part,[0,0,0],points,r,R3D.rgb(color),per,sides,{rf});
     m.rings.forEach(({c,s,e},i)=>{
       for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+r*s*e[j];
     });
@@ -7856,6 +8142,7 @@ function modelLabels(model,names){
   const labels=model.labels=Object.entries(names).map(([id,text],rank)=>({id,text,rank}));
   const byId=new Map(labels.map(l=>[l.id,l])), sides=[[],[]];
   let yaw,pitch,width,height,first,active="",stale=true;
+  let labelWidth,labelHeight,ink,paper,muted;
   model.invalidateLabels=()=>{stale=true};
   const alias=model.alias||{};
   model.focusPart=id=>{active=id;stale=true;focusPart(id)};
@@ -7864,10 +8151,58 @@ function modelLabels(model,names){
       if(l.shown && x>=l.left && x<=l.right && Math.abs(y-l.cy)<11) return l.id;
     return pick(x,y);
   };
+  let planned;
+  function prepareLabels(meshes){
+    let fresh=!planned || planned.length!==meshes.length;
+    for(let i=0;!fresh && i<meshes.length;i++){
+      const m=meshes[i], p=planned[i];
+      fresh=p.mesh!==m || p.items!==m.drawItems || p.part!==m.part || p.ids!==m.ids;
+    }
+    if(!fresh) return;
+    planned=meshes.map(mesh=>({mesh,items:mesh.drawItems,part:mesh.part,ids:mesh.ids}));
+    for(const l of labels) l.sources=[];
+    for(const m of meshes){
+      if(m.ids){
+        // Preserve the original face order even on a mesh spanning several parts.
+        const groups=new Map();
+        for(let i=0;i<m.ids.length;i++){
+          const l=byId.get(m.ids[i]);
+          if(!l) continue;
+          let items=groups.get(l);
+          if(!items){
+            items=[];
+            groups.set(l,items);
+            l.sources.push({mesh:m,items});
+          }
+          items.push(m.drawItems[i]);
+        }
+      }else byId.get(m.part)?.sources.push({mesh:m,items:m.drawItems});
+    }
+  }
+  function movingCentres(w,h){
+    prepareLabels(model.meshes);
+    for(const l of labels){
+      let x=0,y=0,count=0;
+      for(const {mesh:m,items} of l.sources){
+        if(m.hidden) continue;
+        const s=m.sp;
+        for(let i=0;i<items.length;i++){
+          const it=items[i];
+          if(!it.visible) continue;
+          const a=it.f[0]*2,b=it.f[2]*2;
+          const px=(s[a]+s[b])/2,py=(s[a+1]+s[b+1])/2;
+          if(px<4||px>w-4||py<5||py>h-5) continue;
+          x+=px;y+=py;count++;
+        }
+      }
+      l.x=x;l.y=y;l.count=count;
+    }
+  }
   function layout(w,h){
     sides[0].length=sides[1].length=0;
     for(const l of labels){l.shown=false;l.x=l.y=l.count=0}
-    for(const m of model.meshes){
+    if(cam.detail) movingCentres(w,h);
+    else for(const m of model.meshes){
       if(m.hidden) continue;
       const s=m.sp;
       for(let i=0;i<m.faces.length;i++){
@@ -7892,7 +8227,9 @@ function modelLabels(model,names){
         // A projected centre can lie outside a curved or partly hidden mesh.
         // Look along the same mesh for another exposed patch.
         let found=false,left=60;
-        outer: for(const m of model.meshes){
+        outer: for(const source of cam.detail?l.sources:model.meshes){
+          if(!left) break;
+          const m=cam.detail?source.mesh:source;
           if(m.hidden || (!m.ids && m.part!==l.id)) continue;
           let tries=0;
           for(let i=m.faces.length-1;i>=0 && tries<8 && left>0;i-=Math.max(1,Math.floor(m.faces.length/17))){
@@ -7906,7 +8243,12 @@ function modelLabels(model,names){
         }
         if(!found) continue;
       }
-      l.span=ctx.measureText(l.text).width+10;
+      // Re-measure on every stationary layout, including exports and font changes.
+      if(!cam.detail || l.measured!==l.text || l.narrow!==(w<420)){
+        l.span=ctx.measureText(l.text).width+10;
+        l.measured=l.text;
+        l.narrow=w<420;
+      }
       sides[Number(l.x>w/2)].push(l);
     }
     const most=Math.min(w<420?5:12,Math.floor((h-20)/25));
@@ -7934,7 +8276,14 @@ function modelLabels(model,names){
   model.draw=()=>{
     draw();
     if(!cam.labels) return;
-    const w=node.clientWidth,h=node.clientHeight;
+    if(!cam.fibres || !cam.detail || stale || width!==node.width || height!==node.height){
+      labelWidth=node.clientWidth;
+      labelHeight=node.clientHeight;
+      ink=style.color;
+      paper=style.getPropertyValue("--surface");
+      muted=style.getPropertyValue("--muted");
+    }
+    const w=labelWidth,h=labelHeight;
     ctx.save();
     ctx.font=(w<420?"10.5":"12")+"px system-ui";
     ctx.textBaseline="middle";
@@ -7943,7 +8292,6 @@ function modelLabels(model,names){
       width=node.width;height=node.height;yaw=cam.yaw;pitch=cam.pitch;first=model.meshes[0];stale=false;
       layout(w,h-(model.foot||0));   // foot: room the model keeps for its own key
     }
-    const ink=style.color, paper=style.getPropertyValue("--surface"), muted=style.getPropertyValue("--muted");
     /* no box behind a name: its line stops at the text, and a thin outline keeps it readable over the model */
     ctx.lineJoin="round";
     for(const l of labels){
@@ -8036,7 +8384,7 @@ function figure3D(o){
   });
   const spin=chip(cameras,"Spin","Spin",false);
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  let depth=false, hovering=false;
+  let depth=false, hovering=false, settleTimer=0;
   function setSpin(on){
     cam.spin=on;
     hovering=false;
@@ -8084,10 +8432,38 @@ function figure3D(o){
   const text=v=>typeof v==="function"?v():v;
   model.alias=alias;
   modelLabels(model,Object.fromEntries(Object.entries(o.names).map(([part,v])=>[part,text(v)])));
+  let lastYaw, lastPitch, pointerPainted=false, draggingUntil=0, tier=1, cost=0, warm=0, quick=0, patience=45;
+  const sharp=()=>node.width>1.05*node.clientWidth;
   function draw(){
     if(!depth) return;
     cam.labels=!flat.classList.contains("hide-labels");
+    const now=performance.now(), turn=cam.yaw!==lastYaw || cam.pitch!==lastPitch;
+    const active=!window.__exportDpr && ((cam.spin && turn && !hovering && lastYaw!==undefined) || now<draggingUntil);
+    lastYaw=cam.yaw; lastPitch=cam.pitch;
+    const detail=active ? tier : 0;
+    if(cam.detail!==detail){
+      cam.detail=detail;
+      model.invalidateLabels();
+    }
     model.draw();
+    if(active){
+      // A running mean steps down within one very slow frame or several
+      // slightly slow ones. A step up that fails doubles the wait for the next.
+      const ms=performance.now()-now;
+      if(warm<4) warm++;                 // the first frames also compile the code
+      else if(ms>.3) cost+=.2*(ms-cost);
+      if(cost>(tier===1 && sharp()?10:14) && tier<3){
+        if(quick<0) patience=Math.min(2000,patience*2);
+        tier=tier===1 && sharp()?2:3;
+        cost=quick=warm=0;
+      }else if(tier>1 && ms>.3){
+        quick=cost<(tier===3?6:4.2)?quick+1:0;   // a tier up costs about 2.2 times as much
+        if(quick>=patience){
+          tier=tier===3 && sharp()?2:1;
+          cost=warm=0; quick=-60;
+        }
+      }else if(quick<0) quick++;
+    }
   }
   /* the parts on the model have changed: a disease, another section, a new level or theme */
   function refresh(){
@@ -8190,7 +8566,17 @@ function figure3D(o){
   };
   R3D.turnable(node,{
     start(){ setSpin(false); O.untip(node); },
-    turn:rotate,
+    turn(dx,dy){
+      draggingUntil=performance.now()+150;
+      rotate(dx,dy);
+      pointerPainted=!!cam.detail;
+      clearTimeout(settleTimer);
+      settleTimer=setTimeout(()=>{
+        draggingUntil=0;
+        pointerPainted=false;
+        if(depth && cam.detail && !cam.spin && O.visible(node)) draw();
+      },160);
+    },
     tap(e){ choose(model.pick(e.offsetX,e.offsetY)); },
     hover:look
   });
@@ -8225,6 +8611,12 @@ function figure3D(o){
     if(!visible()) return;
     o.animate(dt);
     if(!depth) return;
+    // A drag already presented this frame. Keep advancing the pose and
+    // allow the very next tick to paint if the pointer stops moving.
+    if(pointerPainted){
+      pointerPainted=false;
+      if(cam.detail && !cam.spin && !window.__exportDpr && performance.now()<draggingUntil && model.reuseDragFrame?.()) return;
+    }
     if(cam.spin && !hovering && dt>0) cam.yaw+=16*real;
     draw();
   }};
@@ -8589,8 +8981,8 @@ function createSpleen(node){
   return {node,cam,rebuild,draw,places:()=>others[V.view]?.places()||{},meshes:scene.meshes,pick:base.pick,focusPart:base.focusPart};
 }
 const cellParts={norm:"redCell",sph:"spherocyte",sick:"sickle",par:"parasite"};
-function createSlits(node){
-  const cam={yaw:-9,pitch:7}, center={c:[320,-162,0],r:335}, base=anatomyCanvas(node,cam,center), {scene,ctx,low,tube,oval}=base;
+function createSlits(node,canvas,compact){
+  const cam={yaw:-9,pitch:7}, center={c:[320,-162,0],r:335}, base=anatomyCanvas(node,cam,center,canvas,compact), {scene,ctx,low,tube,oval}=base;
   const src=new Float32Array(3), tmp=new Float32Array(3), pos=new Float32Array(2);
   let active="", hits=[], key=[];
   function rebuild(){
@@ -8610,19 +9002,21 @@ function createSlits(node){
   }
   // Cells of one kind and shape share a small picture, redrawn when the camera or the selection changes.
   const pose={}, moving=R3D.scene(pose,p=>p,1800), cell=moving.sphere("redCell",[0,0,0],[1,1,1],low?5:7,low?9:12), cache=new Map();
-  let yaw,pitch;
+  let yaw,pitch,cellDetail;
   function picture(kind,phase){
     const inKey=phase==="key";   // the key keeps one viewpoint
     let entry=cache.get(kind+phase);
     if(!entry){
       const tile=document.createElement("canvas");
       tile.width=tile.height=72;
-      cache.set(kind+phase,entry={tile,valid:false});
+      cache.set(kind+phase,entry={tile,valid:false,inKey});
     }
     if(entry.valid) return entry.tile;
     const surface=entry.tile.getContext("2d"), sph=kind==="sph", sick=kind==="sick", r=sph?6:8;
     surface.clearRect(0,0,72,72);
-    Object.assign(pose,inKey?{yaw:-20,pitch:15}:cam);
+    pose.yaw=inKey?-20:yaw;
+    pose.pitch=inKey?15:pitch;
+    pose.detail=inKey?0:cellDetail;
     if(inKey) phase=0;
     moving.begin(72,72,{c:[0,0,0],r:16.92});
     cell.part=cellParts[kind];
@@ -8650,9 +9044,12 @@ function createSlits(node){
     ctx.globalAlpha=removed?.3:1;
     const scale=base.paint();
     ctx.globalAlpha=1;
-    if(yaw!==cam.yaw||pitch!==cam.pitch){
-      yaw=cam.yaw; pitch=cam.pitch;
-      for(const entry of cache.values()) entry.valid=false;
+    const detail=cam.detail||0;
+    const a=detail?Math.round(cam.yaw/4)*4:cam.yaw;
+    const b=detail?Math.round(cam.pitch/4)*4:cam.pitch;
+    if(yaw!==a || pitch!==b || cellDetail!==detail){
+      yaw=a; pitch=b; cellDetail=detail;
+      for(const entry of cache.values()) if(!entry.inKey) entry.valid=false;
     }
     hits=[];
     const put=(kind,phase,x,y,size)=>{
@@ -8749,7 +9146,7 @@ function startSpleen3D(){
     help:"Cut open and Magnified show the pulp."
   });
   slits3d=figure3D({
-    flat:sFig, id:"slits", name:"Red cells squeezing through the slits", height:440, tools:$("#slitTools"), model:createSlits,
+    flat:sFig, id:"slits", name:"Red cells squeezing through the slits", height:440, tools:$("#slitTools"), model:turningModel(createSlits),
     alias:{stave:"sinus"},
     names:{ sinus:"Venous sinus", stave:"Stave cells", cords:"Cord of the red pulp", macrophage:"Macrophage", centralArt:"Open end of an arteriole" },
     parts:["cords","centralArt","macrophage","sinus","redCell","spherocyte","sickle","parasite"], has:()=>true,

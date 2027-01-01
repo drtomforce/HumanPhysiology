@@ -62,7 +62,7 @@ Brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bon
 
 - **3D figures**: the main figure can be switched between 2D and 3D on the heart (coronary arteries and conduction system), lungs, brain, kidneys, liver, pancreas, spleen, ears, eyes, gut, muscles, skin and throat pages. Both views run from the same model, controls and settings. Drag or use the arrow keys to turn it.
 - **Hands-on** (3D experiments): a button on three organ pages opens them. The skin page has 12 experiments (sunscreen, acne, pigmentation, ageing and more), and the brain page 19 about cognition (attention, memory, habits, sleep and more). The throat page has a voice simulator with a short quest, and a studio for airflow, matching a pitch and three cases. The studio uses the microphone only if the reader allows it, and nothing is recorded or sent. Links under the figures open the experiment on that topic. They load only when opened ([how they work](experiments/README.md)).
-- **3D rides**: buttons on seven organ pages open a ride through the inside of the organ, with a map, a view from outside and a timeline you can scrub both ways. Several have two endings to compare.
+- **3D rides**: buttons on seven organ pages open a ride through the inside of the organ, with a map, a view from outside and a timeline you can scrub both ways. Several have two endings to compare. On the gut page a germ meets the colon’s microbes, in a healthy gut and after antibiotics.
 
 | Page | Rides |
 |---|---|
@@ -189,6 +189,7 @@ The structure follows the Oak Year template (a separate project, not in this rep
 | `skin-figure-check` | The 3D block of skin: eczema opens the surface and lets water out, skin type darkens the pigment, sweat and flushing follow the heat, the hair stands up in the cold, and nothing is cut off |
 | `throat-figure-check` | The 3D swallow of the throat page: food and drink stay inside the throat and clear of the epiglottis at every age, with a stroke, thickener and large tonsils, a drink splits round the larynx, nothing is cut off, and a paused figure is not redrawn |
 | `larynx-figure-check` | The 3D voice box of the throat page: the free edges never cross, the folds vibrate for a vowel and part to breathe, a paralysed left fold stays and is on the same side in 2D and 3D, every part can be picked, nothing is cut off, and a paused figure is not redrawn |
+| `turning-view-check` | The 3D figures of those eight pages while they turn: each of the three quality steps looks like the figure at rest, stopping brings the full picture back, and an export is never coarse (`--mobile` for the phone width only) |
 | `willis-check` | The brain's 3D arteries join where the circle of Willis does |
 | `units-check` | US units on every page, and back to SI (`--report` lists the values still in SI) |
 | `ride-panels-check` | While a journey runs: see-through, foldable panels (only the card and its steps open; on phones no vitals or systems), the phone sheet of steps, the rider kept in view |

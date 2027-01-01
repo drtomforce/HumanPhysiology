@@ -1,12 +1,12 @@
-# War of the microbiome: script for review
+# War of the microbiome: script and evidence
 
-**How your resident microbes hold the line.** A gut ride and its twin. Both are built in the lab. This is the words, the pictures and the evidence, for the owner to change first.
+**How your resident microbes hold the line.** A gut ride and its twin. Both are live on the gut page since 2027-01-01. Change a text there first (`sections.axis` in `organs/gut.html`), then here. This file keeps the plan for the pictures and the evidence.
 
 - **The traveller:** one spore of *Clostridioides difficile*, which wakes on the way and becomes a rod-shaped bacterium.
 - **The ride** (`microbiome.html`): a healthy gut. Seven stops. The invader fails.
 - **The twin** (`microbiome-antibiotics.html`): the same spore after a course of antibiotics. Eight stops. The first two are shared.
 - **Between them:** a row of two links, *Healthy gut* and *After antibiotics*, as the kidney's water rides have.
-- **On the gut page:** a button beside the microbe map in the section on the gut–brain axis and microbes. With the *A course of antibiotics* scenario on, it opens the twin.
+- **On the gut page:** a button beside the microbe map in the section on the gut–brain axis and microbes. A second one opens the twin, and comes first with *Antibiotics* on.
 
 ## Introductions
 
@@ -49,7 +49,7 @@
 - **Middle school:** Your body squirts bile into the small intestine to help digest fat. For the spore, bile is an alarm clock: it tells it that it has reached a gut. It wakes up and climbs out of its coat.
 - **High school:** Bile salts, helped by the amino acid glycine, tell the spore that it is inside a gut. It germinates: it takes up water, sheds its coat and becomes an active bacterium that can feed and divide.
 - **College:** Cholate derivatives such as taurocholate, a primary bile salt, act together with glycine as co-germinants. In mice, spores could germinate in the contents of the small intestine both with and without antibiotics, so waking up is not where a healthy gut wins.
-- **PhD / MD:** The co-germinants were identified in vitro (Sorg and Sonenshein, 2008). In mice, spores germinated within 6 hours, and ex vivo work pointed to the small intestine as the site; caecal contents blocked germination unless antibiotics had been given (Koenigsknecht et al., 2015). Other authors place germination in the colon, and the site in humans has not been shown directly.
+- **PhD / MD:** The co-germinants were identified in vitro (Sorg and Sonenshein, 2008). In mice, spores germinated within 6 hours, and ex vivo work pointed to the small intestine as the site; in caecal contents they did not germinate (Koenigsknecht et al., 2015). In another study, antibiotics lifted that block (Theriot et al., 2014). Other authors place germination in the colon, and the site in humans has not been shown directly.
 
 ---
 
@@ -202,7 +202,9 @@ The crowd is the risk for the budget (12 ms a frame at 4× slowdown). Build and 
 
 ## Evidence
 
-"Abstract" means that the claim was checked against the abstract, and "text" against the full text. Nothing is in the fact-check ledger yet.
+"Abstract" means that the claim was checked against the abstract, and "text" against the full text.
+
+**In the ledger since 2027-01-01:** all 65 words and names of the stops are rows of page `gut` (`sections.axis`) in the [fact-check ledger](../FACTUAL_CHECK.md), each with its source, a link and a quote. After changing a text, run `node fact-check/scan.mjs --update` and check its row again. The introductions are in its row `fn:rideWord`. What only the pictures show is recorded below.
 
 | Source | Used for | Read | Kind |
 |---|---|---|---|
@@ -253,6 +255,20 @@ All looked up on 2026-12-31, in abstracts unless "text" is given.
 
 **Also changed:** the script said that the infection comes back in nearly a third of people, from the Cochrane review's introduction. Two other sources give 20–30% and 25–30% (Seekatz 2022, Gerding 2015), so it now says about one in four.
 
+### Looked up for the ledger
+
+On 2027-01-01 every text was read against its sources again.
+
+| Claim | Result | Source |
+|---|---|---|
+| Where spores wake (PhD) | **Corrected.** The first study saw no germination in caecal contents. That antibiotics lift the block is from another study | [Koenigsknecht 2015](https://doi.org/10.1128/iai.02768-14) (text), [Theriot 2014](https://doi.org/10.1038/ncomms4114) (text) |
+| Swallowed from hands and surfaces | Holds, for hospitals | [Barbut 2001](https://doi.org/10.1046/j.1198-743x.2001.00289.x) |
+| *R. bromii* and *Faecalibacterium* in cross-feeding | Holds: the first helps other species to use resistant starch, the second takes up acetate and makes butyrate | [Ze 2012](https://doi.org/10.1038/ismej.2012.4), [Wrzosek 2013](https://doi.org/10.1186/1741-7007-11-61) |
+| About 70% of colonocyte energy from butyrate | Holds for isolated cells: 73–75% with butyrate alone, 59–72% with glucose as well | [Roediger 1980](https://doi.org/10.1136/gut.21.9.793) |
+| Illness needs a strain that makes toxin | Holds, in hamsters: without both toxin genes the strain did no harm | [Kuehne 2010](https://doi.org/10.1038/nature09397) |
+| Septic shock | Holds, from a review of pseudomembranous colitis of any cause | [Jagirdhar 2023](https://doi.org/10.12998/wjcc.v11.i5.979) |
+| Resistant organisms passed on by a transplant | Holds: two patients, one donor; one patient died | [DeFilipp 2019](https://doi.org/10.1056/nejmoa1910437) |
+
 ### What only the pictures show
 
 Looked up on 2026-12-31. The pictures were corrected afterwards. "Drawn" is what the ride shows now.
@@ -270,6 +286,6 @@ Looked up on 2026-12-31. The pictures were corrected afterwards. "Drawn" is what
 
 ## For the owner to decide
 
-1. ~~Reading levels.~~ **All four** (owner, 2026-12-31). [Try them](microbiome-levels.html): the page hands a ride its words as the gut page will. Four PhD texts were shortened to fit a phone held sideways.
+1. ~~Reading levels.~~ **All four** (owner, 2026-12-31). Four PhD texts were shortened to fit a phone held sideways.
 2. **The title.** *War of the microbiome*, with the subtitle above. Stop 5 is there to correct the word "war".
 3. **The last stop.** Is the donor treatment welcome, or should the twin end at the recurrence?

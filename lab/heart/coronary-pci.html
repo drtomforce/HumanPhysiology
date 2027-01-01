@@ -1,0 +1,3069 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coronary stenting · PCI simulator</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#131b25;--edge:#283340;--muted:#9daebe;--fg:#edf3fa;--mint:#53e0ca;--track:#344351}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "Inter","Segoe UI",Arial,sans-serif}
+.wrap{width:min(1480px,94%);margin:auto}
+.row,button,h2,.menu{display:flex;align-items:center}
+button,select,input,summary{cursor:pointer;color:inherit;font:inherit}
+button,select,.menu{border:0;background:transparent;gap:8px;justify-content:center;white-space:nowrap;border-radius:8px}
+button{padding:9px 12px;font-weight:500;min-height:36px}
+button:hover,summary:hover{color:white;background:#ffffff0b}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--mint)}
+header{border-bottom:1px solid var(--edge);background:#10161f}
+header .wrap{height:74px;gap:18px}
+.brand{font-size:20px;font-weight:650;gap:12px;letter-spacing:-.6px}
+.brand svg,h2 svg,dialog a{color:var(--mint)}
+.slash{font-size:22px;color:#455260}
+h1{font-size:18px;letter-spacing:-.35px;font-weight:500}
+h2{font-size:18px;letter-spacing:-.4px;margin:0;gap:11px;font-weight:600}
+header button{color:#c3d0db}
+#guide{margin-left:auto}
+#reset,.menu,.tools,#expand,#volume{border:1px solid #33404e;background:#1a2430}
+#reset:hover,.menu:hover,.tools button:hover,#expand:hover,#volume:hover{background:#243240}
+main.wrap{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) clamp(326px,27vw,400px);gap:20px;align-items:start}
+section,dialog,aside,#level{background:var(--panel);border:1px solid var(--edge);border-radius:16px;min-width:0}
+#viewer{overflow:hidden;display:flex;flex-direction:column;min-height:clamp(550px,65vh,790px);align-self:stretch}
+#space{position:relative;flex:1;background:radial-gradient(ellipse at 50% 46%,#233241,#111924 72%,#101722)}
+#space:before{content:"";position:absolute;inset:0;background:radial-gradient(#9abbdd1c .8px,transparent 1px) center/23px 23px}
+#model,#leaders,#parts{position:absolute;inset:0;width:100%;height:100%}
+#model{cursor:grab}
+#model:active{cursor:grabbing}
+#parts,#leaders,.bottom{pointer-events:none}
+#parts button{position:absolute;pointer-events:auto;font-size:14px;letter-spacing:.1px;padding:4px 6px;min-height:26px;text-shadow:0 1px 5px #050708,0 0 3px #050708;color:#e3edf6}
+#parts button:hover,#parts button[aria-pressed=true]{color:var(--mint);background:#101722d9}
+.top,.bottom{position:absolute;left:20px;right:20px;gap:15px}
+.top{top:18px;pointer-events:none}
+.top>*,.tools{pointer-events:auto}
+.bottom{bottom:14px;justify-content:space-between}
+#axis{width:64px;height:64px}
+.hint{gap:7px;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--muted);font-size:13px}
+.hint b{padding:0 3px}
+.tools{border-radius:9px}
+.tools button,#expand{width:37px;padding:0}
+.tools button+button{border-left:1px solid var(--edge);border-radius:0}
+.menu{position:relative;border-radius:8px}
+select{appearance:none;padding:0 34px 0 13px;width:100%;height:40px;position:relative}
+option{background:var(--panel)}
+.menu:after,summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none;position:absolute;right:15px;top:calc(50% - 5px)}
+.top .menu svg{position:absolute;left:12px}
+#view{padding-left:39px;height:36px}
+#labels{margin-left:auto;gap:10px}
+#labels i{width:30px;height:17px;border-radius:9px;background:var(--track);padding:3px}
+#labels i:before{content:"";display:block;width:11px;height:11px;background:white;border-radius:50%}
+#labels[aria-pressed=true] i{background:var(--mint)}
+#labels[aria-pressed=true] i:before{transform:translateX(13px);background:#123036}
+aside,dialog,#level{box-shadow:0 10px 50px #0007;padding:20px}
+aside{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(94%,450px)}
+aside p{margin:6px 0 0;color:#c3d0db}
+aside button,dialog button{float:right;padding:4px;min-height:24px}
+#motion{gap:16px;background:#151e29;border-top:1px solid var(--edge);padding:14px 22px}
+#animate{border-radius:50%;background:var(--mint);color:#082426;width:36px;flex-shrink:0;padding:0}
+#speed{height:32px;font-size:13px}
+#motion label[for]{border-left:1px solid var(--track);padding-left:20px;color:#bfccda}
+#percent{min-width:40px;text-align:right;font-size:14px;color:var(--mint)}
+.panel{padding:23px 24px;display:flex;flex-direction:column;min-height:clamp(550px,65vh,790px);gap:0}
+.panel h2{margin-bottom:3px}
+.field,.parameter{display:block;color:#ced9e4;font-size:14px;margin:19px 0 8px}
+#vowels{gap:6px}
+#vowels button{border:1px solid #33404e;background:#1a2430;font-size:16px;flex:1;padding:6px}
+#vowels button[aria-pressed=true]{background:#153a3c;border-color:#44c8b7;color:var(--mint)}
+#vowels button:hover{border-color:var(--mint)}
+.parameter{margin:20px 0 0}
+output,strong{font-variant-numeric:tabular-nums}
+.parameter output{float:right;color:var(--mint);font-weight:600}
+input[type=range]{appearance:none;display:block;margin:0;min-width:0;width:100%;height:20px;background:transparent;--fill:linear-gradient(to right,var(--mint) var(--p),var(--track) var(--p))}
+.parameter input{margin-top:6px}
+input[type=range]::-webkit-slider-runnable-track{background:var(--fill);height:5px;border-radius:6px}
+input[type=range]::-moz-range-track{background:var(--fill);height:5px;border-radius:6px}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--mint);width:14px;height:14px;border:0;border-radius:50%;margin-top:-4.5px;box-shadow:0 0 0 2px #12222b}
+input[type=range]::-moz-range-thumb{background:var(--mint);width:14px;height:14px;border:0;border-radius:50%}
+input:disabled{opacity:.42;cursor:default}
+details{border-top:1px solid var(--edge);margin:18px 0 12px}
+summary{list-style:none;padding:15px 0 5px;position:relative;color:#c9d6e2}
+summary::-webkit-details-marker{display:none}
+summary:after{top:21px;right:5px}
+details[open] summary:after{transform:rotate(225deg)}
+#status{color:#f1bf83;font-size:13px;margin-bottom:8px}
+.listen{gap:10px;margin-top:auto;position:relative}
+.listen button{height:46px}
+#sound{background:var(--mint);color:#092326;flex:1;font-weight:600;font-size:15px}
+#sound:hover,#animate:hover{background:#86f7e4}
+#volume{width:46px}
+#level{position:absolute;bottom:53px;right:0;width:190px}
+#analysis{grid-column:1/-1;padding:18px 23px 12px}
+.bar{gap:28px;flex-wrap:wrap}
+.tabs{background:#0d141e;padding:4px;border-radius:9px}
+.tabs button{font-size:13px;color:var(--muted);padding:6px 13px;min-height:30px}
+.tabs button[aria-pressed=true]{background:#223541;color:var(--mint)}
+.metrics{margin-left:auto;gap:17px;font-size:13px;color:var(--muted)}
+.metrics span+span{border-left:1px solid var(--track);padding-left:17px}
+.metrics strong{font-weight:500;color:var(--fg);margin-left:5px;font-size:14px}
+#graph{display:block;width:100%;height:154px;margin-top:12px}
+footer.wrap{color:var(--muted);font-size:13px;justify-content:space-between;margin:16px auto 26px;gap:12px}
+dialog{max-width:min(94vw,560px);color:var(--fg);padding:28px}
+dialog p{line-height:1.6;color:#c3d0db}
+dialog::backdrop{background:#03080dba}
+#viewer.big{position:fixed;inset:0;z-index:3;border:0;border-radius:0;min-height:0}
+body:has(.big){overflow:hidden}
+@media(min-height:950px){.panel{justify-content:space-between}.listen{margin-top:0}}
+@media(max-width:1100px){.wrap{width:96%}main.wrap{gap:12px}.panel{padding:20px}.bar{gap:13px}.metrics{gap:10px}.metrics span+span{padding-left:10px}.hint{font-size:11px}#parts button{font-size:12px}}
+@media(max-width:950px){.metrics{margin-left:0}.hint{display:none}header .wrap{gap:10px}}
+@media(max-width:800px){main.wrap{grid-template-columns:1fr;margin-top:12px}.wrap{width:94%}#viewer{min-height:clamp(430px,65vh,600px)}.panel{min-height:0}.brand{font-size:0;gap:0}.slash{display:none}h1{font-size:17px}header .wrap{height:60px}header button{font-size:0;gap:0;padding:8px}#analysis{padding:16px}.bar{justify-content:space-between}.metrics{flex-wrap:wrap}.top,.bottom{left:10px;right:10px;gap:6px}.top{top:10px}.bottom{bottom:5px}#motion{gap:10px;padding:12px}#motion label[for]{display:none}#axis{width:52px;height:52px}footer.wrap{flex-wrap:wrap}}
+@media(max-width:530px){#parts button{font-size:11px;white-space:normal;line-height:1.15;max-width:80px;text-align:inherit}#labels{padding:6px;font-size:12px;gap:6px}#view{font-size:12px;padding-left:34px;padding-right:24px}.menu:after{right:11px}#analysis{padding:12px}.tabs button{padding:5px 9px}.metrics,.metrics strong{font-size:12px}.metrics{gap:6px}.metrics span+span{padding-left:6px}.metrics strong{margin-left:1px}#speed{padding-left:7px;padding-right:21px}.brand svg{width:29px}h1{font-size:15px}}
+#motion .menu{flex-shrink:0}
+#motion label[for]{flex-shrink:0}
+#phase{flex:1}
+button:disabled{opacity:.5;cursor:default}
+#space:has(aside:not([hidden])) .hint{visibility:hidden}
+.detail .hint{display:none}
+@media(max-width:530px){#parts button{max-width:72px;padding:3px}}
+.turning #leaders,.turning #parts{visibility:hidden}
+@media(min-width:801px) and (max-height:820px){
+  header .wrap{height:60px}
+  main.wrap{margin-top:16px;gap:14px}
+  #viewer,.panel{min-height:500px}
+  .panel{padding:17px 21px}
+  .parameter,.field{margin-top:13px}
+  details{margin:12px 0 6px}
+  #motion{padding:10px 20px}
+  #analysis{padding:12px 20px}
+  #graph{height:133px}
+}
+#save{color:#c3d0db;padding:8px;border:1px solid #33404e}
+#klabel{color:#aec0d2;font-size:13px;margin:12px 0 0 0}
+@media (max-width:1180px){
+  .bar{gap:12px}
+  .tabs button{padding-inline:9px}
+}
+@media (max-width:1040px){
+  #save{order:2;margin-left:auto}
+  .bar h2{order:1}
+  .tabs{order:3}
+  .metrics{order:4}
+}
+@media(max-width:800px){
+  .tabs{width:100%}.tabs button{flex:1}
+}
+@media(max-width:460px){
+  .tabs button{font-size:12px;padding:5px}
+}
+@media(max-width:360px){.tabs{display:grid;grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
+#panes{padding:4px;background:var(--bg);border-radius:8px;margin:12px 0 0}
+#panes button{flex:1;padding:5px 4px;min-height:30px;font-size:13px;color:var(--muted)}
+#panes [aria-pressed=true]{color:var(--mint);background:#243845}
+#layer{height:36px;font-size:13px}
+#layers{text-align:center;background:#101722;color:var(--muted);font-size:12px;padding:7px}
+#layers span:nth-child(1){color:#fff5dc}
+#layers span:nth-child(2){color:#eeb895}
+#layers span:nth-child(3){color:#e3cf90}
+#layers span:nth-child(4){color:#f18a86}
+#tissue{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:18px}
+#tissue strong{font-size:13px;color:var(--muted)}
+#tissue label{margin:0;font-size:13px}
+#tissue output{float:none;display:block}
+#tissue input{margin-top:0}
+#muscles .parameter,#tract .parameter{margin-top:12px}
+#muscles input,#tract input{margin-top:1px}
+.note,#window{font-size:13px;color:#aabaca}
+#window{display:flex;align-items:center;margin-top:14px;gap:12px;white-space:nowrap}
+#window input{width:min(60%,550px)}
+#analysis .tabs button{padding-inline:10px}
+.bar{gap:16px}
+#analysis .tabs{flex-wrap:wrap}
+@media(min-width:801px) and (max-width:1280px){
+  #analysis .bar{display:grid;grid-template-columns:1fr auto auto}
+  #analysis .tabs{grid-row:2;grid-column:1/-1;width:fit-content}
+  #analysis h2,#analysis .metrics,#save{order:0}
+}
+@media(max-width:800px){#analysis .tabs{display:grid;grid-template-columns:repeat(3,1fr)}}
+@media(max-width:570px),(min-width:801px) and (max-width:960px){
+  .top{flex-wrap:wrap;gap:5px;left:8px;right:8px}
+  #labels{font-size:0;gap:0;padding:4px}
+  #view{font-size:12px;height:34px;padding:0 23px 0 8px}
+  .top .menu svg{display:none}
+  #layer{height:34px;font-size:12px;padding-left:7px;padding-right:24px}
+  #expand{width:32px}
+}
+@media(max-width:370px){#analysis .tabs{grid-template-columns:repeat(2,1fr)}.top{gap:3px}#labels i{width:28px}#labels{padding:0}#layer,#view{font-size:11px}}
+#mouth{width:100%;margin-top:12px;background:#0d141e;border-radius:9px}
+
+/* Voice quest */
+#free{display:contents}
+:root{--gold:#ffda80;--plum:#29233b}
+#quest{grid-column:1/-1;gap:12px;padding:4px 22px 4px 10px;overflow:hidden;border-color:#39374c;background:radial-gradient(ellipse 195px 130px at 6% 80%,#483455,transparent),linear-gradient(108deg,#251f37,#191e31 56%,#221f34)}
+.buddy{width:93px;flex-shrink:0}
+.intro{min-width:135px}
+.intro h2{color:#fff3dc;font-size:20px;letter-spacing:-.6px}
+.intro span{font-size:13px;color:#c2b9d7}
+#trail{flex:1;list-style:none;padding:0 12px;justify-content:space-between;margin:0;gap:14px;counter-reset:trail}
+#trail li{color:#c8c3d9;display:flex;align-items:center;font-size:13px;font-weight:500;gap:8px;white-space:nowrap;counter-increment:trail}
+#trail li+li{flex:1}
+#trail li::before{content:counter(trail);display:grid;place-items:center;font:600 12px/1 Arial;width:25px;height:25px;border:1px solid #625874;border-radius:50%;background:#302b45;color:#e5d7ff}
+#trail li+li::after{content:"";order:-1;flex:1;height:1px;background:#484056;margin-right:6px}
+#trail .current{color:var(--gold)}
+#trail .current::before{color:#251c33;background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px #ffda801a}
+#trail .done::before{content:"✓";background:#155152;border-color:var(--mint);color:var(--mint);font-size:15px}
+#start,#advance,#again{background:var(--gold);color:#281c28;font-weight:650;letter-spacing:-.15px;padding:10px 17px}
+#start span{font-size:20px;line-height:1}
+#start:hover,#advance:enabled:hover,#again:hover{background:#ffebb5}
+#exit{border:1px solid #63596d;color:#e7e0f6}
+#exit svg{width:15px}
+#exit,#start{margin-left:auto}
+#lesson{display:flex;flex-direction:column;flex:1}
+.panel:has(#free[hidden]){border-color:#484052;background:linear-gradient(165deg,#262338,#141c27 60%)}
+.rank{color:var(--gold);font-size:12px;letter-spacing:1.2px;font-weight:650;text-transform:uppercase;justify-content:space-between}
+#step{outline:none}
+#restart{font-size:13px;letter-spacing:0;padding:5px 0 5px 8px;color:#cec8e1}
+#lesson h2,#finish h2{font-size:25px;line-height:1.2;margin:9px 0 12px;letter-spacing:-.75px}
+article p,#finish p{font-size:15px;color:#d9dcec;line-height:1.5;margin:10px 0 16px}
+article p b,#finish b{color:var(--gold)}
+article .miss,article .win{display:none}
+.prompt,#guess{font-size:14px;line-height:1.55;border-left:3px solid #b797ed;background:#b797ed12;border-radius:2px 8px 8px 2px;padding:12px;color:#e2d6f7}
+.prompt svg{float:left;margin:1px 9px 4px 0;color:#cda8ff}
+article details{border:0;margin:6px 0 12px;color:#c9c4da;font-size:14px}
+article summary{color:#caa5ff;width:fit-content;padding:9px 24px 9px 0}
+article summary:after{top:14px}
+#reading{background:#0d141e;border:1px solid #303346;border-radius:10px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#b1bfce;flex-wrap:wrap}
+#value{font-size:16px;color:var(--mint)}
+#gauge{width:100%;margin:7px 3px;height:6px;border-radius:8px;background:#314456;position:relative}
+#gauge:before{content:"";position:absolute;background:var(--gold);left:calc(var(--goal) - 3.26%);width:6.52%;height:14px;top:-4px;border-radius:3px}
+#gauge i{position:absolute;background:var(--mint);left:var(--x);height:14px;width:14px;top:-4px;transform:translateX(-50%);border-radius:50%;box-shadow:0 0 0 2px #0e2429}
+#feedback{margin:12px 0;font-size:14px;line-height:1.5;color:#ffbe97}
+#feedback.success{background:#123134;border:1px solid #205752;border-radius:10px;padding:13px;color:#c5f6ea}
+#feedback.success:before{display:block;content:"✓  Challenge complete";color:var(--mint);font-weight:bold;margin-bottom:4px}
+#advance{margin-top:auto;margin-bottom:4px}
+#predict,#choices{gap:7px}
+#predict button,#choices button,#mystery{border:1px solid #4d5069;border-radius:9px;background:#292d42;flex:1;min-height:44px;padding-inline:5px;font-weight:600}
+#mystery{width:100%;color:#e5d6ff;background:#392d50;margin-bottom:10px;border-color:#705390}
+#choices small{font-weight:400}
+#predict button:hover,#choices button:hover,#mystery:hover{border-color:var(--gold)}
+#choices button[aria-pressed=true]{border-color:var(--mint);background:#153a3c;color:var(--mint)}
+#finish h2{justify-content:center}
+#finish{text-align:center;margin:auto}
+#finish>svg{max-height:100px;width:53%;display:block;margin:auto auto 12px}
+#finish button{width:100%}
+#finish p{text-align:left}
+.souvenir{background:#0d141e;border-radius:10px;justify-content:space-between;padding:6px 6px 6px 12px;color:var(--mint)}
+#result{font-size:16px;outline:0}
+#finish #clip{width:auto;border:1px solid #335558;padding:8px;font-size:13px}
+#explore{color:#e5d6ff;margin:8px 0}
+.panel:has(#free[hidden]) .listen{margin-top:5px}
+@media(min-width:801px) and (max-height:820px){
+  .buddy{width:80px}
+  #lesson h2{font-size:23px}
+  article p{margin:6px 0 12px}
+  #lesson details{margin:3px 0 8px}
+}
+@media(max-width:1210px){
+  #trail{gap:8px;padding:0 6px}
+  #trail li{font-size:12px;gap:5px}
+  #trail li+li:after{margin:0}
+  #quest{padding-right:14px;gap:8px}
+  .buddy{width:76px}
+}
+@media(max-width:1070px){
+  #trail li{font-size:0;gap:0}
+  #trail li+li:after{margin-right:8px}
+  #trail{max-width:380px;margin:auto}
+  #quest.active #exit,#start{margin-left:0}
+}
+@media(max-width:800px){
+  #quest{padding:6px 12px 6px 4px}
+  #quest:not(.active) #trail,.active .intro{display:none}
+  #quest #start{margin-left:auto}
+  #quest.active .buddy{width:65px}
+  main:has(#quest.active) #viewer:not(.big){min-height:clamp(308px,43vh,430px)}
+  .panel:has(#free[hidden]){padding:14px 18px}
+  #lesson h2{margin:3px 0 8px;font-size:22px}
+  article p{margin:6px 0 12px}
+  article details{margin:1px 0 6px}
+  .prompt,#reading{padding:10px}
+  #feedback:empty{margin:6px}
+  #feedback{margin:8px 0}
+  #lesson .parameter{margin-top:8px}
+}
+@media(max-width:500px){
+  #quest{gap:3px;padding-right:9px}
+  .buddy{width:18%}
+  .intro{min-width:0}
+  .intro h2{font-size:17px}
+  .intro span{font-size:11px}
+  #start,#exit{padding:8px 10px;font-size:13px;gap:5px}
+  #trail{gap:3px}
+  #trail li+li:after{margin-right:3px}
+  #trail li:before{width:22px;height:22px}
+  #quest.active .buddy{width:14%}
+  main:has(#quest.active) #viewer:not(.big) #motion label[for]{display:block;padding:0;border:0;font-size:12px}
+}
+@media(max-width:355px){
+  .intro span{font-size:10px}
+  #start span,#exit svg{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes earned{from{transform:translateY(6px);opacity:.2}to{transform:none;opacity:1}}
+  @keyframes cheer{40%{transform:rotate(-8deg) scale(1.12)}75%{transform:rotate(5deg)}}
+  .success,#lesson article{animation:earned .24s ease-out}
+  #finish>svg,#trail .current.done:before,#quest:has(.current.done) .buddy,#quest:not(.active):has(#start:hover) .buddy{animation:cheer .52s ease}
+}
+#terms dt{color:var(--mint);font-weight:600}
+#terms dd{margin:4px 0 16px;color:#c3d0db}
+main:has(#find:not([hidden])):has(#lesson:not([hidden])) #viewer:not(.big) #info{display:none}
+#lesson:has(.success) article>:is(p:first-of-type,details,.prompt),#lesson:has(.success) #guess{display:none}
+#lesson:has(.success) article h2{margin-bottom:16px}
+#shape:has(canvas){text-align:center}
+#shape canvas{max-width:275px;display:block;margin:10px auto 6px}
+#lesson:has(.success) #reading{margin-top:7px}
+@media(min-width:801px) and (max-height:820px){
+  #tune p{font-size:14px}
+  #lesson .parameter{margin-top:9px}
+  #shape canvas{max-width:215px}
+}
+#quest:not(.active) #trail,#quest.active #discovery{display:none}
+#discovery,#discovery a{display:flex;align-items:center;gap:8px}
+#discovery{margin-left:auto;justify-content:end;flex:1}
+#discovery b{font-size:14px;color:#dfd7f0;margin-right:8px;font-weight:550}
+#discovery a{font-size:14px;white-space:nowrap;border:1px solid #49445f;border-radius:10px;padding:10px 15px;background:#ffffff05;color:#e3ddf1}
+#discovery a:hover{background:#ffffff0f;border-color:#9388b2}
+#discovery svg{width:18px;height:18px;fill:none;stroke:var(--mint);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#discovery a:nth-of-type(2) svg{stroke:#c5a6ff}
+#discovery a:nth-of-type(3) svg{stroke:var(--gold)}
+#quest #start{margin-left:10px}
+@media(max-width:1090px){#discovery b{display:none}#discovery a{font-size:13px;padding:10px;gap:5px}}
+@media(max-width:870px){
+  #quest:not(.active){flex-wrap:wrap;padding:6px 10px 10px;gap:5px}
+  #discovery{flex-basis:100%;margin:0;gap:5px}
+  #discovery a{flex:1;justify-content:center;padding:8px 3px}
+  #quest #start{margin-left:auto}
+}
+@media(max-width:400px){#discovery a{font-size:12px;gap:4px}#discovery svg{width:15px}}
+@media(max-width:355px){#discovery svg{display:none}}
+
+/* Both levels share the live voice, camera and selected control group. */
+.modes{display:flex;padding:4px;background:var(--bg);border:1px solid var(--edge);border-radius:11px;margin-bottom:18px}
+.modes label{position:relative;flex:1;text-align:center;padding:10px 0;border-radius:7px;color:#b6c4d4;font-size:14px;font-weight:600}
+.modes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.modes label:has(:checked){background:#204047;color:var(--mint)}
+.modes label:has(:focus-visible){outline:2px solid white}
+.modes label:hover{color:white}
+.introVoice,.fullHint{display:none}
+#quest.active{order:-1}
+main:has(#quest.active) .modes{display:none}
+.listen{order:1}
+.introVoice p+p{display:none}
+main:has(#simple:checked):not(:has(#quest.active)){
+  & #analysis,& #panes,& #free>h2,& #more,& #parameters label:has(#p2),
+  & .menu:has(#layer option:first-child:checked),& #axis{display:none}
+  & .introVoice,& .fullHint{display:block}
+  & .introVoice p,& .fullHint{color:#b4c4d4;font-size:14px;line-height:1.5;margin:6px 0 0}
+  & .fullHint{font-size:13px;margin-top:16px;border-top:1px solid var(--edge);padding-top:12px}
+  & .listen{margin-top:0;order:0;margin-bottom:4px}
+  &:has(#vowels button:disabled) .introVoice p:first-of-type{display:none}
+  &:has(#vowels button:disabled) .introVoice p+p{display:block}
+  & .introVoice{margin-bottom:16px}
+  & .bottom{justify-content:flex-end}
+  & #vowels button{font-size:0;min-height:40px}
+  & #vowels button:before{content:attr(data-vowel);font-size:15px}
+  & #status:empty{display:none}
+  & #viewer:not(.big){min-height:500px}
+  @media(max-width:800px){
+    & #viewer:not(.big){min-height:clamp(335px,46svh,450px)}
+    & .panel{padding:15px}
+    & .field{margin-top:12px}
+    & #labels{font-size:12px;gap:6px}
+    & .modes{margin-bottom:12px}
+    & .introVoice{margin-bottom:12px}
+  }
+}
+#strobe{padding:9px 10px 0;background:#151e29;color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
+#strobe:not([hidden])+#motion{border-top:0;padding-top:8px}
+#strobe:has(+ #motion #animate:disabled){color:#f1bf83}
+#speed{max-width:128px}
+@media(max-width:570px),(min-width:801px) and (max-width:960px){
+  #motion label[for]{display:none}
+  #motion{gap:6px;padding-inline:8px}
+  #speed{font-size:12px;max-width:102px}
+}
+main>.deeper{grid-column:1/-1;margin:0;padding:0 4px 12px}
+.deeper p{font-size:15px;line-height:1.6;max-width:74ch;margin:8px 0}
+main:has(#quest.active)>.deeper{display:none}
+</style>
+<style>#corCanvas {position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#corCanvas:active{cursor:grabbing}
+#space{min-height:440px}
+#spin{pointer-events:auto;color:var(--muted);gap:6px}
+#spin[aria-pressed=true],#dots[aria-pressed=true],#ecgToggle{color:var(--mint)}
+#motion{gap:12px}
+#phaseName{border-left:1px solid var(--track);padding-left:16px;color:#c5d6e5}
+#rate{margin-left:auto;color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap}
+#dots{color:var(--muted)}
+.panel{padding:21px 23px}
+.panel .field{margin:13px 0 5px}
+.panel select{height:36px;text-overflow:ellipsis}
+.panel .menu{width:100%;min-width:0}
+#info{margin:10px 0 0;color:#afc4d6;min-height:42px}
+#variants{margin:14px 0 0;border-bottom:1px solid var(--edge);padding-bottom:10px}
+#variants summary{padding:11px 0 1px}
+#variants summary:after{top:16px}
+.check{display:block;color:#cad9e8;padding-top:9px;cursor:pointer}
+.check input{accent-color:var(--mint)}
+.pair{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.pair>div{min-width:0}
+.parameter{margin:14px 0 9px}
+#presets button{flex:1}
+#presets [data-pct="100"][aria-pressed=true]{color:#ffac98;background:#502730}
+#status{margin:8px 0 0;font-size:13px}
+#status:empty{margin:0}
+#analysis .bar{display:flex;gap:8px 20px}
+#analysis h2,#analysis button{order:0}
+#ecgToggle{margin-left:auto}
+#ecg12{width:100%;display:block;height:234px;margin-top:8px}
+dialog{max-height:90dvh}
+#viewer.big #space{min-height:0}
+#viewer.big{height:100dvh}
+#viewer.big .hint{display:none}
+#save{gap:8px}
+@media(min-width:801px) and (max-height:820px){
+  .panel{padding:16px 19px}
+  .panel .field{margin:9px 0 5px}
+  .parameter{margin-top:10px}
+  #info{font-size:13px}
+}
+@media(max-width:800px){
+  #space{min-height:350px}
+  #viewer{min-height:clamp(420px,57dvh,610px)}
+  .panel{padding:18px}
+  #info{min-height:0}
+  #analysis .note{order:1;width:100%}
+  #ecg12{height:202px}
+  #motion{gap:8px;font-size:13px}
+  #phaseName{padding-left:10px}
+  #dots{font-size:0;gap:0;padding:6px}
+  #spin{font-size:12px}
+}
+@media(max-width:380px){#motion{gap:5px;font-size:12px;padding:8px}#phaseName{padding-left:5px}}
+</style>
+<style>main.wrap{grid-template-columns:minmax(0,1fr) clamp(400px,34vw,500px);gap:16px;margin-top:18px}
+#pci{padding:21px;min-height:auto;align-self:stretch}
+.heading,.nextRow,#resultRow{justify-content:space-between;gap:12px}
+#pci h2{margin:0;font-size:20px;letter-spacing:-.4px}
+.tag{font-size:12px;color:#75efdc;border:1px solid #285653;background:#133335;border-radius:20px;padding:4px 10px}
+.settings{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:12px}
+.settings .field{font-size:13px;margin:15px 0 6px}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 10px;gap:4px}
+#steps button{font-size:13px;color:#a8bed0;flex-direction:column;gap:6px;padding:3px 0 1px}
+#steps button:before{content:"";height:4px;width:100%;border-radius:8px;background:#344351}
+#steps button.done:before{background:#29766c}
+#steps button[aria-pressed=true]:before{background:var(--mint)}
+#steps button[aria-pressed=true]{color:var(--mint);font-weight:600}
+#steps button:hover,#restart:hover{color:white}
+#cutaway{background:radial-gradient(ellipse,#1c2837,#0e1621);border:1px solid #263747;border-radius:11px;overflow:hidden}
+#cut{display:block;width:100%;height:auto}
+.key{justify-content:space-around;font-size:12px;padding:0 6px 11px;color:#c0cfdd}
+.key span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:#c85765}
+.key span:nth-child(2):before{background:#eca746}
+.key span:nth-child(3):before{background:#d6e5f4}
+.key span:nth-child(4):before{background:#68bafa}
+#pci #status{min-height:84px;font-size:14px;color:#bdcfe1;margin:13px 0 10px;line-height:1.42}
+#status h3{margin:0 0 4px;color:#f1f5fa;font-size:16px}
+#metrics{border-block:1px solid var(--edge);padding:11px 0;margin-top:auto}
+#metrics>div{flex:1;font-size:12px;color:#b9ccdc}
+#metrics>div+div{border-left:1px solid var(--edge);padding-left:12px}
+#metrics span{color:#93acc3}
+#metrics strong{display:block;margin-top:3px;color:#e5eff9;font-weight:600;font-size:19px}
+#metrics strong em{font-style:normal;color:var(--mint)}
+.nextRow{margin-top:15px}
+.nextRow button{height:40px}
+#restart{color:var(--muted);border:1px solid #324254;padding-inline:14px}
+#next{flex:1;font-weight:650;color:#0b2627;background:var(--mint)}
+#next:hover{background:#9df6e8}
+#resultRow{margin-top:11px;color:#adc1d4;font-size:13px}
+#resultRow .menu{width:auto}
+#resultRow select{height:30px;font-size:13px}
+#extra{grid-column:1/-1;border:1px solid var(--edge);border-radius:12px;background:var(--panel);margin:0}
+#extra>summary{padding:15px 20px}
+#extra>summary:after{top:19px}
+#extra .panel{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;padding-top:0}
+#extra #variants{border:none}
+#analysis{margin:0}
+#animate:disabled{opacity:.55}
+#status #caption{font-size:14px}
+#footerText{max-width:70ch}
+@media(max-width:950px){
+ main.wrap{grid-template-columns:1fr}
+ #pci{padding:16px}
+ #viewer{min-height:clamp(360px,48vh,520px)}
+ #space{min-height:300px}
+ #extra .panel{display:block}
+ #cutaway{width:100%;max-width:490px;margin-inline:auto}
+ #metrics strong{font-size:17px}
+ #steps button,.key{font-size:12px}
+ #pci #status{min-height:0}
+ .settings select{font-size:13px;padding-left:9px}
+ #pci h2{font-size:18px}
+}
+@media(max-width:400px){
+ #pci{padding:13px}
+ .key{font-size:10px}
+ .settings .field{font-size:12px}
+ #metrics>div{font-size:11px}
+ #resultRow{font-size:12px}
+}
+#locate:after{display:none}
+#locate{font-size:13px;padding:0 12px;height:36px}
+#metrics strong{white-space:nowrap}
+#status #caption{line-height:1.4}
+#analysis .note{white-space:normal}
+#placement{border-top:1px solid var(--edge);background:#101a25;padding:12px 21px 14px;font-size:13px;color:#cad9e8}
+.posHeader,.ends{justify-content:space-between}
+.posHeader>div,.forkRow{gap:10px}
+#positionText{font-weight:600;color:#6be4cf;margin-left:4px}
+#placement select{height:30px;font-size:13px}
+#placement .menu:after{right:12px}
+#track{position:relative;margin:7px 0 0}
+#track #position{position:relative;background:transparent;--fill:transparent;cursor:ew-resize;height:26px}
+#rail{position:absolute;height:6px;top:10px;left:7px;right:7px;border-radius:4px;background:#354656}
+#rail>i{background:#ffbf65;height:100%;position:absolute;border-radius:4px}
+#ticks b{position:absolute;top:-3px;height:12px;width:2px;background:#d3dfea;box-shadow:0 0 0 1px #111924;transform:translateX(-1px)}
+#ticks b.chosen{height:17px;top:-6px;background:#fff}
+#ticks b.chosen:before{content:"";position:absolute;background:#fff;width:6px;height:6px;transform:rotate(45deg);top:-3px;left:-2px}
+.ends{color:#9cb4c8;font-size:12px}
+#trackTitle{color:#c6d6e5}
+.forkRow{margin-top:9px;min-height:34px}
+.forkRow .menu{width:37%;max-width:230px;flex-shrink:0}
+#forkText{line-height:1.35;color:#aec4d6}
+#forkText strong{color:#ffcb83;font-weight:600}
+#locate[aria-pressed=true]{color:var(--mint);border-color:#45beaf}
+#viewer.big #placement{display:none}
+@media(max-width:600px){
+ #placement{font-size:12px;padding:10px 12px}
+ #placement select{font-size:12px;padding-left:8px;padding-right:24px;text-overflow:ellipsis}
+ .forkRow .menu{width:44%}
+ .posHeader>div,.forkRow{gap:6px}
+ #locate{font-size:12px;padding:0 8px}
+ #trackTitle{font-size:11px}
+}
+#countdown{height:3px;background:#80c8ff;transform:scaleX(0);transform-origin:left center;border-radius:4px}
+#remaining{color:#90c7fc;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+#remaining.released{color:var(--mint)}
+#resultRow{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;line-height:1.2}
+#resultRow label:nth-of-type(2){margin-left:8px}
+#resultRow select{padding-left:9px;padding-right:24px}
+#resultRow .menu:after{right:10px}
+#response{grid-column:1/-1;padding:18px 22px 14px}
+.responseHead{justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.trendTools{gap:9px;color:#c9d6e5;font-size:13px}
+.bandLabel{display:flex;align-items:center;color:#abc1d3;gap:6px;margin-right:10px}
+.bandLabel:before{content:"";width:12px;height:12px;background:#263f5a;border:1px solid #466a91;border-radius:2px}
+#leadPick{height:32px;font-size:13px}
+#trendGrid{display:grid;grid-template-columns:144px minmax(0,1fr)}
+.readings{display:grid;grid-template-rows:repeat(3,53px);font-size:13px;color:#bfd0de}
+.readings>div{display:flex;flex-direction:column;justify-content:center;gap:1px}
+.readings strong{font-size:16px;font-variant-numeric:tabular-nums}
+#supplyNow{color:#55e4cb}#pressureNow{color:#89bfff}#stNow{color:#ffc278}
+#trend{width:100%;height:182px;display:block}
+#responseNote{font-size:13px;color:#aabed0;margin:6px 0 0;max-width:110ch}
+@media(max-width:600px){
+ #response{padding:15px 13px}
+ #trendGrid{grid-template-columns:102px minmax(0,1fr)}
+ .readings,.trendTools,#responseNote{font-size:12px}
+ .readings strong{font-size:14px}
+ .bandLabel{margin-right:auto}
+ .trendTools{width:100%;gap:5px}
+ #resultRow{font-size:12px}
+ #resultRow label:nth-of-type(2){margin-left:3px}
+ #pci #status .heading{flex-wrap:wrap;gap:2px 6px}
+}
+#trendPlay{order:2;border:1px solid #33404e;border-radius:8px;padding:0 12px;height:32px;min-width:68px;background:#1a2430;color:#7aebd8;font-size:13px}
+#trendPlay:hover{border-color:var(--mint)}
+.trendTools{margin-left:auto}
+@media(max-width:600px){#trendPlay{order:0}.trendTools{order:1}}
+</style><style>#cathModes,#projections{display:flex;padding:3px;border-radius:10px;background:#0b121b;border:1px solid var(--edge)}
+#cathModes button,#projections button{font-size:14px;min-height:32px;padding:5px 13px;color:#b9c9d8;border-radius:7px}
+#cathModes button[aria-pressed=true],#projections button[aria-pressed=true],#roadmap[aria-pressed=true]{color:var(--mint);background:#173439}
+body:not(.catheter) :is(#cathViewer,#cathPanel,#cathHelp),body.catheter main.wrap>:not(#cathViewer,#cathPanel,#analysis),
+body.catheter #save,body.catheter #help>:not(form,#cathHelp){display:none!important}
+#cathViewer{display:flex;align-self:stretch;overflow:hidden;flex-direction:column;background:#101823}
+.filmBar{padding:11px 15px;gap:12px}
+.filmBar strong{margin-right:auto;font-size:15px}
+#projections button{font-size:12px;padding:5px 10px}
+#projections:has(:disabled){display:none}
+#roadmap,#cathPlay,#manipulate button:not(.cathPrimary){border:1px solid #354658;background:#1a2634}
+#roadmap[aria-pressed=true]{border-color:#408981}
+#dragHint{margin:auto;color:#b3c3d2;font-size:13px;text-align:center}
+#cathRate{color:var(--mint);white-space:nowrap;font-variant-numeric:tabular-nums}
+#screen{flex:1;position:relative;min-height:435px;overflow:hidden;background:#080e14}
+#fluoro{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+#fluoro:active{cursor:grabbing}
+#screen span{position:absolute;background:#08121bd6;border-radius:5px;padding:5px 9px;left:15px;font:12px/1.35 monospace;pointer-events:none}
+#filmTag{top:14px;color:#d9e7f2}
+#screen #filmStatus{bottom:14px;left:auto;right:14px;color:var(--mint)}
+#cathPanel{padding:20px 22px;display:grid;gap:16px}
+#cathPanel .row{justify-content:space-between;gap:9px}
+#cathSteps{display:flex;list-style:none;padding:0;margin:0;gap:5px;color:var(--muted);font-size:13px}
+#cathSteps li{flex:1;text-align:center;padding-top:7px;border-top:3px solid #334455}
+#cathSteps li.past{border-color:#347e79}
+#cathSteps [aria-current=step]{border-color:var(--mint);color:var(--mint)}
+#instruction{min-height:99px;color:#c4d2e0;line-height:1.55}
+#instruction h3{margin:0 0 4px;color:#fff;font-size:16px}
+#cathPanel output,#waveLabel{color:#8fcbff;font-size:13px;text-align:right}
+#cathPanel input[type=range]{width:100%;margin:5px 0 12px;min-width:0;height:28px;accent-color:var(--mint)}
+#cathPanel .adjust{margin:5px 0 13px}
+#cathPanel .adjust input{margin:0}
+#cathPanel .adjust button{width:57px;flex-shrink:0;padding:4px;font-size:13px}
+#cathPanel [data-turn]{font-size:21px!important}
+#cathPanel .cathPrimary{background:var(--mint);color:#082122;font-weight:650;width:100%;min-height:42px}
+#cathPanel .cathPrimary:enabled:hover{background:#83f5df}
+#cathPanel .cathActions button{flex:1;min-height:42px;padding:8px}
+#cathPanel button:disabled{opacity:.42;cursor:default}
+#cathMonitor{border-top:1px solid var(--edge);padding-top:14px}
+#pressureStrip{display:block;width:100%;height:112px;background:#0a121b;margin-top:9px;border-radius:8px}
+#cathPanel small{color:var(--muted);font-size:12px}
+#cathPanel.contact :is(#waveLabel,#cathTitle),.contact #screen #filmStatus{color:#ffb170}
+@media(max-width:950px){
+  header .slash,header h1{display:none}
+  #cathPanel{gap:12px;padding:15px}
+  #screen{min-height:clamp(280px,44svh,440px)}
+  .filmBar{padding:8px 10px;gap:6px}
+  .filmBar strong{font-size:13px}
+  #projections button,#roadmap,#cathPlay{padding:5px 7px;font-size:12px}
+  #dragHint,#cathRate,#screen span{font-size:11px}
+  #instruction{min-height:0}
+}
+@media(max-width:520px){
+  header .wrap{gap:6px}
+  #cathModes button{font-size:13px;padding:4px 8px}
+  body.catheter main.wrap{margin-top:9px;gap:9px}
+  #cathPanel h2{font-size:16px}
+  #cathPanel .adjust{margin-bottom:7px}
+  #cathPanel .cathActions button{font-size:13px}
+  #cathPanel{gap:10px}
+  #cathNote{font-size:13px}
+  #screen span{left:10px}
+}
+@media(max-width:370px){
+  #cathModes button{font-size:12px;padding-inline:6px}
+  .filmBar:has(#projections :enabled) strong{display:none}
+  #roadmap{margin-left:auto}
+}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="icon-save" d="M12 3V15M7 10L12 15L17 10M4 15V20H20V15"/>
+<path id="icon-book" d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/>
+<path id="icon-reset" d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/>
+<path id="icon-cube" d="M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22"/>
+<path id="icon-expand" d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/>
+<path id="icon-shrink" d="M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20"/>
+<path id="icon-plus" d="M12 5V19M5 12H19"/>
+<path id="icon-minus" d="M5 12H19"/>
+<path id="icon-home" d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M12 8a4 4 0 1 0 .01 0"/>
+<path id="icon-wave" d="M1 12H4L7 6L10 19L14 3L17 16L20 12H23"/>
+<path id="icon-sliders" d="M3 6H6M10 6H21M3 12H14M18 12H21M3 18H8M12 18H21M6 6a2 2 0 1 1 4 0a2 2 0 1 1-4 0M14 12a2 2 0 1 1 4 0a2 2 0 1 1-4 0M8 18a2 2 0 1 1 4 0a2 2 0 1 1-4 0"/>
+<path id="icon-volume" d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/>
+<path id="icon-mouse" d="M5 10V9A7 7 0 1 1 19 9V15A7 7 0 1 1 5 15ZM12 6V10"/>
+<path id="icon-close" d="M6 6L18 18M6 18L18 6"/>
+<path id="icon-play" d="M7 5L19 12L7 19Z"/>
+<path id="icon-pause" d="M6 5H10V19H6ZM14 5H18V19H14Z"/>
+<path id="icon-stop" d="M6 6H18V18H6Z"/>
+</defs></svg>
+<header><div class="wrap row">
+<a href="https://drtomforce.github.io/HumanPhysiology/lab/index.html" class="brand row"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16V10L18 2L33 10V16M3 21V26L18 34L33 26V21M2 18.5H9L12 13L16 25L20 10L24 21L26 18.5H34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Heart</a>
+<span class="slash">/</span><h1>PCI</h1>
+<nav id="cathModes" aria-label="PCI exercises">
+<button id="openCath" aria-pressed="false" title="Start a right coronary case">Catheter lab</button>
+<button id="openPCI" aria-pressed="true">Stenting</button>
+</nav>
+<button id="guide" data-icon="book">Model guide</button><button id="reset" data-icon="reset">Reset</button>
+</div></header>
+<main class="wrap">
+<section id="cathViewer" aria-label="Simulated fluoroscopy">
+  <div class="row filmBar">
+    <strong id="fieldName">Right radial access</strong>
+    <div id="projections" role="group" aria-label="Projection">
+      <button data-angle="0" title="Anteroposterior">AP</button>
+      <button data-angle="35" title="Left anterior oblique">LAO</button>
+      <button data-angle="-35" title="Right anterior oblique">RAO</button>
+    </div>
+    <button id="roadmap" aria-pressed="true">Roadmap</button>
+  </div>
+  <div id="screen">
+    <canvas id="fluoro" tabindex="0" aria-label="Catheter view. Use the controls or arrow keys to move the active device."></canvas>
+    <span id="filmTag"></span><span id="filmStatus"></span>
+  </div>
+  <div class="row filmBar">
+    <button id="cathPlay">Pause</button>
+    <span id="dragHint"></span><span id="cathRate"></span>
+  </div>
+</section>
+<section id="cathPanel" aria-label="Catheter controls">
+  <div class="row"><h2>Find the right coronary artery</h2><button id="retry" title="Restart catheter exercise" aria-label="Restart catheter exercise" data-icon="reset"></button></div>
+  <ol id="cathSteps"><li>Wire</li><li>Catheter</li><li>Engage</li><li>Confirm</li></ol>
+  <div id="instruction" role="status"><h3 id="cathTitle"></h3><div id="cathNote"></div></div>
+  <div id="introduce">
+    <div class="row"><label for="cathWire">J-tip wire</label><output for="cathWire" id="wireAt"></output></div>
+    <input id="cathWire" type="range" min="0" max="100" value="0">
+    <div class="row"><label for="cathShaft">Right coronary catheter</label><output for="cathShaft" id="shaftAt"></output></div>
+    <input id="cathShaft" type="range" min="0" max="100" value="0">
+    <button id="feedDevice" class="cathPrimary"></button>
+  </div>
+  <div id="manipulate" hidden>
+    <div class="row"><label for="cathDepth">Shaft movement</label><output id="depthAt" for="cathDepth"></output></div>
+    <div class="row adjust"><button data-shift="-3" aria-label="Withdraw slightly">Pull</button><input id="cathDepth" type="range" min="0" max="100" value="26"><button data-shift="3" aria-label="Advance slightly">Push</button></div>
+    <div class="row"><label for="cathTurn">Rotation</label><output id="turnAt" for="cathTurn"></output></div>
+    <div class="row adjust"><button data-turn="-3" aria-label="Rotate left">↶</button><input id="cathTurn" type="range" min="-90" max="90" value="-82"><button data-turn="3" aria-label="Rotate right">↷</button></div>
+    <div class="row cathActions"><button id="inject">Test contrast</button><button id="toPCI" class="cathPrimary" disabled>RCA stenting →</button></div>
+  </div>
+  <div id="cathMonitor">
+    <div class="row"><strong>Tip pressure</strong><span id="waveLabel"></span></div>
+    <canvas id="pressureStrip" role="img" aria-label="Illustrative catheter pressure and lead II ECG on the same clock"></canvas>
+  </div>
+  <small>Simulated anatomy and device motion. For exploration only.</small>
+</section>
+
+<section id="viewer" aria-label="Interactive coronary arteries">
+<div id="space">
+<canvas id="corCanvas" tabindex="0" role="img" aria-label="Coronary arteries in 3D. Drag or use arrow keys to turn, plus and minus to zoom. Pick a vessel or choose its name in the branch list." data-export-name="Coronary arteries, 3D"></canvas>
+<div id="corViews" class="top row">
+<label class="menu" data-icon="cube"><select id="view" aria-label="Camera view">
+<option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="back">Back</option><option value="above">Above</option><option value="below">Below</option><option value="custom" disabled>Custom</option>
+</select></label>
+<select id="layer" hidden><option value="all">Both trees</option></select><button class="menu" id="locate" aria-pressed="false">Close-up</button>
+<button id="labels" aria-label="Labels" aria-pressed="true">Labels <i></i></button>
+<button id="expand" data-icon="expand" aria-label="Expand viewer" title="Expand viewer"></button>
+</div>
+<div class="bottom row">
+<button id="spin" aria-pressed="false" data-icon="reset">Spin</button>
+<span class="hint row" data-icon="mouse">Drag to rotate <b>·</b> Scroll to zoom</span>
+<div class="row tools"><button id="out" data-icon="minus" aria-label="Zoom out"></button><button id="in" data-icon="plus" aria-label="Zoom in"></button><button id="home" data-icon="home" aria-label="Restore view"></button></div>
+</div>
+</div>
+<div id="placement" role="group" aria-label="Treatment position">
+  <div class="row posHeader">
+    <label for="position">Lesion centre <output id="positionText" for="position"></output></label>
+    <div class="row"><label for="extent">Stent span</label>
+      <div class="menu"><select id="extent"><option value="12">12%</option><option value="30" selected>30%</option><option value="50">50%</option></select></div>
+    </div>
+  </div>
+  <div id="track"><div id="rail"><i></i><div id="ticks"></div></div>
+    <input id="position" type="range" min="0" max="100" step="1" value="74" aria-describedby="trackHelp">
+  </div>
+  <div class="row ends" id="trackHelp"><span>Origin</span><span id="trackTitle"></span><span>End</span></div>
+  <div class="row forkRow">
+    <div class="menu"><select id="fork" aria-label="Track a branch opening"></select></div>
+    <div id="forkText" role="status"></div>
+  </div>
+</div>
+<div id="motion" class="row">
+<button id="animate" aria-label="Pause animation"></button>
+<label class="menu"><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option><option value=".1">⅒×</option></select></label>
+<div id="phaseName"></div>
+<span id="rate"></span>
+<button id="dots" aria-pressed="true" data-icon="wave" aria-label="Show flow markers">Flow</button>
+</div>
+</section>
+<section id="pci" class="panel" aria-label="Stenting demonstration">
+<div class="row heading"><h2>Coronary stenting</h2><span class="tag">PCI demo</span></div>
+<div class="settings">
+<div><label class="field" for="stenWhere">Target artery</label><div class="menu"><select id="stenWhere"></select></div></div>
+<div><label class="field" for="stenIn">Initial narrowing</label><div class="menu"><select id="stenIn"><option>60%</option><option>70%</option><option selected>80%</option><option>90%</option></select></div></div>
+</div>
+<div id="steps" role="group" aria-label="Compare PCI stages">
+<button>Before</button><button>Delivery</button><button>Inflation</button><button>After</button>
+</div>
+<div id="cutaway">
+<canvas id="cut" width="960" height="360" role="img"></canvas>
+<div class="row key"><span>Artery wall</span><span>Plaque</span><span>Stent</span><span>Balloon</span></div>
+</div>
+<div id="countdown"></div>
+<div id="status"><div class="row heading"><h3 id="stageTitle" role="status"></h3><span id="remaining" hidden></span></div><div id="caption"></div></div>
+<div id="metrics" class="row">
+<div>Diameter narrowing<strong id="narrow"></strong></div>
+<div>Lumen area <span title="Compared with the normal cross-section of a circular artery">vs normal</span><strong id="area"></strong></div>
+</div>
+<div class="row nextRow"><button id="restart">Restart</button><button id="next"></button></div>
+<div id="resultRow" class="row"><label for="duration">Demo hold</label><div class="menu"><select id="duration"><option value="4">4 s</option><option value="8" selected>8 s</option><option value="12">12 s</option></select></div><label for="result">Residual narrowing</label><div class="menu"><select id="result"><option selected>10%</option><option>20%</option><option>30%</option></select></div></div>
+</section>
+<section id="response" aria-labelledby="responseHeading">
+  <div class="row responseHead">
+    <h2 id="responseHeading">Flow and ECG response</h2>
+    <button id="trendPlay" type="button">Pause</button>
+    <div class="row trendTools"><span class="bandLabel">Balloon present</span>
+      <label for="leadPick">ST lead</label><div class="menu"><select id="leadPick"></select></div>
+    </div>
+  </div>
+  <div id="trendGrid">
+    <div class="readings">
+      <div>Forward supply<strong id="supplyNow"></strong></div>
+      <div>Pressure ratio<strong id="pressureNow"></strong></div>
+      <div id="stLabel">ST shift<strong id="stNow"></strong></div>
+    </div>
+    <canvas id="trend" role="img" aria-label="Recent forward supply, pressure ratio and modelled ST shift on the same simulated clock"></canvas>
+  </div>
+  <p id="responseNote">Forward supply is capped at demand. The model allows a small collateral supply even when forward flow stops. The pressure ratio estimates the pressure beyond the lesion relative to the aorta at maximum dilation. The shaded interval shows balloon obstruction. Timing and ST shifts are illustrative.</p>
+</section>
+<section id="analysis" aria-label="Synchronous electrocardiogram">
+<div class="bar row"><h2 data-icon="wave">12-lead ECG</h2><span class="note" id="stageNote">Last 1.5 s · Each lead ends at the current beat</span>
+<button id="ecgToggle" aria-expanded="true" aria-controls="ecg12">Hide ECG</button></div>
+<canvas id="ecg12" role="img" aria-label="Twelve ECG leads synchronised to the arteries"></canvas>
+</section>
+<details id="extra"><summary>Anatomy, rhythm and activity</summary><div class="panel"><div>
+
+<label class="field" for="branch">Branch</label>
+<div class="menu"><select id="branch"></select></div>
+<p id="info" role="status"></p>
+</div><div><label class="field" for="dom">Coronary dominance</label>
+<div class="menu"><select id="dom"><option value="right">Right dominant</option><option value="co">Co-dominant</option><option value="left">Left dominant</option></select></div>
+</div><details id="variants"><summary>Anatomical variants</summary>
+<label class="check"><input id="ramus" type="checkbox"> Ramus intermedius</label>
+<label class="check"><input id="sa" type="checkbox"> SA nodal artery from circumflex</label>
+</details>
+<div class="pair">
+<div><label class="field" for="rhythm">Rhythm</label><div class="menu"><select id="rhythm">
+<option value="sinus">Sinus</option><option value="afib">Atrial fibrillation</option><option value="avb1">First-degree block</option><option value="wenck">Mobitz I</option><option value="mobitz2">Mobitz II</option><option value="avb3">Complete AV block</option><option value="lbbb">Left bundle block</option><option value="rbbb">Right bundle block</option><option value="saArrest">Sinus arrest</option>
+</select></div></div>
+<div><label class="field" for="activity">Activity</label><div class="menu"><select id="activity">
+<option value="rest">Rest</option><option value="exercise">Exercise</option><option value="sleep">Sleep</option><option value="meal">Meal</option>
+</select></div></div>
+</div>
+</div></details>
+</main>
+<footer class="wrap row"><span id="footerText">Teaching prototype · Illustrative results, schematic devices and compressed time. No patient-specific predictions.</span><button id="save" data-icon="save">Save artery view</button></footer>
+<dialog id="help"><form method="dialog"><button data-icon="close" aria-label="Close guide"></button></form>
+<div id="cathHelp">
+<h2>Finding the right coronary artery</h2>
+<p>This exercise starts with a sheath already at the right wrist and an example narrowing in the proximal right coronary artery (RCA). The wire follows a fixed path through the arm into the ascending aorta. Bring the catheter along the wire, then release its curve.</p>
+<p>The ostium is the opening into the artery. Drag vertically to move the catheter and horizontally to turn it, or use the arrow keys on the image. AP is a frontal projection. LAO and RAO are left and right anterior oblique views of the same geometry. A tip can overlap the opening in one projection and still miss it.</p>
+<p>Roadmap adds an outline and guidance. Test contrast shows a cloud in the aortic root or fills the artery selectively. Simulated wall contact or deep seating flattens the pressure trace and locks contrast. The ECG and pressure run on one clock. Pause shows a still contrast image.</p>
+<p>Opening Catheter lab starts a new RCA case. Stenting opens the separate stent exercise directly. The access wire is removed before engagement. The later coronary wire is a different device.</p>
+<p>Illustrative teaching model only. The path, catheter curve, pressure effects and contrast are schematic. This model cannot establish safe technique, position or injection in a patient.</p>
+</div><h2>Stenting the coronary arteries</h2>
+<p>Percutaneous coronary intervention (PCI) can widen a narrowed artery. The balloon expands a mesh tube called a stent. The stent stays behind to help hold the artery open.</p>
+<p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The gold section marks the lesion. Close-up centres the moving segment. The stent is shown through the vessel wall. Turn the model if a nearer vessel hides part of it. Choosing another target or initial narrowing starts a new comparison.</p>
+<p>Move the lesion and stent together. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
+<p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
+<p>Inflation runs on the heart clock. Demo hold sets the simulated time at full inflation. Pause stops the countdown and ECG together. Play resumes both. Deflate now ends the hold early. Forward markers stop from the balloon onward when the balloon fills the lumen. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
+<p>The response chart shows 24 simulated seconds. Forward supply is the fraction of estimated demand that blood through the lesion can meet. A separate small collateral allowance contributes to tissue supply. The pressure ratio estimates the contribution from forward flow alone at full dilation. ST shift uses the heart model’s reversible ischaemia response. The illustrative timing is compressed and does not specify a clinical inflation duration.</p>
+<p>This simplified example assumes a crossable narrowing and an uncomplicated result. The separate Catheter lab covers access. This demonstration omits device sizing, side-branch compromise, clot, tissue injury, poor microvascular reperfusion and late complications. It is for learning the mechanism, not for planning treatment.</p>
+<p>Turn the two arterial trees to see them from inside and out. Pale dots follow forward flow. Vessels farther away look darker. Select a vessel or a name to highlight its course. Use the arrow keys to turn and + or − to zoom.</p>
+<p>The two short open ends mark the origins at the aorta. The right coronary artery (RCA) is rose. The left main usually divides into the red left anterior descending artery (LAD) and the orange circumflex (LCx). The diagonals spread over the front of the left ventricle. Septal branches turn inward between the ventricles.</p>
+<p>Choose Back and change dominance. Watch which tree gives rise to the posterior descending and posterolateral branches. Try a third left main branch or change the origin of the sinus node artery under Anatomical variants.</p>
+<p>Diameters, lengths, branch counts and flow speeds are illustrative. The model shows common patterns. Individual anatomy varies.</p>
+</dialog>
+<script>// Canvas software renderer. Each scene owns its meshes, projection and pick list.
+const R3D = (() => {
+const D2R = Math.PI / 180;
+function makeCanvas(node){
+  const baseH = +node.getAttribute("height") || 300, c = { node, ctx: node.getContext("2d"), w: 0, h: 0 };
+  const fit = () => {
+    const w = node.parentElement.clientWidth - (node.offsetLeft - node.parentElement.offsetLeft > 0 ? 0 : 0);
+    const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9))) + (+node.dataset.more || 0); /* more: room a ride gains */
+    const dpr = window.__exportDpr || Math.min(2, window.devicePixelRatio || 1);
+    node.style.height = h + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(h * dpr);
+    c.w = cw; c.h = h; c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  new ResizeObserver(fit).observe(node); fit();
+  node.__fit = fit; /* the Export menu refits at its own resolution */
+  return c;
+}
+const v3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+function catmull(p0, p1, p2, p3, t){
+  const t2 = t * t, t3 = t2 * t;
+  return p1.map((_, i) => .5 * (2 * p1[i] + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t3));
+}
+function spline(pts, per){
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < per; k++) out.push(catmull(p0, p1, p2, p3, k / per));
+  }
+  out.push(pts[pts.length - 1].slice());
+  return out;
+}
+const rgbMemo = new Map();
+function rgb(cssColor){
+  let v = rgbMemo.get(cssColor);
+  if (!v){
+    const h0 = String(cssColor).trim().replace("#", ""), h = h0.length === 3 ? h0.split("").map(c => c + c).join("") : h0;
+    v = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    if (v.some(Number.isNaN)) v = [136, 136, 136];
+    rgbMemo.set(cssColor, v);
+  }
+  return v;
+}
+const cmix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math.min(255, c[1] * k) | 0, b = Math.min(255, c[2] * k) | 0; return al == null ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${al})`; };
+  function newell(P, f){ let nx = 0, ny = 0, nz = 0; for (let i = 0; i < f.length; i++){ const a = f[i] * 3, b = f[(i + 1) % f.length] * 3; nx += (P[a + 1] - P[b + 1]) * (P[a + 2] + P[b + 2]); ny += (P[a + 2] - P[b + 2]) * (P[a] + P[b]); nz += (P[a] - P[b]) * (P[a + 1] + P[b + 1]); } return [nx, ny, nz]; }
+  function centroid(P, f){ let x = 0, y = 0, z = 0; for (const i of f){ x += P[i * 3]; y += P[i * 3 + 1]; z += P[i * 3 + 2]; } return [x / f.length, y / f.length, z / f.length]; }
+
+// localToWorld rotates local axes. Bounds are measured in world space.
+function scene(cam, localToWorld, DC = 7) {
+  let faceItems = [];
+  const LIGHT = v3.norm([-.45, .6, .75]);
+  /* ---------- meshes ---------- */
+  const meshes = [];
+  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
+  function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
+    const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
+    for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
+    for (let i = 0; i < nla; i++) for (let j = 0; j < nlo; j++) faces.push([i * nlo + j, i * nlo + (j + 1) % nlo, (i + 1) * nlo + (j + 1) % nlo, (i + 1) * nlo + j]);
+    return mesh("sphere", part, dirs.length, faces, { c, dirs });
+  }
+  /* vessels and auricles: tubes in world coordinates. rf(t) shapes the radius along the tube (t from 0 to 1);
+     tone "atrium" draws a tube as atrial muscle; caps: false leaves the ends open (a tapered tip closes itself) */
+  function tube(part, start, offs, r, col, per = 5, nr = 14, o = {}){
+    const pts = spline(offs.map(q => v3.add(start, q)), per), rings = [], faces = [], rf = o.rf || (() => 1);
+    let ref = [0, 0, 1];
+    pts.forEach((p, i) => {
+      const t = v3.norm(v3.sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), s = rf(i / (pts.length - 1));
+      if (Math.abs(v3.dot(t, ref)) > .95) ref = Math.abs(t[0]) < .9 ? [1, 0, 0] : [0, 1, 0];
+      const a = v3.norm(v3.sub(ref, v3.mul(t, v3.dot(t, ref)))), b = v3.cross(t, a); ref = a;   /* parallel transport: no twist */
+      for (let k = 0; k < nr; k++){ const ang = 2 * Math.PI * k / nr; rings.push({ c: p, s, e: v3.add(v3.mul(a, Math.cos(ang)), v3.mul(b, Math.sin(ang))) }); }
+    });
+    for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < nr; k++) faces.push([i * nr + k, i * nr + (k + 1) % nr, (i + 1) * nr + (k + 1) % nr, (i + 1) * nr + k]);
+    const last = pts.length - 1, caps = o.caps !== false;
+    if (caps){ faces.push([...Array(nr).keys()].reverse().map(k => k)); faces.push([...Array(nr).keys()].map(k => last * nr + k)); }
+    return mesh("tube", part, rings.length, faces, { rings, r, col, pts, caps, tone: o.tone });
+  }
+  /* ---------- camera ---------- */
+  let MX = null;
+  function begin(w, h, CEN){
+    F = Math.min(w, h) * .47 / CEN.r; CX = w / 2; CY = h / 2;
+    const cy = Math.cos(cam.yaw * D2R), sy = Math.sin(cam.yaw * D2R), cp = Math.cos(cam.pitch * D2R), spp = Math.sin(cam.pitch * D2R);
+    const W = p => { const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy; return [x1, p[1] * cp - z1 * spp, p[1] * spp + z1 * cp]; };
+    const Hm = [W(localToWorld([1, 0, 0])), W(localToWorld([0, 1, 0])), W(localToWorld([0, 0, 1]))], Wm = [W([1, 0, 0]), W([0, 1, 0]), W([0, 0, 1])], c = W(CEN.c);
+    MX = { Hm, Wm, c };
+    return F;
+  }
+  let F = 1, CX = 0, CY = 0;
+  function xform(src, dst, scr, n, local){
+    const M = local ? MX.Hm : MX.Wm, c = MX.c;
+    for (let k = 0; k < n; k++){
+      const x = src[k * 3], y = src[k * 3 + 1], z = src[k * 3 + 2];
+      const X = x * M[0][0] + y * M[1][0] + z * M[2][0] - c[0], Y = x * M[0][1] + y * M[1][1] + z * M[2][1] - c[1], Z = x * M[0][2] + y * M[1][2] + z * M[2][2] - c[2];
+      dst[k * 3] = X; dst[k * 3 + 1] = Y; dst[k * 3 + 2] = Z;
+      const q = F * DC / (DC - Z); scr[k * 2] = CX + X * q; scr[k * 2 + 1] = CY - Y * q;
+    }
+  }
+  const rotN = (n, local) => { const M = local ? MX.Hm : MX.Wm; return [n[0] * M[0][0] + n[1] * M[1][0] + n[2] * M[2][0], n[0] * M[0][1] + n[1] * M[1][1] + n[2] * M[2][1], n[0] * M[0][2] + n[1] * M[1][2] + n[2] * M[2][2]]; };
+  /* the camera direction that looks straight at a local-frame normal */
+  function faceDir(nh){
+    const d = localToWorld(nh), yaw = Math.atan2(-d[0], d[2]), z1 = -d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw);
+    return { yaw: yaw / D2R, pitch: Math.min(70, Math.max(-70, Math.atan2(d[1], z1) / D2R)) };
+  }
+
+  // The model supplies the material. All visible faces share the lighting pass.
+  function faces(material, col, selPart, hover, ctx) {
+    const items = faceItems;
+    items.length = 0;
+    /* faces */
+    for (const m of meshes){
+      const P = m.cp;
+      // Share unit normals across the curved surface, keeping cut rims sharp.
+      const normals = m.normals;
+      normals.fill(0);
+      const end = m.faces.length - (m.caps ? 2 : 0);
+      for (let i=0; i<m.faces.length; i++) {
+        const f=m.faces[i], item=m.drawItems[i];
+        let nx=0, ny=0, nz=0, cx=0, cy=0, cz=0;
+        for (let a=0; a<f.length; a++) {
+          const p=f[a]*3, q=f[(a+1)%f.length]*3;
+          nx += (P[p+1]-P[q+1])*(P[p+2]+P[q+2]);
+          ny += (P[p+2]-P[q+2])*(P[p]+P[q]);
+          nz += (P[p]-P[q])*(P[p+1]+P[q+1]);
+          cx+=P[p]; cy+=P[p+1]; cz+=P[p+2];
+        }
+        const scale=m.sign[i]/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+        nx*=scale; ny*=scale; nz*=scale;
+        item.z=cz/f.length;
+        item.visible=nx*(-cx)+ny*(-cy)+nz*(DC*f.length-cz)>0;
+        if(i<end) for(const v of f) {
+          normals[3*v]+=nx; normals[3*v+1]+=ny; normals[3*v+2]+=nz;
+        }
+      }
+      // Light each shared vertex once. A broad key and a soft edge light
+      // keep curved surfaces readable even on the reduced mesh.
+      const light = m.light;
+      for (let v=0; v<m.n; v++) {
+        const x=normals[3*v], y=normals[3*v+1], z=normals[3*v+2];
+        const inv=1/(Math.sqrt(x*x+y*y+z*z)||1);
+        const lam=(x*LIGHT[0]+y*LIGHT[1]+z*LIGHT[2])*inv;
+        const front=Math.max(0,z*inv), rim=1-front;
+        const half=Math.max(0,.54*lam+.46*front);
+        light[v]=.63+.44*lam+.13*front+.19*rim*rim+.17*Math.pow(half,18);
+      }
+      const boost = m.part === selPart || hover === m.part ? 1.12 : 1;
+      for (let i=0; i<m.faces.length; i++) {
+        const item=m.drawItems[i];
+        if (!item.visible) continue;
+        items.push(item);
+        const base=material(m,i,col);
+        if(i>=end) { item.rim=base; continue; }
+        const f=item.f, S=m.sp;
+        const gain=boost*(m.ao ? m.ao[i] : 1);
+        const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
+        const mid=(a+b+c+d)*.25;
+        // Fit a linear light field in screen coordinates to the four
+        // corners. Near-flat and edge-on faces need only one colour.
+        const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5;
+        const span=Math.abs(du)+Math.abs(dv);
+        if (span < (m.kind==="tube" ? .105 : .075)) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const p=f[0]*2, q=f[1]*2, r=f[2]*2, t=f[3]*2;
+        const ux=(S[q]+S[r]-S[p]-S[t])*.5, uy=(S[q+1]+S[r+1]-S[p+1]-S[t+1])*.5;
+        const vx=S[r]-S[p]-ux, vy=S[r+1]-S[p+1]-uy;
+        const gx=du*vy-dv*uy, gy=dv*ux-du*vx;
+        const scale=.5*span*(ux*vy-uy*vx)/(gx*gx+gy*gy || 1);
+        const dx=gx*scale, dy=gy*scale;
+        if (dx*dx+dy*dy<1) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const x=(S[p]+S[q]+S[r]+S[t])*.25, y=(S[p+1]+S[q+1]+S[r+1]+S[t+1])*.25;
+        const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
+        g.addColorStop(0,rgbs(base,(mid-span*.5)*gain));
+        g.addColorStop(1,rgbs(base,(mid+span*.5)*gain));
+        item.col=g;
+      }
+    }
+    return items;
+  }
+
+  // Draw the wall and lumen in the projected cut plane. Scaling the ring
+  // about its centre preserves foreshortening, including edge-on views.
+  function opening(ctx, S, f, base) {
+    let x=0, y=0, extent=0;
+    for (const k of f) { x+=S[2*k]; y+=S[2*k+1]; }
+    x/=f.length; y/=f.length;
+    for (const k of f) extent=Math.max(extent,Math.abs(S[2*k]-x),Math.abs(S[2*k+1]-y));
+    function disc(scale, top, bottom) {
+      const paint=ctx.createLinearGradient(x,y-extent,x,y+extent);
+      paint.addColorStop(0,rgbs(base,top));
+      paint.addColorStop(1,rgbs(base,bottom));
+      ctx.beginPath();
+      for (const k of f) ctx.lineTo(x+(S[2*k]-x)*scale,y+(S[2*k+1]-y)*scale);
+      ctx.closePath();
+      ctx.fillStyle=paint;
+      ctx.fill();
+    }
+    disc(1,1.34,.83);
+    disc(.78,.21,.56);
+  }
+
+  // Custom strokes and opaque polygons share the same depth order.
+  function paint(ctx, items, drawChunk, col, selPart) {
+    items.sort((a, b) => a.z - b.z);
+    faceItems = items;
+    ctx.lineJoin = "round";
+    for (const it of items){
+      if (it.t === 0){
+        const S = it.m.sp, f = it.f;
+        if (it.rim) { opening(ctx,S,f,it.rim); continue; }
+        ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
+        for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
+        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
+      } else drawChunk(ctx, it, col, selPart);
+    }
+  }
+  /* the mesh drawn on top at a screen point */
+  function topFace(x, y, item){
+    for (let i = faceItems.length - 1; i >= 0; i--){
+      const it = faceItems[i]; if (it.t) continue;
+      const S = it.m.sp, f = it.f; let inside = false;
+      // Reject most quads before testing individual edges for label occlusion.
+      if (f.length===4) {
+        const a=S[f[0]*2], b=S[f[1]*2], c=S[f[2]*2], d=S[f[3]*2];
+        if (x<Math.min(a,b,c,d) || x>Math.max(a,b,c,d)) continue;
+      }
+      for (let a = 0, b = f.length - 1; a < f.length; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; }
+      if (inside) return item ? it : it.m;
+    }
+    return null;
+  }
+  return { meshes, mesh, sphere, tube, begin, xform, rotN, faceDir, faces, paint, topFace };
+}
+/* The gesture of every 3D view, live, lab and ride: one finger or the mouse turns the model both ways, and what is
+   under it follows (right: yaw up, down: pitch up). A press that hardly moves is a tap. A second finger does nothing.
+   It measures from the page position, since the units of movementX differ between browsers. */
+function turnable(node, { turn, start = () => {}, tap = () => {}, hover = () => {}, speed = .45 }){
+  let at = null;
+  node.style.touchAction = "none";
+  node.addEventListener("pointerdown", e => {
+    if (at || !e.isPrimary || e.button > 0) return;
+    at = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    try { node.setPointerCapture(e.pointerId); } catch(_){}
+    start(e);
+  });
+  node.addEventListener("pointermove", e => {
+    if (!at){ hover(e); return; }
+    if (e.pointerId !== at.id) return;
+    const dx = e.clientX - at.x, dy = e.clientY - at.y;
+    if (!at.moved && Math.hypot(dx, dy) < 5) return;
+    at.moved = true; at.x = e.clientX; at.y = e.clientY;
+    turn(dx * speed, dy * speed);
+  });
+  node.addEventListener("pointerup", e => { if (!at || e.pointerId !== at.id) return; const tapped = !at.moved; at = null; if (tapped) tap(e); });
+  for (const type of ["pointercancel", "lostpointercapture"]) node.addEventListener(type, e => { if (at && e.pointerId === at.id) at = null; });
+}
+return { scene, makeCanvas, turnable, v3, catmull, rgb, cmix, rgbs, newell, centroid };
+})();
+</script>
+<script>// Copied by copy-simulation.mjs from organs/heart.html. No organ UI or second clock.
+"use strict";
+function coronarySimulation(state){
+const PHASES = [
+  { id: "sleep", label: "Sleep", rep: 3, color: "#5b62b3", vitals: { hr: 52, sbp: 105, dbp: 63, rr: 11.5, sv: 74, temp: 36.5 } },
+  { id: "rest", label: "Rest", rep: 10.5, color: "#2f8f83", vitals: { hr: 68, sbp: 118, dbp: 76, rr: 14, sv: 69, temp: 36.9 } },
+  { id: "meal", label: "Meal", rep: 12.75, color: "#d08a26", vitals: { hr: 74, sbp: 117, dbp: 76, rr: 14, sv: 69, temp: 37 } },
+  { id: "exercise", label: "Exercise", rep: 17.5, color: "#d9473a", vitals: { hr: 152, sbp: 165, dbp: 76, rr: 26, sv: 106, temp: 37.9 } }
+];
+const O={state:()=>state, vitals:()=>PHASES.find(p=>p.id===state.phase).vitals};
+// Nodal effects follow the selected anatomy. See copy-simulation.mjs.
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const gauss = (x, mu, s) => Math.exp(-((x - mu) * (x - mu)) / (2 * s * s));
+const rand = (() => { let a = 12345; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
+
+const SEG_NAMES = ["", "Basal anterior", "Basal anteroseptal", "Basal inferoseptal", "Basal inferior", "Basal inferolateral", "Basal anterolateral",
+  "Mid anterior", "Mid anteroseptal", "Mid inferoseptal", "Mid inferior", "Mid inferolateral", "Mid anterolateral",
+  "Apical anterior", "Apical septal", "Apical inferior", "Apical lateral", "Apex"];
+const OWN = { lm: [], ladProx: [1, 2], ladMid: [7, 8, 13], ladDist: [14, 17], d1: [12], lcx: [6], om: [5, 11, 12, 16],
+  rcaProx: [], rcaDist: [], pl: [4, 10, 15], pda: [3, 9] };
+const ST_SIG = {
+  ladProx: { V1: .12, V2: .1, aVL: .08, I: .05, aVR: .03 },
+  ladMid: { V2: .2, V3: .25, V4: .15, III: -.06, aVF: -.04 },
+  ladDist: { V3: .05, V4: .12, V5: .14, V6: .1, II: .03 },
+  d1: { I: .1, aVL: .14, V2: .05, III: -.1, aVF: -.06, II: -.03 },
+  lcx: { I: .05, aVL: .06, V1: -.08, V2: -.12, V3: -.08 },
+  om: { V5: .1, V6: .12, I: .04, aVL: .05, V2: -.05 },
+  rcaProx: { V1: .1, III: .03, aVR: -.02 },
+  rcaDist: {},
+  pl: { II: .1, III: .15, aVF: .14, V6: .04, V1: -.04, V2: -.1, I: -.05, aVL: -.1 },
+  pda: { II: .04, III: .08, aVF: .06, aVL: -.04 },
+  lm: { aVR: .12 }
+};
+const OCCL_LABEL = { lm: "left main", ladProx: "proximal LAD", ladMid: "mid LAD", d1: "first diagonal", lcx: "circumflex", om: "obtuse marginal",
+  rcaProx: "proximal RCA", rcaDist: "distal RCA", pda: "posterior descending artery" };
+function children(seg, dom){
+  return ({ lm: ["ladProx", "lcx"], ladProx: ["ladMid", "d1"], ladMid: ["ladDist"],
+    lcx: ["om", ...(dom === "left" ? ["pl", "pda"] : dom === "co" ? ["pl"] : [])],
+    rcaProx: ["rcaDist"], rcaDist: dom === "right" ? ["pl", "pda"] : dom === "co" ? ["pda"] : [] })[seg] || [];
+}
+function downstream(seg, dom){ const out = [seg]; for (const c of children(seg, dom)) out.push(...downstream(c, dom)); return out; }
+function owner(seg, dom){ /* which main artery a segment's blood comes from */
+  if (["lm"].includes(seg)) return "lm";
+  if (["ladProx", "ladMid", "ladDist", "d1"].includes(seg)) return "lad";
+  if (["lcx", "om"].includes(seg)) return "lcx";
+  if (["rcaProx", "rcaDist"].includes(seg)) return "rca";
+  if (seg === "pda") return dom === "left" ? "lcx" : "rca";
+  if (seg === "pl") return dom === "right" ? "rca" : "lcx";
+  return "lad";
+}
+function territoryOwner(n, dom){ for (const [seg, list] of Object.entries(OWN)) if (list.includes(n)) return owner(seg, dom); return "lad"; }
+function segOwner(n, dom){ if (n === 12) return "lcx"; return territoryOwner(n, dom); }
+
+const LEADS = {
+  I:   { p: .08, q: -.04, r: .55, s: -.08, t: .18 },  II:  { p: .14, q: -.05, r: 1.0, s: -.15, t: .28 },
+  III: { p: .06, q: -.03, r: .45, s: -.12, t: .10 },  aVR: { p: -.1, q: 0, r: .08, s: -.65, t: -.22 },
+  aVL: { p: .03, q: -.04, r: .32, s: -.12, t: .06 },  aVF: { p: .10, q: -.04, r: .72, s: -.13, t: .19 },
+  V1:  { p: .07, q: 0, r: .18, s: -.85, t: -.04 },    V2:  { p: .07, q: 0, r: .35, s: -1.15, t: .32 },
+  V3:  { p: .07, q: 0, r: .7, s: -.75, t: .38 },      V4:  { p: .07, q: -.03, r: 1.25, s: -.35, t: .36 },
+  V5:  { p: .07, q: -.07, r: 1.15, s: -.18, t: .28 }, V6:  { p: .07, q: -.07, r: .85, s: -.08, t: .22 }
+};
+const LATERAL = new Set(["I", "aVL", "V5", "V6"]), RIGHTP = new Set(["V1", "V2", "V3"]);
+
+const PRESET = { sleep: { c: .95, a: 1.03, p: 1.0 }, rest: { c: 1, a: 1, p: 1 }, meal: { c: 1.02, a: .96, p: 1.0 }, exercise: { c: 2.7, a: .41, p: 2.0 } };
+const RHYTHM_IDS = ["sinus", "avb1", "wenck", "mobitz2", "avb3", "rbbb", "lbbb", "afib", "saArrest"];
+const DT = 0.00025, REC_DT = 0.002, REC_N = 4096;
+const ART = {
+  young:    { comp: 1,   ptt: .13, dT: .32, k: .42, tau: .04,  tone: 1 },
+  older:    { comp: .7,  ptt: .1,  dT: .27, k: .55, tau: .05,  tone: .8 },
+  athero:   { comp: .45, ptt: .07, dT: .215, k: .45, tau: .05,  tone: .5 },
+  stenosis: { comp: .45, ptt: .2,  dT: .19, k: .3,  tau: .12,  tone: .22 },
+  cold:     { comp: 1,   ptt: .15, dT: .29, k: .58, tau: .045, tone: .18 },
+  warm:     { comp: 1,   ptt: .14, dT: .32, k: .25, tau: .03,  tone: 2.2 }
+};
+const ART_IDS = Object.keys(ART);
+
+const R_MIN = .25;
+const CA0 = 1.6, CA_K = 24, CA_LO = .3, CA_HI = 1.8;
+const STEN_LOSS = { lm: 10, d1: .5, om: .5, pda: .5 };
+function maxFlow(sten, pn, k = 1){
+  if (sten >= 100) return 0;
+  const a = (1 - sten / 100) ** 2, f = k * .0002 * (1 / (a * a) - 1), q = k * .0002 * (1 / a - 1) ** 2, b = R_MIN + f;
+  return q < 1e-9 ? pn / b : (-b + Math.sqrt(b * b + 4 * q * pn)) / (2 * q);
+}
+const flowShare = (seg, dom) => seg === "lm" ? .9 : owner(seg, dom) === "rca" ? .85 : .55;
+const VALVE_IDS = ["as", "ar", "ms", "mr"];
+function valveParams(v, s){
+  return { aoA: v === "as" ? 3.5 * Math.pow(.6 / 3.5, s) : 0, mvA: v === "ms" ? 5 * Math.pow(.7 / 5, s) : 0, mrE: v === "mr" ? .5 * s : 0, arE: v === "ar" ? .4 * s : 0,
+    kd: v === "as" ? 1 + 1.1 * s * s : 1, emax: v === "as" ? 1 + .3 * s : 1, vd: v === "ar" ? 75 * s : v === "mr" ? 55 * s : 0, la: v === "mr" ? 1 - .5 * s : v === "ms" ? 1 - .4 * s : 1 };
+}
+function orifice(dp, R, A){ if (dp <= 0) return 0; const k = 1 / (2500 * A * A); return (-R + Math.sqrt(R * R + 4 * k * dp)) / (2 * k); }
+function valveGrade(v, s){
+  const p = valveParams(v, s);
+  if (v === "as") return p.aoA < 1 ? "severe" : p.aoA <= 1.5 ? "moderate" : "mild";
+  if (v === "ms") return p.mvA <= 1.5 ? "severe" : "mild";
+  if (v === "mr") return p.mrE >= .4 ? "severe" : p.mrE >= .2 ? "moderate" : "mild";
+  if (v === "ar") return p.arE >= .3 ? "severe" : p.arE >= .1 ? "moderate" : "mild";
+  return "";
+}
+const makeHeart = () => {
+  const S = {
+    t: 0, Vlv: 125, Vla: 60, Pa: 85, Plv: 5, Pla: 8, Qmv: 0, Qav: 0, el: 0, lca: 0, rca: 0,
+    rhythm: "sinus", tone: 0, user: { p: 1, a: 1, c: 1 }, dom: "right", occl: null, sten: 100, art: "young",
+    hr: 68, mech: { ...PRESET.rest },
+    P: [], V: [], pend: [], nextP: 0.3, wk: 0, m2: 0, lastV: -1, tvPrev: -1, nextAF: 0.4,
+    phase: 3, aopen: 0, mopen: 1,
+    valve: "none", vsev: .7, vp: valveParams("none", 0), ppvX: 0, coRef: 0, a2ref: .3, a2d: .3,
+    snd: [], qmvPk: 0, mur: 0, murV: 0, Qmr: 0, Qar: 0, br: .5
+  };
+  const rec = { i: 0, n: 0, t: new Float64Array(REC_N), plv: new Float32Array(REC_N), pao: new Float32Array(REC_N), pla: new Float32Array(REC_N),
+    vlv: new Float32Array(REC_N), qav: new Float32Array(REC_N), lca: new Float32Array(REC_N), rca: new Float32Array(REC_N), ph: new Uint8Array(REC_N), el: new Float32Array(REC_N), mur: new Float32Array(REC_N) };
+  let recAcc = 0;
+  const cyc = { minV: 1e9, maxPa: 0, minPa: 1e9, fwd: 0, rvol: 0, gs: 0, gt: 0, gp: 0 };
+  const beat = { hr: 68, sv: 70, edv: 125, esv: 55, ef: 60, sbp: 120, dbp: 76, co: 4.8, n: 0, fco: 4.8, rvol: 0, rf: 0, mg: 0, pg: 0 };
+  const lungVol = () => S.br < .4 ? (1 - Math.cos(Math.PI * S.br / .4)) / 2 : (1 + Math.cos(Math.PI * (S.br - .4) / .6)) / 2;
+  const snd = (t, k, a) => { if (a > .02) S.snd.push({ t, k, a: Math.min(1.4, a) }); };
+
+  const sd = { demand: 1, supply: 4, healthy: 4, ratio: 4, ffr: 1, level: 0 };
+  let iL = 0;
+  const transmural = () => !!S.occl && S.sten >= 100;
+  function updateSupply(dt){
+    const b=beat, plaque=S.occl?S.sten:0;
+    const sten=plaque+(100-plaque)*(S.balloon||0);
+    sd.demand = b.hr * b.sbp / (68 * 118) * Math.pow(S.mech.c * S.user.c * (1 + .25 * Math.max(0, S.tone)), .2);
+    const pn = (b.sbp + 2 * b.dbp) / 3 / 90, left = !S.occl || owner(S.occl, S.dom) !== "rca";
+    const dia = left ? Math.sqrt(clamp(.75 - .0019 * b.hr, .3, .72) / .62) : 1, q = maxFlow(sten, pn, STEN_LOSS[S.occl] || 1);
+    sd.healthy = maxFlow(0, pn) * dia;
+    sd.forward=q*dia;
+    sd.collateral=Math.max(0,.12-sd.forward);
+    sd.supply=sd.forward+sd.collateral;
+    sd.ffr=clamp(q*R_MIN/Math.max(.001,pn));
+    sd.forwardRatio=clamp(sd.forward/Math.max(.1,sd.demand));
+    sd.ratio=sd.supply/Math.max(.1,sd.demand);
+    const target=sten>0?clamp((1-sd.ratio)/.45):0;
+    iL+=(target-iL)*(1-Math.exp(-dt/2.5));
+    sd.level=iL;
+  }
+  function affected(){ return S.occl && S.sten > 0 && (transmural() || iL > .03) ? S.territories || new Set(downstream(S.occl, S.dom)) : new Set(); }
+  function affectedSegs(){ const a = affected(), out = new Set(); a.forEach(s => (OWN[s] || []).forEach(n => out.add(n))); return out; }
+  function effects(){
+    const a = affected(), segs = affectedSegs(), tr = transmural(), L = tr ? 1 : iL;
+    return { sa: tr && a.has(S.saSource) ? .82 : 1, pr: tr && a.has(S.avSource) ? .08 : 0, emax: 1 - .85 * segs.size / 17 * (tr ? 1 : .6 * L), rv: tr && a.has("rcaProx") ? .88 : 1, level: L, transmural: tr };
+  }
+  function sinusRate(){
+    const base = O.vitals().hr * (S.tone >= 0 ? 1 + .55 * S.tone : 1 + .42 * S.tone);
+    return clamp(base * effects().sa, 30, 200);
+  }
+  function qrsKind(){ return S.rhythm === "rbbb" ? "rbbb" : S.rhythm === "lbbb" ? "lbbb" : "n"; }
+  function pushV(t, junctional){
+    S.pend.push({ t, kind: qrsKind(), junc: !!junctional });
+  }
+  function electrical(){
+    const t = S.t, r = S.rhythm, fx = effects();
+    if (r === "afib"){
+      if (t >= S.nextAF){
+        const mean = 60 / clamp(O.vitals().hr * 1.25 * (1 + .4 * S.tone), 50, 190);
+        pushV(t + .02); S.nextAF = t + mean * (.55 + .9 * rand());
+      }
+    } else if (r !== "saArrest" && t >= S.nextP){
+      const tp = S.nextP; S.nextP = tp + 60 / sinusRate();
+      const hr = sinusRate(), basePR = clamp(.165 - .0005 * (hr - 70), .12, .2) + fx.pr;
+      let pr = basePR, conducted = true;
+      if (r === "avb1") pr = .28 + fx.pr;
+      else if (r === "wenck"){ const k = S.wk % 4; pr = [basePR, basePR + .1, basePR + .14][k] || 0; conducted = k < 3; S.wk++; }
+      else if (r === "mobitz2"){ conducted = S.m2 % 3 !== 2; S.m2++; }
+      else if (r === "avb3") conducted = false;
+      S.P.push({ t: tp, cond: conducted, pr });
+      const stiff = S.vp.kd + .8 * fx.level;
+      snd(tp + .15, "S4", clamp((stiff - 1.3) / 1.1));
+      if (conducted) pushV(tp + pr);
+    }
+    const escRate = r === "avb3" || r === "saArrest" ? 42 : 32;
+    if (!S.pend.length && t - S.lastV > 60 / escRate) pushV(t, true);
+    for (let i = 0; i < S.pend.length; i++){
+      const v = S.pend[i]; if (v.t > t) continue;
+      S.pend.splice(i--, 1);
+      v.rr = S.lastV > 0 ? v.t - S.lastV : 60 / sinusRate();
+      S.V.push(v); S.tvPrev = S.lastV; S.lastV = v.t;
+      onBeat();
+      snd(v.t + S.a2d + clamp(S.a2ref - S.a2d, -.04, .03) + .018 + .032 * lungVol() + (S.rhythm === "rbbb" ? .045 : 0), "P2", .6);
+    }
+    while (S.P.length && S.P[0].t < t - 9) S.P.shift();
+    while (S.V.length && S.V[0].t < t - 9) S.V.shift();
+  }
+  function onBeat(){
+    if (cyc.minV < 1e8 && cyc.maxPa > 0){
+      const edv = S.Vlv, esv = cyc.minV, sv = Math.max(0, edv - esv), rr = S.lastV - S.tvPrev;
+      const hr = rr > 0 && S.tvPrev > 0 ? 60 / rr : beat.hr, a = beat.n < 3 ? 1 : .35;
+      beat.hr = lerp(beat.hr, hr, a); beat.sv = lerp(beat.sv, sv, a); beat.edv = lerp(beat.edv, edv, a); beat.esv = lerp(beat.esv, esv, a);
+      beat.sbp = lerp(beat.sbp, cyc.maxPa, a); beat.dbp = lerp(beat.dbp, cyc.minPa, a);
+      beat.ef = beat.edv > 0 ? 100 * beat.sv / beat.edv : 0; beat.co = beat.sv * beat.hr / 1000; beat.n++;
+      beat.fco = lerp(beat.fco, Math.max(0, cyc.fwd) * beat.hr / 1000, a); beat.rvol = lerp(beat.rvol, cyc.rvol, a);
+      beat.rf = beat.rvol > 0 ? 100 * beat.rvol / Math.max(1, S.valve === "ar" ? cyc.fwd + cyc.rvol : cyc.fwd + cyc.rvol) : 0;
+      beat.mg = lerp(beat.mg, cyc.gt > 0 ? cyc.gs / cyc.gt : 0, a); beat.pg = lerp(beat.pg, cyc.gp, a);
+    }
+    cyc.minV = 1e9; cyc.maxPa = 0; cyc.minPa = 1e9; cyc.fwd = 0; cyc.rvol = 0; cyc.gs = 0; cyc.gt = 0; cyc.gp = 0;
+  }
+  function En(tn){ const a = Math.pow(tn / .7, 1.9), b = Math.pow(tn / 1.17, 21.9); return 1.55 * (a / (1 + a)) * (1 / (1 + b)); }
+  function lastP(t){ for (let i = S.P.length - 1; i >= 0; i--) if (S.P[i].t <= t) return S.P[i]; return null; }
+  function mechanics(dt){
+    const t = S.t, fx = effects(), m = S.mech, u = S.user;
+    const contract = m.c * u.c * (1 + .25 * Math.max(0, S.tone)) * fx.emax * (S.rhythm === "lbbb" ? .86 : 1);
+    const vp = S.vp, Emax = 3.2 * contract * vp.emax, V0 = 10 + .5 * vp.vd, Vd0 = 10 + vp.vd;
+    const tv = S.lastV + .03, rr = clamp(S.lastV - S.tvPrev, .3, 1.6), tmax = (.08 + .25 * rr) * (1 - .08 * Math.max(0, S.tone));
+    const tl = t - tv, el = S.lastV > 0 && tl >= 0 && tl < 1.6 * tmax ? En(tl / tmax) : 0;
+    const ped = .55 * vp.kd * (Math.exp(.025 * (S.Vlv - Vd0)) - 1);
+    let Pact = el * Emax * (S.Vlv - V0); if (Pact > 220) Pact = 220 + 80 * Math.tanh((Pact - 220) / 80);
+    const Plv = Pact + (1 - el) * ped;
+    let ea = 0;
+    if (S.rhythm !== "afib"){ const p = lastP(t); if (p){ const ta = t - p.t - .04; if (ta >= 0 && ta < .16) ea = Math.sin(Math.PI * ta / .16) ** 2; } }
+    const Pla = (.15 + .25 * ea) * vp.la * (S.Vla - 20) + 2;
+    const Ppv = Math.min(34, 10 * m.p * u.p * fx.rv + S.ppvX), R = 1.06 * m.a * u.a;
+    const Qpv = (Ppv - Pla) / .03;
+    const Qmv = vp.mvA ? orifice(Pla - Plv, .006, vp.mvA) : Math.max(0, (Pla - Plv) / .006);
+    const Qav = vp.aoA ? orifice(Plv - S.Pa, .008, vp.aoA) : Math.max(0, (Plv - S.Pa) / .008);
+    const Qmr = vp.mrE ? orifice(Plv - Pla, .02, vp.mrE) : 0, Qar = vp.arE && Qav <= 0 ? orifice(S.Pa - Plv, .02, vp.arE) : 0;
+    S.Vla += (Qpv - Qmv + Qmr) * dt; S.Vlv += (Qmv - Qav - Qmr + Qar) * dt; S.Pa += (Qav - Qar - S.Pa / R) / (CA0 * ART[S.art].comp * Math.min(CA_HI, Math.max(CA_LO, Math.exp(-(S.Pa - 90) / CA_K)))) * dt;
+    S.Vlv = Math.max(V0 + 1, S.Vlv);
+    S.Plv = Plv; S.Pla = Pla; S.Qmv = Qmv; S.Qav = Qav; S.Qpv = Qpv; S.el = el; S.Emax = Emax; S.Qout = S.Pa / R; S.Qmr = Qmr; S.Qar = Qar; S.V0 = V0; S.Vd0 = Vd0;
+    let mq = 0, mdp = 0;
+    if (S.valve === "as"){ mq = Qav; mdp = Plv - S.Pa; } else if (S.valve === "mr"){ mq = Qmr; mdp = Plv - Pla; }
+    else if (S.valve === "ar"){ mq = Qar; mdp = S.Pa - Plv; } else if (S.valve === "ms"){ mq = Qmv; mdp = Pla - Plv; }
+    S.mur = mq > 0 && mdp > 0 ? Math.sqrt(mq * mdp) / 130 : 0; S.murV = mdp > 0 ? Math.sqrt(mdp / 4) : 0;
+    if (mq > 0 && mdp > 0){ cyc.gs += mdp * dt; cyc.gt += dt; cyc.gp = Math.max(cyc.gp, mdp); }
+    cyc.fwd += (Qav - Qar) * dt; cyc.rvol += (Qmr + Qar) * dt;
+    S.qmvPk = Math.max(Qmv, S.qmvPk * (1 - dt / .08));
+    S.lca = Math.max(0, S.Pa - .9 * el * Plv) / 95; S.rca = Math.max(0, S.Pa - .22 * el * Plv) / 95;
+    if (S.occl && S.sten > 0){ const m = sd.forwardRatio, k = 1 - flowShare(S.occl, S.dom) * (1 - m); if (owner(S.occl, S.dom) === "rca") S.rca *= k; else S.lca *= k; }
+    const ao = Qav > 0 ? 1 : 0, mo = Qmv > 0 ? 1 : 0, was = S.phase;
+    if (ao) S.phase = 1; else if (mo) S.phase = 3; else if (S.phase === 1) S.phase = 2; else if (S.phase === 3 && el > .02) S.phase = 0;
+    S.aopen = ao; S.mopen = mo;
+    if (was !== S.phase) sounds(was, S.phase, contract);
+    cyc.minV = Math.min(cyc.minV, S.Vlv); cyc.maxPa = Math.max(cyc.maxPa, S.Pa); cyc.minPa = Math.min(cyc.minPa, S.Pa);
+  }
+  function sounds(was, ph, contract){
+    const t = S.t, v = S.valve, sev = S.vsev;
+    if (ph === 0 && was === 3) snd(t, "S1", (.45 + .75 * Math.pow(clamp(S.qmvPk / 90), 1.5)) * Math.sqrt(clamp(contract, .3, 2.2)) * (v === "mr" ? 1 - .45 * sev : 1));
+    if (ph === 2 && was === 1){
+      S.a2d = t - S.lastV;
+      snd(t + (S.rhythm === "lbbb" ? .05 : 0), "A2", clamp(S.Pa / 110, .3, 1.3) * (v === "as" ? 1 - .8 * sev * sev : v === "ar" ? 1 - .35 * sev : 1));
+    }
+    if (ph === 3 && (was === 2 || was === 0)){
+      if (v === "ms") snd(t + .005, "OS", .4 + .3 * sev);
+      else snd(t + .13, "S3", clamp((S.Pla - 15) / 9));
+    }
+  }
+  function record(){
+    const i = rec.i;
+    rec.t[i] = S.t; rec.plv[i] = S.Plv; rec.pao[i] = S.Pa; rec.pla[i] = S.Pla; rec.vlv[i] = S.Vlv; rec.qav[i] = S.Qav; rec.lca[i] = S.lca; rec.rca[i] = S.rca; rec.ph[i] = S.phase; rec.el[i] = S.el; rec.mur[i] = S.mur;
+    rec.i = (i + 1) % REC_N; rec.n = Math.min(REC_N, rec.n + 1);
+  }
+  function advance(dt){
+    if (dt <= 0) return;
+    const k = 1 - Math.exp(-dt / 1.2), tgt = PRESET[O.state().phase];
+    for (const key of ["c", "a", "p"]) S.mech[key] = lerp(S.mech[key], tgt[key], k);
+    S.vp = valveParams(S.valve, S.vsev);
+    S.br = (S.br + dt * O.vitals().rr / 60) % 1;
+    if (S.valve !== "none" && S.coRef > 0 && beat.n > 2) S.ppvX = clamp(S.ppvX + 12 * (S.coRef * .96 - beat.fco) / S.coRef * dt, 0, 24);
+    else if (S.valve === "none") S.ppvX = 0;
+    if (S.snd.length > 40) S.snd = S.snd.filter(e => e.t > S.t - 9);
+    let n = Math.ceil(dt / DT); const h = dt / n;
+    while (n--){
+      electrical(); mechanics(h); S.t += h;
+      recAcc += h; if (recAcc >= REC_DT){ recAcc -= REC_DT; record(); }
+    }
+    updateSupply(dt);
+  }
+  function qtFor(rr){ return clamp(.4 * Math.sqrt(clamp(rr, .3, 2)), .28, .46); }
+  function stFor(name){
+    const a = affected(); if (!a.size) return 0;
+    let s = 0;
+    if (transmural()) a.forEach(seg => { s += (ST_SIG[seg] || {})[name] || 0; });
+    else {
+      let face = 0, n = 0; a.forEach(seg => { const v = (ST_SIG[seg] || {})[name] || 0; if (v > 0) face += v; n += (OWN[seg] || []).length; });
+      const size = Math.sqrt(Math.min(1, n / 8)) * (owner(S.occl, S.dom) === "lcx" ? .5 : 1);
+      s = size * (name === "aVR" ? iL * (S.occl === "lm" || S.occl === "ladProx" ? .1 : .04)
+        : -iL * (.5 * Math.min(.3, face) + (["V4", "V5", "V6"].includes(name) ? .1 : ["I", "II", "aVF"].includes(name) ? .04 : 0)));
+    }
+    return clamp(s, -.3, .38);
+  }
+  function ecg(name, t, st){
+    const L = LEADS[name]; let v = 0;
+    if (st === undefined) st = stFor(name);
+    for (let i = S.P.length - 1; i >= 0; i--){
+      const p = S.P[i], dtp = t - p.t; if (dtp < -.05) continue; if (dtp > .2) break;
+      v += L.p * gauss(dtp, .045, .02);
+    }
+    if (S.rhythm === "afib") v += (name === "V1" ? .06 : name === "II" || name === "III" || name === "aVF" ? .035 : .015) * (Math.sin(t * 2 * Math.PI * 6.1) * .6 + Math.sin(t * 2 * Math.PI * 8.3 + 1.3) * .4);
+    for (let i = S.V.length - 1; i >= 0; i--){
+      const b = S.V[i], tt = t - b.t; if (tt < -.02) continue; if (tt > .7) break;
+      const qt = qtFor(b.rr || .88);
+      if (b.kind === "lbbb"){
+        if (RIGHTP.has(name)) v += .1 * gauss(tt, .02, .008) - 1.3 * gauss(tt, .075, .03) + .15 * smooth(.13, .15, tt) * (1 - smooth(qt - .1, qt, tt)) + .3 * gauss(tt, qt - .1, .05);
+        else if (LATERAL.has(name)) v += .8 * gauss(tt, .05, .02) + .85 * gauss(tt, .1, .022) - .1 * smooth(.14, .16, tt) * (1 - smooth(qt - .1, qt, tt)) - .25 * gauss(tt, qt - .1, .05);
+        else v += L.q * gauss(tt, .02, .01) + L.r * .85 * gauss(tt, .06, .022) + L.s * gauss(tt, .11, .02) + L.t * .4 * gauss(tt, qt - .09, .05);
+      } else {
+        v += L.q * gauss(tt, .012, .007) + L.r * gauss(tt, .035, .01) + L.s * gauss(tt, .058, .009);
+        let tAmp = L.t;
+        if (b.kind === "rbbb"){
+          if (name === "V1" || name === "V2") { v += .55 * gauss(tt, .1, .016); tAmp = -.15; }
+          if (LATERAL.has(name)) v += -.28 * gauss(tt, .1, .02);
+        }
+        v += st * smooth(.06, .09, tt) * (1 - smooth(qt - .06, qt, tt));
+        v += (tAmp + Math.max(0, st) * 1.1) * gauss(tt, qt - .09, .045);
+      }
+    }
+    return v;
+  }
+  function apSA(t){
+    if (S.rhythm === "saArrest") return -62 + 1.5 * Math.sin(t * 3);
+    let f0 = null, f1 = S.nextP - .01;
+    for (let i = S.P.length - 1; i >= 0; i--) if (S.P[i].t - .01 <= t){ f0 = S.P[i].t - .01; if (S.P[i + 1]) f1 = S.P[i + 1].t - .01; break; }
+    if (S.rhythm === "afib") return -58 + 6 * Math.sin(t * 37) * Math.sin(t * 11.3);
+    if (f0 == null) return -60;
+    const tt = t - f0;
+    if (tt < .05) return -40 + 50 * smooth(0, .05, tt);
+    if (tt < .17) return 10 - 70 * smooth(.05, .17, tt);
+    const span = Math.max(.05, f1 - (f0 + .17)), x = clamp((t - f0 - .17) / span);
+    return -60 + 20 * Math.pow(x, 1.25);
+  }
+  function apV(t){
+    let b = null; for (let i = S.V.length - 1; i >= 0; i--) if (S.V[i].t + .01 <= t){ b = S.V[i]; break; }
+    if (!b) return -88;
+    const tt = t - b.t - .01, qt = qtFor(b.rr || .88);
+    if (tt < .004) return -88 + 113 * (tt / .004);
+    if (tt < .02) return 25 - 22 * smooth(.004, .02, tt);
+    if (tt < qt - .11) return 3 - 8 * (tt - .02) / Math.max(.05, qt - .13);
+    if (tt < qt - .01) return -5 - 83 * smooth(qt - .11, qt - .01, tt);
+    return -88;
+  }
+  // Settle the comparative starting state or update capacity at fixed time.
+  return { refreshSupply(settle){ updateSupply(settle?1e3:0); }, S, rec, beat, advance, ecg, stFor, apSA, apV, sinusRate, affected, affectedSegs, effects, qtFor, transmural, supply: () => sd, lungVol,
+    reset(){ S.wk = 0; S.m2 = 0; S.nextAF = S.t + .2; if (S.nextP < S.t) S.nextP = S.t + .1; } };
+};
+function trace(ctx, x0, w, t0, t1, fy, col, lw = 2, step = 1){
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.beginPath();
+  /* The samples keep to fixed moments, at most 4 ms apart, and scroll with the curve. Taken at fixed pixels, they would
+     hit the narrow R wave a little beside its top, by another amount in each frame, and the peaks would jump up and down. */
+  const dt = Math.min(.004, step * (t1 - t0) / w), at = t => ctx.lineTo(x0 + (t - t0) / (t1 - t0) * w, fy(t));
+  at(t0); for (let i = Math.ceil(t0 / dt + .01), n = Math.floor(t1 / dt - .01); i <= n; i++) at(i * dt); at(t1);
+  ctx.stroke();
+}
+const GRID12 = [["I", "aVR", "V1", "V4"], ["II", "aVL", "V2", "V5"], ["III", "aVF", "V3", "V6"]];
+return {heart:makeHeart(),GRID12,trace,downstream,owner,OCCL_LABEL};
+}
+</script>
+<script>"use strict";
+// An arterial cast. x points to the patient's left, y up the long axis
+// and z anterior. Positions are relative to the radius of the AV groove.
+function createCoronaryModel(node,sim,onSelect){
+  const {heart:H}=sim, S=H.S;
+  const rad=Math.PI/180, clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+  const cam={yaw:-12,pitch:6,zoom:1,spin:false,labels:true,flow:true,tree:"all"};
+  const tilt=32*rad, tip=-23*rad;
+  function toChest(p){
+    const x=p[0]*Math.cos(tilt)-p[1]*Math.sin(tilt), y=p[0]*Math.sin(tilt)+p[1]*Math.cos(tilt);
+    return [x,y*Math.cos(tip)-p[2]*Math.sin(tip),y*Math.sin(tip)+p[2]*Math.cos(tip)];
+  }
+  const {begin,xform}=R3D.scene(cam,toChest,8);
+  const centre={c:toChest([.065,-.54,.02]),r:1.55};
+  const vessels=[], byId=new Map();
+  let samples=3;
+  let selected="",hover="",ramus=false,leftSA=false,dom="",blocked=new Set();
+  const point=(u,theta)=>{
+    const a=theta*rad, r=Math.sqrt(Math.max(0,1-Math.max(0,u)**2.12));
+    return [1.035*r*Math.sin(a)+.21*u*u,-1.82*u,.83*r*Math.cos(a)+.12*u*u];
+  };
+  // Each branch begins at a knot of a previously defined parent. Catmull
+  // interpolation passes through the knots, including at the ostia.
+  function add(id,name,seg,parent,knot,width,end,pts,label="",at=.54){
+    const trunk=byId.get(parent), index=knot*samples;
+    if(parent && !trunk?.pts[knot]) throw Error("Missing origin for "+id);
+    const line=pts.map(p=>p.length===2?point(...p):p);
+    if(trunk) line.unshift(trunk.pts[knot]);
+    const n=(line.length-1)*samples+1;
+    const v={id,name,seg,parent:trunk,index,pts:line,label,at,n,
+      colour:sim.owner(seg,dom),side:trunk?trunk.side:id==="lm"?"left":"right",
+      rest:new Float32Array(3*n),hp:new Float32Array(3*n),
+      cp:new Float32Array(3*n),sp:new Float32Array(2*n),
+      radius:new Float32Array(n),distance:new Float32Array(n),length:0,flow:0,offset:0};
+    for(let i=0;i<n;i++){
+      const j=Math.min(line.length-2,Math.floor(i/samples)), t=i/samples-j;
+      const p=R3D.catmull(line[Math.max(0,j-1)],line[j],line[j+1],line[Math.min(line.length-1,j+2)],t);
+      v.rest.set(p,3*i);
+    }
+    lengths(v,line);
+    for(let i=0;i<n;i++) v.radius[i]=(width+(end-width)*v.distance[i]/v.length)*.5;
+    vessels.push(v); byId.set(id,v);
+    return v;
+  }
+  function build(){
+    samples=low?2:3;
+    dom=S.dom;
+    vessels.length=0; byId.clear();
+    // Left coronary sinus, short left main behind the pulmonary outflow.
+    add("lm","Left main","lm","",0,.085,.081,[[.104,.155,.137],[.197,.141,.201],[.316,.105,.313]],"Left main",.42);
+    add("ladProx","Proximal LAD","ladProx","lm",2,.072,.062,[[.37,.102,.55],[.002,25],[.075,23],[.148,24],[.222,25]]);
+    add("ladMid","Mid LAD","ladMid","ladProx",5,.062,.047,[[.305,25],[.38,23],[.46,24],[.54,26],[.628,25]],"LAD",.63);
+    add("ladDist","Distal LAD","ladDist","ladMid",5,.047,.012,[[.714,25],[.786,28],[.86,31],[.92,34],[.966,42],[.993,65],[1,90]]);
+    add("d1","First diagonal","d1","ladProx",4,.044,.008,[[.194,36],[.266,45],[.324,55],[.403,61],[.506,66],[.555,71]],"D1",.62);
+    add("d1a","First diagonal · lateral division","d1","d1",2,.021,.005,[[.266,53],[.31,62],[.365,68]]);
+    add("d2","Second diagonal","ladMid","ladMid",2,.037,.006,[[.432,35],[.476,41],[.557,48],[.64,55],[.705,61]],"D2");
+    add("d2a","Second diagonal · side branch","ladMid","d2",2,.017,.004,[[.55,38],[.615,41]]);
+    add("d3","Third diagonal","ladDist","ladDist",1,.026,.004,[[.741,40],[.786,49],[.851,62],[.877,76]]);
+    if(ramus) add("ri","Ramus intermedius","lm","lm",2,.038,.006,[[.48,.06,.46],[.05,52],[.114,60],[.184,66],[.255,74],[.337,78]],"Ramus");
+    // Interventricular septum between anterior and posterior grooves.
+    // The inward paths are chords, never arcs over the exterior.
+    function perforator(id,name,parent,knot,opposite,reach,calibre){
+      const p=byId.get(parent).pts[knot],u=-p[1]/1.82;
+      const q=point(u,opposite), pts=[];
+      for(let j=1;j<=4;j++){
+        const f=j*reach/4;
+        pts.push([p[0]+(q[0]-p[0])*f+.015*Math.sin(j),p[1]-.14*f+.015*Math.cos(j),p[2]+(q[2]-p[2])*f]);
+      }
+      add(id,name,byId.get(parent).seg,parent,knot,calibre,.004,pts);
+    }
+    [["ladProx",3,.56],["ladProx",5,.48],["ladMid",1,.61],["ladMid",3,.54],["ladMid",5,.49],["ladDist",1,.46],["ladDist",3,.39]]
+      .forEach(([p,k,r],i)=>perforator("s"+(i+1),"Anterior septal "+(i+1),p,k,202,r,i===0?.029:.019));
+    add("rvL","Right ventricular branch of LAD","ladMid","ladMid",1,.023,.004,[[.36,15],[.415,7],[.468,2]]);
+    add("rvLa","Apical right ventricular branch","ladDist","ladDist",2,.016,.004,[[.816,15],[.84,5],[.87,-8]]);
+    // Circumflex in the left AV groove, passing the obtuse margin.
+    const left=dom==="left", right=dom==="right";
+    const cxEnd=left ? [[0,154],[.008,172],[.006,188],[.004,202]] :
+      right ? [[.014,147],[.045,153]] : [[0,153],[.002,171]];
+    add("lcx","Circumflex","lcx","lm",2,.067,right?.014:.046,[[.51,.118,.254],[.69,.097,.285],[-.018,72],[.002,89],[.018,105],[.01,121],[.004,139],...cxEnd],"Circumflex",.36);
+    add("om","First obtuse marginal","om","lcx",3,.044,.007,[[.067,75],[.163,80],[.262,84],[.359,84],[.451,87],[.563,84],[.646,87]],"OM1");
+    add("om1a","First marginal · side branch","om","om",3,.022,.004,[[.313,77],[.404,74],[.45,72]]);
+    add("om2","Second obtuse marginal","lcx","lcx",5,.04,.007,[[.096,102],[.169,105],[.267,104],[.37,110],[.51,109],[.62,113],[.731,108],[.791,100]],"OM2");
+    add("om2a","Second marginal · side branch","lcx","om2",4,.022,.005,[[.405,101],[.49,97],[.534,96]]);
+    add("om3","Third obtuse marginal","lcx","lcx",7,.031,.005,[[.1,136],[.179,131],[.31,134],[.417,130],[.512,134],[.585,128]]);
+    add("la1","Anterior left atrial","lcx","lcx",2,.02,.004,[[.66,.25,.12],[.722,.36,-.054],[.65,.53,-.213]]);
+    add("la2","Lateral left atrial","lcx","lcx",5,.024,.004,[[.96,.21,-.31],[.81,.335,-.43],[.78,.41,-.57],[.654,.51,-.71]]);
+    add("la3","Posterior left atrial","lcx","lcx",7,.021,.004,[[.58,.18,-.744],[.45,.284,-.864],[.35,.446,-.855]]);
+    // RCA from the right sinus, anterior then inferior AV groove.
+    add("rcaProx","Proximal RCA","rcaProx","",0,.074,.061,[[-.213,.156,.356],[-.237,.125,.51],[-.32,.08,.644],[-.016,-27],[-.006,-40],[0,-55],[.012,-72]],"RCA",.61);
+    const rcEnd=left ? [[.03,-135],[.13,-141]] : [[.01,-135],[.008,-148],[.004,-158]];
+    add("rcaDist","Distal RCA","rcaDist","rcaProx",6,.061,left?.01:.048,[[.01,-87],[.004,-101],[0,-118],...rcEnd]);
+    add("conus","Conus branch","rcaProx","rcaProx",1,.033,.005,[[-.15,.18,.651],[-.049,.239,.744],[.085,.25,.794],[.159,.318,.786]],"Conus");
+    add("conus2","Conus · inferior division","rcaProx","conus",2,.018,.004,[[.033,-1],[.123,3],[.177,9]]);
+    if(leftSA) add("sa","SA nodal artery","lcx","lcx",1,.026,.006,[[.31,.327,.013],[.126,.514,-.163],[-.194,.646,-.24],[-.44,.746,-.162],[-.662,.812,-.063],[-.811,.747,-.02]],"SA nodal",.81);
+    else add("sa","SA nodal artery","rcaProx","rcaProx",2,.026,.006,[[-.427,.267,.542],[-.514,.421,.403],[-.601,.571,.27],[-.673,.754,.178],[-.77,.819,.043],[-.811,.747,-.02]],"SA nodal",.72);
+    add("ra1","Anterior right atrial","rcaProx","rcaProx",4,.021,.004,[[-.706,.173,.615],[-.765,.342,.535],[-.854,.435,.462]]);
+    add("ra2","Lateral right atrial","rcaDist","rcaDist",1,.024,.004,[[-1.126,.173,-.042],[-1.118,.356,-.116],[-1.025,.502,-.219]]);
+    add("ra3","Posterior right atrial","rcaDist","rcaDist",3,.02,.004,[[-.853,.146,-.52],[-.69,.25,-.61],[-.592,.367,-.547]]);
+    add("rv1","Anterior right ventricular","rcaProx","rcaProx",3,.029,.006,[[.075,-24],[.17,-17],[.24,-16],[.317,-10],[.423,-8]]);
+    add("rv2","Right ventricular free wall","rcaProx","rcaProx",5,.032,.006,[[.11,-46],[.205,-44],[.301,-37],[.388,-33],[.498,-25],[.554,-27]]);
+    add("rv2a","Free wall · side branch","rcaProx","rv2",3,.017,.004,[[.344,-28],[.412,-21]]);
+    add("am","Acute marginal","rcaProx","rcaProx",6,.043,.007,[[.103,-73],[.224,-68],[.353,-66],[.496,-58],[.59,-55],[.693,-43],[.812,-41],[.9,-22]],"Acute marginal",.56);
+    add("am1","Acute marginal · anterior division","rcaProx","am",3,.023,.004,[[.399,-54],[.514,-46],[.569,-37]]);
+    add("am2","Second acute marginal","rcaDist","rcaDist",1,.029,.004,[[.1,-91],[.24,-87],[.34,-90],[.468,-82],[.603,-76],[.677,-69]]);
+    add("rv3","Inferior right ventricular","rcaDist","rcaDist",3,.027,.005,[[.14,-116],[.275,-123],[.412,-115],[.564,-116],[.68,-103]]);
+    // Crux and inferior wall. In co-dominance the PDA comes from
+    // the right, while the posterolateral supply comes from the left.
+    const crux=left?"lcx":"rcaDist", ck=byId.get(crux).pts.length-1;
+    add("pda","Posterior descending","pda",crux,ck,.046,.006,[[.104,201],[.195,203],[.29,201],[.38,199],[.499,202],[.617,201],[.746,201],[.858,194],[.925,195]],"PDA");
+    for(let i=1;i<=5;i++) perforator("ps"+i,"Posterior septal "+i,"pda",i+1,25,.25+i*.012,.017);
+    add("pdL","Inferior left ventricular","pda","pda",3,.023,.004,[[.353,193],[.413,185],[.498,183],[.579,179]]);
+    add("pdR","Inferior septal margin","pda","pda",5,.021,.004,[[.552,216],[.615,220],[.702,232],[.768,236]]);
+    const plParent=right?"rcaDist":"lcx", pk=right?ck:left?9:byId.get("lcx").pts.length-1;
+    add("pl","Posterolateral","pl",plParent,pk,.038,.006,
+      right?[[.002,193],[.019,183],[.072,174],[.154,166],[.26,161],[.341,164],[.485,159],[.62,157]]:
+        [[.075,174],[.154,166],[.26,161],[.341,164],[.485,159],[.62,157]],"Posterolateral",.57);
+    add("pl2","Posterolateral · lateral division","pl","pl",right?4:2,.025,.005,[[.201,155],[.275,150],[.371,148],[.48,143]]);
+    add("pl3","Posterolateral · inferior division","pl","pl",right?6:4,.019,.004,[[.421,168],[.543,170],[.673,163]]);
+    add("av","AV nodal artery",right?"pl":crux,right?"pl":crux,right?1:ck,.026,.004,[[-.237,.016,-.598],[-.177,.075,-.432],[-.114,.118,-.327]],"AV nodal",.66);
+    S.saSource=byId.get("sa").seg;
+    S.avSource=byId.get("av").seg;
+    if(!byId.has(selected)) selected="";
+    syncOccl();
+  }
+  function syncOccl(){
+    if(dom!==S.dom) return build();
+    mapSite();
+  }
+  function step(dt,real=dt){
+    if(cam.spin) cam.yaw+=real*14;
+    const supply=H.supply().forwardRatio;
+    for(const v of vessels){
+      const vent=v.side==="right" && v.seg!=="pda" && v.seg!=="pl" ? .22:.9;
+      const factor=v.affected?supply:1;
+      if(v.zone==="target"){
+        v.inlet=Math.max(0,S.Pa-vent*S.el*S.Plv)/95;
+        v.inletOffset=((v.inletOffset||0)+v.inlet*.85*dt)%.23;
+      }
+      v.flow=Math.max(0,S.Pa-vent*S.el*S.Plv)/95*factor;
+      v.offset=(v.offset+v.flow*.85*dt)%.23;
+    }
+  }
+  // Apply the same base-fixed shortening and twist to all knots, including
+  // intraseptal ones. Reuse the parent's deformed fork even at peak systole.
+  function pose(v,sq,kick){
+    const p=v.hp;
+    for(let i=0;i<p.length;i+=3){
+      const x=v.rest[i],y=v.rest[i+1],z=v.rest[i+2];
+      const u=clamp(-y/1.82,0,1), a=-.12*sq*u;
+      const s=Math.sin(a), c=Math.cos(a);
+      const radius=1-.12*sq*Math.min(1,u*4)-kick*clamp(y,0,.8);
+      p[i]=.21*u*u+((x-.21*u*u)*c+(z-.12*u*u)*s)*radius;
+      p[i+1]=y*(y<0?1-.11*sq:1-kick);
+      p[i+2]=.12*u*u+((z-.12*u*u)*c-(x-.21*u*u)*s)*radius;
+    }
+    if(v.parent) for(let j=0;j<3;j++) p[j]=v.parent.hp[3*v.index+j];
+
+  }
+
+  const ctx=node.getContext("2d"), tile=document.createElement("canvas"),surface=tile.getContext("2d");
+  let w=0,h=0,W=0,Y=0,ratio=1,scale=1,buffer,zbuf,ids,coverage,F,low=false,dirty=true;
+  const labels=[], candidates=[], picks=[];
+  const primary=new Set(["lm","ladMid","lcx","rcaProx","pda"]);
+  const short={ladProx:"Prox LAD",ladDist:"Dist LAD",rcaDist:"Dist RCA",ri:"Ramus",lcx:"LCx",am:"AM",pl:"PL",lm:"LM",sa:"SA nodal",av:"AV nodal"};
+  // Palette tables keep the cylindrical lighting continuous around bends.
+  function palette(r,g,b){
+    const t=new Uint8ClampedArray(256*3);
+    for(let j=0;j<256;j++){
+      const glow=Math.max(0,j-177)*1.75, f=j/157;
+      t[3*j]=r*f+glow;t[3*j+1]=g*f+glow;t[3*j+2]=b*f+glow;
+    }
+    return t;
+  }
+  const colours={lm:palette(242,111,85),lad:palette(238,76,65),lcx:palette(242,145,73),
+    rca:palette(220,65,99),selected:palette(64,219,196),blocked:palette(132,105,125)};
+  function fit(){
+    const rect=node.getBoundingClientRect();
+    w=rect.width; h=rect.height;
+    if(!w||!h) return;
+    const dpr=window.__exportDpr || Math.min(2,devicePixelRatio||1);
+    node.width=Math.round(w*dpr); node.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    low=w<490&&!window.__exportDpr;
+    if(vessels.length && samples!==(low?2:3)){build();step(0);}
+    ratio=window.__exportDpr || Math.min(dpr,low?1.5:1.25);
+    W=tile.width=Math.ceil(w*ratio); Y=tile.height=Math.ceil(h*ratio);
+    buffer=surface.createImageData(W,Y); zbuf=new Float32Array(W*Y); ids=new Uint8Array(W*Y); coverage=new Float32Array(W*Y);
+    dirty=true;
+  }
+  node.__fit=fit;
+  new ResizeObserver(()=>{
+    fit();
+    const box=node.getBoundingClientRect();
+    if(box.bottom>0 && box.top<innerHeight) draw();
+  }).observe(node);
+  fit();
+  // Rasterise tapered, round segments with a depth test at every crossing.
+  // Samples use screen pixels for coverage and camera units for depth.
+  function tube(v,k,id,table,light){
+    const a=2*k,b=3*k;
+    const x=v.sp[a]*ratio-.5,y=v.sp[a+1]*ratio-.5,z=v.cp[b+2];
+    const dx=v.sp[a+2]*ratio-.5-x,dy=v.sp[a+3]*ratio-.5-y,dz=v.cp[b+5]-z;
+    const inv=1/(dx*dx+dy*dy||1), f=scale*8/(8-z);
+    const start=Math.max(.79,v.radius[k]*f), dr=Math.max(.79,v.radius[k+1]*f)-start;
+    const pad=start+1;
+    const l=Math.max(0,Math.floor(x+Math.min(0,dx)-pad)), r=Math.min(W-1,Math.ceil(x+Math.max(0,dx)+pad));
+    const top=Math.max(0,Math.floor(y+Math.min(0,dy)-pad)), bot=Math.min(Y-1,Math.ceil(y+Math.max(0,dy)+pad));
+    const data=buffer.data;
+    const treated=v.zone==="target" && v.distance[k+1]>=S.site.lo && v.distance[k]<=S.site.hi;
+    const norm=treated?Math.sqrt(inv):0;
+    // Use the bisecting plane at each bend for the axial mesh coordinate.
+    let skew0=0,skew1=0;
+    if(treated){
+      if(k){
+        const ax=v.sp[a]-v.sp[a-2], ay=v.sp[a+1]-v.sp[a-1];
+        skew0=(dx*ay-dy*ax)/(Math.hypot(ax,ay)/norm+dx*ax+dy*ay||1);
+      }
+      if(k<v.n-2){
+        const bx=v.sp[a+4]-v.sp[a+2],by=v.sp[a+5]-v.sp[a+3];
+        skew1=(dx*by-dy*bx)/(Math.hypot(bx,by)/norm+dx*bx+dy*by||1);
+      }
+    }
+    for(let j=top;j<=bot;j++) for(let i=l;i<=r;i++){
+      const px=i-x,py=j-y, t=clamp((px*dx+py*dy)*inv,0,1);
+      const sx=px-dx*t, sy=py-dy*t, rr=start+dr*t, dd=sx*sx+sy*sy;
+      if(dd>(rr+.5)*(rr+.5)) continue;
+      const dist=Math.sqrt(dd), alpha=Math.min(1,rr+.5-dist);
+      const nz=Math.sqrt(Math.max(0,1-dd/(rr*rr)));
+      const d=z+dz*t+rr*nz/f, index=j*W+i;
+      // Adjacent spans overlap at each joint. Keep the nearest centreline
+      // within one vessel, while separate branches occlude by depth.
+      if(ids[index]===id ? rr-dist<=coverage[index] : ids[index] && d<zbuf[index]) continue;
+      coverage[index]=rr-dist;
+      const lam=.83*nz-(.34*sx+.45*sy)/rr;
+      const sq=lam>0?lam*lam:0, fourth=sq*sq;
+      const level=Math.min(255,Math.max(0,(67+105*lam+54*fourth*fourth*sq)*light))|0;
+      const p=4*index;
+      zbuf[index]=d;ids[index]=id;
+      data[p]=table[3*level];data[p+1]=table[3*level+1];data[p+2]=table[3*level+2];data[p+3]=255*alpha;
+      if(treated){
+        const lateral=(dx*sy-dy*sx)*norm;
+        const u=(px*dx+py*dy)*inv;
+        const a0=u+lateral*norm*skew0,a1=1-u-lateral*norm*skew1;
+        const fraction=a0+a1>.3?clamp(a0/(a0+a1),0,1):t;
+        const along=v.distance[k]+fraction*(v.distance[k+1]-v.distance[k]);
+        implant(data,p,along,lateral/rr,rr,nz);
+      }
+    }
+  }
+  function dots(v,id){
+    if(v.zone==="target"){
+      stream(v,id,v.inlet,v.inletOffset,0,S.site.lo);
+      stream(v,id,v.flow,v.offset,S.site.lo,v.length);
+    }else stream(v,id,v.flow,v.offset,0,v.length);
+  }
+  function stream(v,id,flow,offset,from,to){
+    if(!cam.flow||!flow||v.length<.28) return;
+    let k=0;
+    for(let s=offset;s<to;s+=.23){ if(s<from)continue;
+      while(k<v.n-2&&v.distance[k+1]<s) k++;
+      const t=(s-v.distance[k])/(v.distance[k+1]-v.distance[k]||1),a=k*2;
+      const x=v.sp[a]+(v.sp[a+2]-v.sp[a])*t, y=v.sp[a+1]+(v.sp[a+3]-v.sp[a+1])*t;
+      if(ids[Math.floor(y*ratio)*W+Math.floor(x*ratio)]!==id) continue;
+      const radius=v.radius[k]*F;
+      if(radius<1.65) continue;
+      ctx.moveTo(x+radius*.31,y);ctx.arc(x,y,radius*.31,0,2*Math.PI);
+    }
+  }
+  // Use arc length on the relaxed vessel as a material coordinate. Resizing
+  // changes the display samples, never a branch's location on the segment.
+  function lengths(v,line){
+    let last=line[0], k=0;
+    for(let j=0;j<line.length-1;j++){
+      for(let i=1;i<=12;i++){
+        const p=R3D.catmull(line[Math.max(0,j-1)],line[j],line[j+1],line[Math.min(line.length-1,j+2)],i/12);
+        v.length+=Math.hypot(p[0]-last[0],p[1]-last[1],p[2]-last[2]);
+        if(i%(12/samples)===0)v.distance[++k]=v.length;
+        last=p;
+      }
+    }
+    v.length=v.distance[k];
+  }
+  function mapSite(){
+    const target=byId.get(S.occl);
+    if(!target)return;
+    const start=(S.position-S.extent/2)/100, end=(S.position+S.extent/2)/100;
+    S.site={id:target.id,start,end,lo:start*target.length,hi:end*target.length};
+    const width=target.radius[0]+(target.radius[target.n-1]-target.radius[0])*S.position/100;
+    S.site.turns=clamp(Math.round((S.site.hi-S.site.lo)/(1.45*width)),2,24);
+    blocked.clear();
+    for(const v of vessels){
+      if(v===target)v.zone="target";
+      else if(v.parent===target){
+        v.origin=target.distance[v.index]/target.length;
+        v.zone=v.origin<start?"upstream":v.origin>end?"downstream":"covered";
+      }else v.zone=v.parent?.zone||"other";
+      if(v.parent!==target)v.origin=null;
+      v.affected=v.zone==="target"||v.zone==="covered"||v.zone==="downstream";
+      if(v.affected)blocked.add(v.seg);
+    }
+    S.territories=blocked;
+    dirty=true;
+  }
+  // Shade the inside of the visible vessel at the same depth as its wall.
+  // Axial and circumferential coordinates form two opposed sets of struts.
+  // The host tube's depth and vessel ID tests handle all other crossings.
+  const lerpInk=(a,b,t)=>a+(b-a)*t;
+  function implant(data,p,along,side,rr,nz){
+    const t=(along-S.site.lo)/(S.site.hi-S.site.lo);
+    if(t<0||t>1)return;
+    const stage=S.pci, u=Math.abs(side), end=Math.min(t,1-t);
+    let r,g,b;
+    if(!stage){
+      const lumen=1-S.sten*.01*Math.sin(t*Math.PI)**2;
+      if(u<lumen && end>.035) return;
+      r=255;g=174;b=55;
+    }else{
+      const progress=S.pciProgress??1;
+      if(stage===1 && t>progress)return;
+      const radius=stage===1?.26:stage===2?.26+.74*progress:1;
+      if(u>radius)return;
+      const angle=Math.asin(clamp(side/radius,-1,1))/Math.PI;
+      const turns=S.site.turns;
+      const a=t*turns, b0=angle*(stage===1?2:4);
+      const stripe=Math.min(Math.abs(a+b0-Math.round(a+b0)),Math.abs(a-b0-Math.round(a-b0)));
+      const wire=clamp(.97*ratio/rr,.045,.185);
+      const edge=Math.min(stripe,end*turns/1.6);
+      const steel=clamp(1.45-edge/wire,0,1);
+      const balloon=stage===1||stage===2;
+      r=lerpInk(balloon?60:22,219,steel);
+      g=lerpInk(balloon?155:112,245,steel);
+      b=lerpInk(balloon?236:115,255,steel);
+    }
+    const light=.45+.6*nz;
+    data[p]=r*light;data[p+1]=g*light;data[p+2]=b*light;
+  }
+  const wholeCentre=centre.c;
+  function centreView(){
+    const v=byId.get(S.occl);
+    if(!cam.detail||!v){
+      centre.c=wholeCentre;centre.r=1.48/cam.zoom;
+      return;
+    }
+    // Follow the moving lesion even during rotation. The heart's radius is
+    // independent of the window, so zooming remains centred on the device.
+    const s=(S.site.lo+S.site.hi)/2;
+    let k=0;
+    while(k<v.n-2&&v.distance[k+1]<s)k++;
+    const t=(s-v.distance[k])/(v.distance[k+1]-v.distance[k]);
+    const pos=j=>v.hp[3*k+j]*(1-t)+v.hp[3*k+3+j]*t;
+    centre.c=toChest([pos(0),pos(1),pos(2)]);
+    centre.r=clamp((S.site.hi-S.site.lo)*1.12,.24,1.3)/cam.zoom;
+  }
+  function callouts(){
+    labels.length=0; picks.length=0;
+    if(!cam.labels) return;
+    const narrow=w<570, gap=narrow?27:33;
+    const limit=narrow?6:9;
+    ctx.font=(narrow?"500 11px":"500 14px")+' "Segoe UI",Arial,sans-serif';
+    for(let i=0;i<vessels.length;i++){
+      const v=vessels[i],active=selected===v.id||v.id===S.watch;
+      if(!v.visible||(!v.label&&!active)) continue;
+      const k=v.id===S.watch&&cam.detail?Math.min(samples,v.n-1):Math.round((v.n-1)*v.at),x=v.sp[2*k],y=v.sp[2*k+1],z=v.cp[3*k+2];
+      if(y<55||y>h-50||x<6||x>w-6) continue;
+      if(!active && zbuf[Math.floor(y*ratio)*W+Math.floor(x*ratio)]>z+.12) continue;
+      const a=candidates[i] ||= {};
+      a.x=x; a.y=y; a.v=v;
+      a.text=active && !v.label?(narrow?(short[v.id]||v.id.toUpperCase()):v.name):narrow?
+        (short[v.id]||v.label):v.label;
+      a.active=active;
+      a.score=active?10:z+(primary.has(v.id)?.85:0);
+      labels.push(a);
+    }
+    labels.sort((a,b)=>b.score-a.score);
+    labels.length=Math.min(limit,labels.length);
+    labels.sort((a,b)=>a.y-b.y);
+    for(let side=0;side<2;side++){
+      const right=!!side;
+      let count=0;
+      for(const a of labels) if((a.x>w/2)===right) count++;
+      let last=74;
+      for(const a of labels){
+        if((a.x>w/2)!==right) continue;
+        const edge=right?w-(narrow?12:25):narrow?12:25, dir=right?-1:1;
+        const width=ctx.measureText(a.text).width;
+        const row=clamp(h/2+(a.y-h/2)*1.18,last,h-74-gap*(--count));
+        const end=edge+dir*(width+8);
+        last=row+gap;
+        const bright=a.active||a.v.id===hover;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(end+dir*11,row);ctx.lineTo(end,row);
+        ctx.strokeStyle=bright?"#54edcf":"#bacddd95";ctx.lineWidth=1;ctx.stroke();
+        ctx.beginPath();ctx.arc(a.x,a.y,2.4,0,Math.PI*2);
+        ctx.fillStyle=bright?"#54edcf":"#e7eef8";ctx.fill();
+        ctx.textAlign=right?"right":"left";ctx.lineWidth=3;ctx.strokeStyle="#101923";
+        ctx.strokeText(a.text,edge,row+4);ctx.fillText(a.text,edge,row+4);
+        a.lo=right?edge-width:edge; a.hi=a.lo+width; a.row=row;picks.push(a);
+      }
+    }
+  }
+  function draw(){
+    if(!w||!h) return;
+    dirty=false;
+    poseTree();
+    centreView();
+    F=begin(w,h,centre); scale=F*ratio;
+    let x0=W,y0=Y,x1=0,y1=0;
+    for(const v of vessels){
+      v.visible=cam.tree==="all"||cam.tree===v.side;
+      if(!v.visible) continue;
+      xform(v.hp,v.cp,v.sp,v.n,true);
+      for(let k=0;k<v.n;k++){
+        const x=v.sp[2*k]*ratio,y=v.sp[2*k+1]*ratio;
+        x0=Math.min(x,x0);x1=Math.max(x,x1);
+        y0=Math.min(y,y0);y1=Math.max(y,y1);
+      }
+    }
+    const pad=scale*.06+3;
+    x0=Math.max(0,Math.floor(x0-pad));y0=Math.max(0,Math.floor(y0-pad));
+    x1=Math.min(W,Math.ceil(x1+pad));y1=Math.min(Y,Math.ceil(y1+pad));
+    ids.fill(0);
+    for(let j=y0;j<y1;j++) buffer.data.fill(0,(j*W+x0)*4,(j*W+x1)*4);
+    for(let i=0;i<vessels.length;i++){
+      const v=vessels[i];
+      if(!v.visible) continue;
+      const focus=v.id===selected||v.id===hover||v.id===S.watch;
+      const table=focus?colours.selected:blocked.has(v.seg)&&S.sten===100?colours.blocked:colours[v.colour];
+      for(let j=0;j<v.n-1;j++){
+        const light=focus?1.1:clamp(.83+.32*v.cp[3*j+2],.42,1.12)*(selected?.78:1);
+        tube(v,j,i+1,table,light);
+      }
+    }
+    ctx.clearRect(0,0,w,h);
+    if(W===node.width && Y===node.height){
+      ctx.putImageData(buffer,0,0,x0,y0,x1-x0,y1-y0);
+    }else{
+      surface.putImageData(buffer,0,0,x0,y0,x1-x0,y1-y0);
+      ctx.drawImage(tile,x0,y0,x1-x0,y1-y0,x0/ratio,y0/ratio,(x1-x0)/ratio,(y1-y0)/ratio);
+    }
+    ctx.beginPath();
+    for(let i=0;i<vessels.length;i++) if(vessels[i].visible) dots(vessels[i],i+1);
+    ctx.fillStyle="#fff6e3d9";ctx.fill();
+    callouts();
+  }
+  function pick(e){
+    const r=node.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    for(const a of picks) if(Math.abs(y-a.row)<13&&x>=a.lo-5&&x<=a.hi+5) return a.v.id;
+    const size=Math.ceil((e.pointerType==="touch"?13:6)*ratio),cx=Math.floor(x*ratio),cy=Math.floor(y*ratio);
+    let best=size*size, id=0;
+    for(let j=Math.max(0,cy-size);j<Math.min(Y,cy+size+1);j++)for(let i=Math.max(0,cx-size);i<Math.min(W,cx+size+1);i++){
+      const d=(j-cy)**2+(i-cx)**2;
+      if(d<=best&&ids[j*W+i]){best=d;id=ids[j*W+i];}
+    }
+    return id?vessels[id-1].id:"";
+  }
+  function select(id){
+    selected=byId.has(id)?id:"";
+    const v=byId.get(selected);
+    if(v && cam.tree!=="all" && cam.tree!==v.side) cam.tree="all";
+    onSelect(v);
+    dirty=true;
+  }
+  const views={front:[-12,6],left:[-90,0],right:[90,0],back:[168,0],above:[0,80],below:[0,-80]};
+  function stop(){
+    cam.spin=false;
+    document.querySelector("#spin").setAttribute("aria-pressed","false");
+  }
+  function turn(dx,dy){
+    cam.yaw+=dx;cam.pitch=clamp(cam.pitch+dy,-85,85);
+    document.querySelector("#view").value="custom";dirty=true;
+  }
+  function view(id){
+    stop();
+    [cam.yaw,cam.pitch]=views[id];cam.zoom=1;
+    document.querySelector("#view").value=id; dirty=true;
+  }
+  function zoom(factor){cam.zoom=clamp(cam.zoom*factor,.65,3);dirty=true;}
+  R3D.turnable(node,{
+    start:stop,turn,
+    tap(e){const id=pick(e);select(id===selected?"":id);},
+    hover(e){
+      const id=pick(e);
+      if(id===hover)return;
+      hover=id;dirty=true;
+      node.style.cursor=id?"pointer":"grab";node.title=byId.get(id)?.name||"";
+    }
+  });
+  node.addEventListener("pointerleave",()=>{hover="";dirty=true;});
+  node.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0015));},{passive:false});
+  node.addEventListener("keydown",e=>{
+    const d={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-15],ArrowDown:[0,15]}[e.key];
+    if(d){stop();turn(...d);}
+    else if(e.key==="+"||e.key==="=") zoom(1.2);
+    else if(e.key==="-") zoom(1/1.2);
+    else if(e.key==="Home")document.querySelector("#home").click();
+    else return;
+    e.preventDefault();
+  });
+  // Advance every tick. Paint both panels together at 30 Hz, with
+  // immediate feedback on changes to controls and camera.
+  let elapsed=0;
+  function frame(dt,real,force=false,visible=true){
+    step(dt,real);
+    elapsed+=real;
+    if(!force && !(visible&&dirty) && !((dt||cam.spin)&&elapsed>=1/30-.0001)) return false;
+    elapsed=clamp(elapsed-1/30,0,1/30);
+    if(visible) draw();
+    return true;
+  }
+  build();
+  function poseTree(){
+    const sq=clamp((126-S.Vlv)/79,-.7,1.4);
+    const kick=S.rhythm==="afib"?0:.09*clamp((S.Pla-6)/6,0,1);
+    for(const v of vessels)pose(v,sq,kick);
+  }
+  return {node,cam,vessels,step,draw,frame,toChest,poseTree,syncOccl,view,zoom,focusPart:select,
+    toggleVeins(){ /* Arteries only, including when called by the organ host. */ },
+    get low(){return low;},get dirty(){return dirty;},get selected(){return selected;},
+    get faceCount(){return vessels.reduce((n,v)=>n+v.n-1,0);},
+    variants(ri,sa){ramus=ri;leftSA=sa;build();select(selected);}};
+}
+</script>
+<script>"use strict";
+(()=>{
+const $=id=>document.getElementById(id);
+function icon(id){return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-${id}"/></svg>`;}
+for(const el of document.querySelectorAll("[data-icon]")) el.insertAdjacentHTML("afterbegin",icon(el.dataset.icon));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const state={phase:"rest",paused:reduce.matches,speed:1};
+const sim=coronarySimulation(state), H=sim.heart,S=H.S;
+const m=createCoronaryModel($("corCanvas"),sim,inspect);
+const camera=m.cam,ecg=$("ecg12"),plot=ecg.getContext("2d");
+let redraw=true,visible=true,ecgVisible=true;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+for(const [id,name] of Object.entries(sim.OCCL_LABEL)) $("stenWhere").add(new Option(cap(name),id));
+$("stenWhere").value="ladProx";
+const descriptions={
+  lm:"Divides into the LAD and circumflex.",
+  ladProx:"Follows the anterior groove between the ventricles.",
+  ladMid:"Gives off diagonal branches and septal perforators.",
+  ladDist:"Continues down to the apex.",
+  d1:"Runs towards the anterolateral wall of the left ventricle.",
+  lcx:"Follows the groove between the left atrium and ventricle.",
+  om:"Descends along the lateral wall of the left ventricle.",
+  rcaProx:"Runs in the groove between the right atrium and ventricle.",
+  rcaDist:"Continues around the inferior surface.",
+  pda:"Runs towards the apex in the posterior interventricular groove.",
+  pl:"Supplies the posterolateral wall.",
+  av:"Turns inwards at the crux towards the AV node.",
+  sa:"Runs towards the sinus node at the top of the right atrium.",
+  ri:"A third branch between the LAD and circumflex.",
+  conus:"Turns towards the right ventricular outflow tract."
+};
+function inspect(v){
+  $("branch").value=v?.id||"";
+  $("layer").value=camera.tree;
+  const parent=v?.parent?.name || (v?.id==="lm"?"the left aortic sinus":"the right aortic sinus");
+  const id=v?.id, text=v && (
+    id==="lm" && $("ramus").checked?"Divides into the LAD, ramus intermedius and circumflex.":
+    /^p?s\d/.test(id)?"Enters the interventricular septum.":
+    /^d\d/.test(id)?descriptions.d1:
+    id.startsWith("om")?descriptions.om:
+    id.startsWith("la") && !id.startsWith("lad")?"Runs over the left atrium.":
+    id.startsWith("ra")?"Runs over the right atrium.":
+    id.startsWith("rv")?"Spreads over the right ventricular wall.":
+    id.startsWith("am")?"Follows the acute margin of the right ventricle.":
+    id==="pdL"?"Turns onto the inferior left ventricular wall.":
+    id==="pdR"?"Turns onto the inferior right ventricular wall.":
+    id==="conus2"?descriptions.conus:descriptions[id]||descriptions[v.seg]);
+  if($("branch").options.length) $("branch").options[0].textContent=camera.tree==="all"?"All branches":cap(camera.tree)+" tree";
+  $("info").textContent=v?("From "+parent+". "+text):"Select a vessel or label to trace its course and see where it starts.";
+  if(v && !S.occl && sim.OCCL_LABEL[v.id]) $("stenWhere").value=v.id;
+  redraw=true;
+}
+function branches(){
+  const select=$("branch");
+  select.replaceChildren(new Option("All branches",""));
+  for(const side of ["left","right"]){
+    const group=document.createElement("optgroup");
+    group.label=cap(side)+" coronary tree";
+    for(const v of m.vessels) if(v.side===side) group.append(new Option(v.name,v.id));
+    select.append(group);
+  }
+  inspect(m.vessels.find(v=>v.id===m.selected));
+}
+function anatomy(){
+  S.dom=$("dom").value;
+  m.variants($("ramus").checked,$("sa").checked);
+  branches();if(S.occl)reposition();redraw=true;
+}
+// Explanatory longitudinal section. Radii describe a circular lumen at its narrowest point.
+function makeSection(canvas) {
+  const c=canvas.getContext("2d"), mid=90,R=52;
+  c.scale(2,2);
+  const grad=(top,bottom,stops)=>{
+    const g=c.createLinearGradient(0,top,0,bottom);
+    for(const [t,col] of stops)g.addColorStop(t,col);
+    return g;
+  };
+  const wall=grad(19,161,[[0,"#6f222c"],[.05,"#d8646c"],[.13,"#913041"],[.86,"#792534"],[.93,"#c24e60"],[1,"#632030"]]);
+  const blood=grad(38,142,[[0,"#5b1d30"],[.4,"#9c2735"],[.65,"#932131"],[1,"#54182d"]]);
+  const plaque=grad(38,142,[[0,"#a3582d"],[.25,"#edab4d"],[.46,"#ffe09a"],[.54,"#fbd991"],[.72,"#d99142"],[1,"#a3552d"]]);
+  function channel(sign,at,outer){
+    c.beginPath();c.moveTo(-2,mid+sign*R);
+    for(let x=0;x<=480;x+=2)c.lineTo(x,mid+sign*at(x));
+    for(let x=480;x>=0;x-=2)c.lineTo(x,mid+sign*outer(x));
+    c.closePath();
+  }
+  function line(x1,y1,x2,y2,stroke,w){
+    c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=stroke;c.lineWidth=w;c.stroke();
+  }
+  function mesh(x,y,r){
+    c.save();c.translate(x,y);
+    const length=242, n=14, step=length/n,rows=r>12?4:1;
+    const steel=grad(-r,r,[[0,"#90b7d0"],[.25,"#f7fdff"],[.64,"#9abbcf"],[1,"#effaff"]]);
+    c.lineJoin="round";
+    c.beginPath();
+    for(let j=0;j<rows;j++){
+      const h=r/rows;
+      for(let i=0;i<n;i++){
+        const a=i*step-length/2,b=-r+2*h*j;
+        c.moveTo(a,b+h);c.lineTo(a+step/2,b);c.lineTo(a+step,b+h);c.lineTo(a+step/2,b+2*h);c.closePath();
+      }
+    }
+    c.strokeStyle="#1625329c";c.lineWidth=2.7;c.stroke();
+    c.strokeStyle=steel;c.lineWidth=r>12?1.55:1.15;c.stroke();
+    c.restore();
+  }
+  return ({stage,before,after,progress,phase,markers,closed,forkX,forkZone,forkName})=>{
+    const f=stage===2?progress:stage===3?1:0;
+    const removing=stage===3&&progress<1;
+    const carried=stage===1||stage===2||removing;
+    const radius=x=>{
+      const dx=Math.abs(x-240);
+      const initial=before*.01*Math.pow(Math.cos(Math.min(1,dx/116)*Math.PI/2),2);
+      const final=after*.01*(1-Math.min(1,Math.max(0,dx-121)/37)**2)**2;
+      return R*(1-initial*(1-f)-final*f);
+    };
+    // Let the wall move outward as well as widening the inner channel.
+    // Approximate positive stretch by retaining the initial plaque annulus
+    // locally where the lumen expands. A small shoulder is schematic.
+    const outer=x=>{
+      const dx=Math.abs(x-240);
+      const old=R*(1-before*.01*Math.cos(Math.min(1,dx/116)*Math.PI/2)**2);
+      return Math.sqrt(R*R+Math.max(0,radius(x)**2-old*old));
+    };
+    c.clearRect(0,0,480,180);
+    c.fillStyle=blood;c.fillRect(0,38,480,104);
+    for(const side of [-1,1]){
+      channel(side,outer,x=>outer(x)+16);
+      c.fillStyle=wall;c.fill();
+      for(let i=0;i<5;i++){
+        c.beginPath();
+        for(let x=0;x<=480;x+=3)c.lineTo(x,mid+side*(outer(x)+2+3*i+Math.sin(x*.068+i)*1.3));
+        c.strokeStyle=i%2?"#5015254d":"#ffafb041";c.lineWidth=1.6;c.stroke();
+      }
+      channel(side,radius,outer);c.fillStyle=plaque;c.fill();
+      c.save();c.clip();
+      for(let i=0;i<96;i++){
+        const x=126+(i*79)%229, y=mid+side*(outer(x)-2-(i*17)%40);
+        c.beginPath();c.ellipse(x,y,1+i%6,1+i%3,.12*side,0,Math.PI*2);
+        c.fillStyle=i%2?"#fcda875c":"#a15e282b";c.fill();
+      }
+      c.restore();channel(side,radius,outer);c.lineWidth=1.4;c.strokeStyle="#ffc375";c.stroke();
+
+    }
+    // One opening, rotated into the plane of this educational section.
+    // Draw its mouth before the mesh so the struts remain visible across it.
+    if(forkX>20 && forkX<460){
+      const x=forkX, h=mid-radius(x), out=mid-outer(x)-16;
+      const paused=closed&&forkZone!=="upstream";
+      c.save();
+      const depth=Math.max(0,out);
+      c.beginPath();c.moveTo(x-15,0);c.lineTo(x-17,depth+6);
+      c.lineTo(x+17,depth+6);c.lineTo(x+15,0);
+      c.fillStyle="#a3434c";c.fill();
+      c.beginPath();c.moveTo(x-10,0);
+      for(let i=-11;i<=11;i++)c.lineTo(x+i,mid-radius(x+i)+1);
+      c.lineTo(x+10,0);c.closePath();
+      c.fillStyle=paused?"#5d3441":"#922130";c.fill();
+      for(const d of [-1,1])line(x+d*10,0,x+d*11,mid-radius(x+d*11),"#ee946f",1.3);
+      if(!paused&&markers){
+        for(let i=phase*25;i<h-4;i+=25){
+          c.beginPath();c.ellipse(x,h-4-i,2,4,0,0,Math.PI*2);
+          c.fillStyle="#ff9991";c.fill();
+        }
+      }
+      c.font="bold 14px Arial";
+      c.textBaseline="middle";
+      c.textAlign=x>240?"right":"left";
+      const dx=x>240?-1:1;
+      const labelX=x+dx*21;
+      c.strokeStyle="#121a27";c.lineWidth=4;c.lineJoin="round";
+      c.strokeText(forkName,labelX,11,190);
+      c.fillStyle="#e0f9f4";c.fillText(forkName,labelX,11,190);
+      c.restore();
+    }
+    if(!closed && markers){
+      for(let i=0;i<24;i++){
+        const row=i%3, x=(Math.floor(i/3)*64 + row*23 + phase*64)%512-16, free=radius(x);
+        const dir=row===1?-1:1;
+        const occupied=stage===2?3.6*(1-f)+(R*(1-after/100)-.6)*f:
+          removing?3.6+(R*(1-after/100)-4.2)*Math.max(0,1-progress/.4):carried?4:0;
+        if(free<=occupied+.5)continue;
+        const y=mid+dir*(occupied+(free-occupied)*[.26,.52,.76][row]);
+        const ry=Math.min(3.2,(free-occupied)*.18);
+        c.beginPath();c.ellipse(x,y,5.6,ry,0,0,2*Math.PI);
+        c.fillStyle="#ff9991ad";c.fill();
+        c.beginPath();c.ellipse(x,y,3,ry/2,0,0,2*Math.PI);
+        c.fillStyle="#bc383c";c.fill();
+      }
+    }
+    const mountedR=3.6;
+    const meshRadius=mountedR*(1-f)+(R*(1-after/100)-.6)*f;
+    const r=removing?mountedR+(meshRadius-mountedR)*Math.max(0,1-progress*2.5):meshRadius;
+    if(carried){
+      const offset=stage===1?(1-progress)*-390:removing?-490*Math.max(0,(progress-.4)/.6):0;
+      line(0,mid,478+offset*(removing?1:0),mid,"#e1e9ed",1.3);
+      c.save();c.translate(offset,0);
+      line(0,mid,132,mid,"#60b6f2",4);
+      c.beginPath();c.moveTo(92,mid-2);c.lineTo(119,mid-r);c.lineTo(361,mid-r);c.lineTo(388,mid-2);
+      c.lineTo(388,mid+2);c.lineTo(361,mid+r);c.lineTo(119,mid+r);c.lineTo(92,mid+2);c.closePath();
+      c.fillStyle=grad(mid-r,mid+r,[[0,"#538cb9"],[.18,"#98e6ff"],[.47,"#3987c4"],[.9,"#236ba2"],[1,"#87c9ff"]]);c.fill();
+      line(112,mid,375,mid,"#d6f1ff",1.5);
+      if(!removing)mesh(240,mid,r);
+      c.restore();
+    }
+    if(stage===3)mesh(240,mid,meshRadius);
+  };
+}
+const fork=$("fork"),position=$("position"),extent=$("extent");
+function place(){
+  const span=+extent.value, margin=span/2+1;
+  S.extent=span;
+  S.position=Math.max(margin,Math.min(100-margin,+position.value));
+  position.value=S.position;
+  m.syncOccl();
+  const v=m.vessels.find(v=>v.id===S.occl);
+  const forks=m.vessels.filter(c=>c.parent===v&&!["ladMid","ladDist","rcaDist"].includes(c.id)).sort((a,b)=>a.origin-b.origin);
+  const watch=fork.value;
+  fork.replaceChildren();
+  $("ticks").replaceChildren();
+  for(const branch of forks){
+    const percent=(branch.origin*100).toFixed(1)+"%";
+    fork.add(new Option(branch.name+" · "+percent,branch.id));
+    const tick=document.createElement("b");
+    tick.style.left=branch.origin*100+"%";
+    tick.dataset.id=branch.id;
+    $("ticks").append(tick);
+  }
+  if(forks.some(c=>c.id===watch))fork.value=watch;
+  else if(v.id==="ladProx")fork.value="d1";
+  else if(forks.some(c=>c.zone==="covered"))fork.value=forks.find(c=>c.zone==="covered").id;
+  fork.parentElement.hidden=!forks.length;
+  const band=$("rail").firstElementChild;
+  band.style.left=(S.position-span/2)+"%";
+  band.style.width=span+"%";
+  $("positionText").textContent=S.position+"%";
+  position.setAttribute("aria-valuetext",S.position+"% along "+v.name);
+  $("trackTitle").textContent=v.name+" · "+(S.position-span/2)+"–"+(S.position+span/2)+"%";
+  describeFork();
+}
+function describeFork(){
+  const v=m.vessels.find(v=>v.id===fork.value);
+  for(const b of $("ticks").children)b.classList.toggle("chosen",b.dataset.id===fork.value);
+  S.watch=v?.id;
+  // The cutaway magnifies the treatment interval, with the same longitudinal
+  // scale on either side. An off-screen opening is omitted, never moved.
+  caseState.forkX=v?119+242*(v.origin-S.site.start)/(S.site.end-S.site.start):null;
+  caseState.forkZone=v?.zone;
+  caseState.forkName=v?.label||v?.name;
+  if(!v){
+    $("forkText").textContent="No branch openings on this segment.";
+    return;
+  }
+  const inflation=S.pci===2;
+  const detail={
+    upstream:["Before the stent",inflation?"Forward supply is preserved.":"This opening is clear of the balloon."],
+    covered:["Inside the span",inflation?"The balloon covers this opening.":S.pci===3?"The branch stays open through the mesh.":"The mesh will cross this opening."],
+    downstream:["Beyond the stent",inflation?"Forward supply is interrupted.":"The opening lies beyond the mesh."]
+  }[v.zone];
+  $("forkText").innerHTML="<strong>"+detail[0]+"</strong> · "+detail[1];
+  fork.setAttribute("aria-label","Track branch opening, "+v.name);
+}
+function detailView(on){
+  camera.detail=on;
+  camera.zoom=1;
+  $("locate").setAttribute("aria-pressed",on);
+  $("locate").textContent=on?"Overview":"Close-up";
+  redraw=true;
+}
+$("locate").onclick=()=>detailView(!camera.detail);
+fork.onchange=()=>{describeFork();m.focusPart("");redraw=true;};
+function reposition(){
+  place();
+  restartBaseline();m.step(0);
+  redraw=true;
+}
+position.oninput=extent.onchange=reposition;
+const section=makeSection($("cut"));
+const stages=[
+  ["Narrowed artery","Plaque leaves a small channel for blood. Compare the diameter loss with the much larger loss of open area.","Show delivery →"],
+  ["Stent on a balloon","A guidewire crosses the narrowing. A folded balloon carries the thin metal mesh into position.","Expand stent →"],
+  ["Balloon inflated","The balloon briefly interrupts forward flow. Watch the ECG as the heart continues to beat. Deflation is automatic.","Deflate now →"],
+  ["Stent in place","The mesh supports a wider channel. Plaque remains in the wall. Blood flow can improve even while ECG changes persist.","Compare before ↺"]
+];
+const stepButtons=[...document.querySelectorAll("#steps button")];
+const caseState={stage:0,before:80,after:10,progress:1,phase:0,markers:true};
+const anatomyViews={ladProx:"front",ladMid:"front",lm:"front",rcaProx:"front",rcaDist:"back",pda:"back",lcx:"left",om:"left",d1:"front"};
+
+const area=p=>Math.round((1-p/100)**2*100);
+const pct=p=>p+"%";
+function updateSection(){
+  const v=m.vessels.find(v=>v.id===S.occl);
+  if(!v)return;
+  caseState.phase=v.offset/.23;
+  caseState.markers=camera.flow;
+  section(caseState);
+}
+function showStage(index,reset=false){
+  const prev=caseState.stage, before=parseInt($("stenIn").value),after=parseInt($("result").value);
+  Object.assign(caseState,{before,after,stage:index});
+  S.pci=index;
+  S.occl=$("stenWhere").value;
+  S.sten=index===3?after:before;
+  place();
+  setClock(index,prev);
+  if(reset || index<prev || index===0)restartBaseline();
+  else H.refreshSupply(false);
+  if(reset){
+    detailView(false);
+    camera.tree="all";$("layer").value="all";
+    m.view(anatomyViews[S.occl]);
+    m.focusPart("");
+  }
+  m.step(0);
+  const [title,caption,next]=stages[index];
+  $("stageTitle").textContent=title;
+  $("caption").textContent=caption;
+  $("cut").setAttribute("aria-label",$("stenWhere").selectedOptions[0].textContent+". "+title+". "+caption);
+  $("next").textContent=next;
+  $("duration").disabled=index===2;
+  updateTimer();
+  $("narrow").innerHTML=pct(before)+(index===3?' → <em>'+pct(after)+'</em>':index===2?' initially':'');
+  $("area").innerHTML=index===2?'Occupied':pct(area(before))+(index===3?' → <em>'+pct(area(after))+'</em>':'');
+  $("stageNote").textContent=index===2?"Balloon inflation · Illustrative timing":"Last 1.5 s · Each lead ends at the current beat";
+  for(const [i,b] of stepButtons.entries()){
+    b.setAttribute("aria-pressed",i===index);
+    b.classList.toggle("done",i<index);
+  }
+  updateSection();
+  redraw=true;
+}
+for(const [i,b] of stepButtons.entries())b.onclick=()=>{if(i!==caseState.stage)showStage(i);};
+$("next").onclick=()=>showStage((caseState.stage+1)%4);
+$("restart").onclick=()=>showStage(0,true);
+$("stenIn").onchange=$("stenWhere").onchange=()=>showStage(0,true);
+$("result").onchange=()=>{
+  caseState.after=parseInt($("result").value);
+  if(S.pci===3)showStage(3);
+  redraw=true;
+};
+
+const stHistory=[];
+const leadNames=sim.GRID12.flat();
+function recordST(){
+  const t=S.t;
+  if(stHistory.length && t===stHistory.at(-1).time)return;
+  if(stHistory.length && t-stHistory.at(-1).time<.02)return;
+  const values={};
+  for(const lead of leadNames)values[lead]=H.stFor(lead);
+  stHistory.push({time:t,values});
+  pushTrend(stHistory.at(-1));
+  while(stHistory.length>1&&stHistory[1].time<t-1.6)stHistory.shift();
+}
+// Display times are in simulated seconds. The heart clock is authoritative
+// even when the procedure is viewed slowly, paused or off screen.
+const ramp=.7;
+function setClock(index,previous){
+  const animate=!state.paused&&!reduce.matches;
+  const expanding=index===2 && animate;
+  const withdrawing=index===3 && previous===2 && animate;
+  const moving=expanding||withdrawing||(index===1&&previous===0&&animate);
+  caseState.start=S.t-(moving?0:ramp);
+  caseState.release=index===2?caseState.start+ramp+Number($("duration").value):Infinity;
+  caseState.removing=withdrawing;
+  syncBalloon(S.t);
+}
+function syncBalloon(time){
+  const elapsed=time-caseState.start;
+  const progress=elapsed>=ramp-1e-9?1:Math.max(0,elapsed/ramp);
+  caseState.progress=S.pciProgress=progress;
+  // Occupancy here means the fraction of the open equivalent diameter
+  // excluded by the device. Plaque severity stays independent of it.
+  S.balloon=S.pci===2?progress:caseState.removing?Math.max(0,1-progress/.4):0;
+  S.withdrawing=caseState.removing && progress<1;
+  caseState.closed=S.balloon===1;
+}
+function advanceCase(dt){
+  if(!(dt>0))return;
+  const until=S.t+dt;
+  while(S.t<until-1e-9){
+    if(S.t>=caseState.release-1e-9)showStage(3);
+    const end=Math.min(until,caseState.release,S.t+.025);
+    syncBalloon(end);
+    H.advance(end-S.t);
+    recordST();
+  }
+  if(S.t>=caseState.release-1e-9)showStage(3);
+}
+function updateTimer(){
+  const blocked=S.pci===2, time=Math.max(0,caseState.release-S.t);
+  const title=blocked?(caseState.closed?"Balloon inflated":"Expanding balloon"):
+    S.withdrawing?"Deflating balloon":stages[S.pci][0];
+  const text=blocked?(state.paused?"Paused · ":"")+Math.min(time,+$("duration").value).toFixed(1)+" s left":
+    S.pci===3?(S.withdrawing?"Reopening":"Balloon out"):"";
+  if($("stageTitle").textContent!==title)$("stageTitle").textContent=title;
+  if($("remaining").textContent!==text)$("remaining").textContent=text;
+  $("remaining").hidden=!text;
+  $("remaining").classList.toggle("released",S.pci===3);
+  const description=blocked&&state.paused?"Press Play to continue the heartbeat, ECG and countdown. You can also deflate now.":stages[S.pci][1];
+  if($("caption").textContent!==description)$("caption").textContent=description;
+  const fill=blocked?Math.min(1,time/+$("duration").value):0;
+  $("countdown").style.transform="scaleX("+fill+")";
+}
+function restartBaseline(){
+  // Equilibrate for the chosen lesion only. A paused or relocated balloon
+  // must not acquire a fully developed response without elapsed heart time.
+  const occupied=S.balloon;
+  S.balloon=0;
+  H.refreshSupply(true);
+  S.balloon=occupied;
+  H.refreshSupply(false);
+  stHistory.length=0;
+  trend.length=0;
+  recordST();
+}
+// Plot current model outputs against actual simulation timestamps. A compact
+// second history retains the procedure after it leaves the 1.5 s ECG strip.
+$("trendPlay").onclick=()=>play(state.paused);
+const trend=[],chart=$("trend"),pen=chart.getContext("2d");
+const windowSeconds=24, rowColours=["#55e4cb","#89bfff","#ffc278"];
+for(const lead of leadNames)$("leadPick").add(new Option(lead,lead));
+$("leadPick").value="V5";
+$("leadPick").onchange=()=>{redraw=true;};
+function pushTrend(sample){
+  if(trend.length && sample.time-trend.at(-1).time<.07)return;
+  const sd=H.supply();
+  trend.push({...sample,forward:sd.forwardRatio,pressure:sd.ffr,balloon:S.balloon});
+  while(trend.length>1&&trend[1].time<S.t-windowSeconds)trend.shift();
+}
+let chartWidth=0,chartHeight=0;
+function sizeChart(){
+  const rect=chart.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+  chartWidth=rect.width;chartHeight=rect.height;
+  chart.width=Math.round(chartWidth*d);chart.height=Math.round(chartHeight*d);
+  pen.setTransform(d,0,0,d,0,0);
+  redraw=true;
+}
+new ResizeObserver(sizeChart).observe(chart);
+sizeChart();
+function drawTrend(){
+  const w=chartWidth,h=chartHeight,lead=$("leadPick").value;
+  if(!w||!h)return;
+  const sd=H.supply(),st=H.stFor(lead);
+  const write=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
+  write("supplyNow",Math.round(100*sd.forwardRatio)+"%");
+  write("pressureNow",sd.ffr.toFixed(2));
+  write("stNow",(st>0?"+":"")+st.toFixed(2)+" mV");
+  const height=h-23,r=height/3,dx=(w-10)/windowSeconds;
+  const at=t=>w-5+(t-S.t)*dx;
+  const y=(s,i)=>r*i+6+(r-12)*(i===0?1-s.forward:i===1?1-s.pressure:.5-s.values[lead]/.8);
+  pen.clearRect(0,0,w,h);
+  pen.fillStyle="#0d1721";pen.fillRect(0,0,w,height);
+  pen.fillStyle="#6aabf938";
+  let start=null;
+  for(const s of trend){
+    if(s.balloon>0 && start===null)start=s.time;
+    if(s.balloon===0 && start!==null){
+      pen.fillRect(at(start),0,at(s.time)-at(start),height);
+      start=null;
+    }
+  }
+  if(start!==null)pen.fillRect(at(start),0,w-at(start),height);
+  pen.font="11px system-ui";pen.textAlign="center";
+  pen.strokeStyle="#263747";pen.lineWidth=1;pen.beginPath();
+  for(let t=0;t<=windowSeconds;t+=w<440?8:4){
+    const x=at(S.t-t);
+    pen.moveTo(x,0);pen.lineTo(x,height);
+    pen.fillStyle="#9fb4c9";pen.fillText(t?"−"+t+" s":"Now",Math.min(w-15,Math.max(17,x)),h-6);
+  }
+  for(const yy of [r,r*2,r*2.5]){pen.moveTo(0,yy);pen.lineTo(w,yy);}
+  pen.stroke();
+  for(let i=0;i<3;i++){
+    pen.strokeStyle=rowColours[i];pen.lineWidth=1.8;pen.beginPath();
+    for(const s of trend)pen.lineTo(at(s.time),y(s,i));
+    const last=y({forward:sd.forwardRatio,pressure:sd.ffr,values:{[lead]:st}},i);
+    pen.lineTo(w-5,last);pen.stroke();
+    pen.fillStyle=rowColours[i];pen.beginPath();pen.arc(w-5,last,3,0,Math.PI*2);pen.fill();
+  }
+}
+function play(on){
+  state.paused=!on;
+  $("trendPlay").textContent=on?"Pause":"Play";
+  $("animate").innerHTML=icon(on?"pause":"play");
+  $("animate").setAttribute("aria-label",on?"Pause animation":"Play animation");
+  redraw=true;
+}
+function expand(on){
+  $("viewer").classList.toggle("big",on);
+  $("expand").innerHTML=icon(on?"shrink":"expand");
+  $("expand").title=on?"Restore viewer":"Expand viewer";
+  $("expand").setAttribute("aria-label",$("expand").title);
+  redraw=true;
+}
+function showECG(on){
+  ecg.hidden=!on;
+  $("ecgToggle").textContent=on?"Hide ECG":"Show ECG";
+  $("ecgToggle").setAttribute("aria-expanded",on);
+  redraw=true;
+}
+function spin(on){
+  camera.spin=on&&!reduce.matches;
+  $("spin").disabled=reduce.matches;
+  $("spin").setAttribute("aria-pressed",camera.spin);
+  if(camera.spin)$("view").value="custom";
+}
+$("spin").onclick=()=>spin(!camera.spin);
+$("guide").onclick=()=>$("help").showModal();
+$("expand").onclick=()=>expand(!$("viewer").classList.contains("big"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("help").open) expand(false);});
+$("animate").onclick=()=>play(state.paused);
+$("speed").onchange=e=>state.speed=+e.target.value;
+$("view").onchange=e=>m.view(e.target.value);
+$("home").onclick=()=>{detailView(false);m.view("front");};
+$("in").onclick=()=>m.zoom(1.2);
+$("out").onclick=()=>m.zoom(1/1.2);
+for(const [id,key] of [["labels","labels"],["dots","flow"]]) $(id).onclick=()=>{
+  camera[key]=!camera[key];
+  $(id).setAttribute("aria-pressed",camera[key]);
+  redraw=true;
+};
+$("branch").onchange=e=>m.focusPart(e.target.value);
+$("dom").onchange=$("ramus").onchange=$("sa").onchange=anatomy;
+$("rhythm").onchange=e=>{S.rhythm=e.target.value;H.reset();redraw=true;};
+$("activity").onchange=e=>state.phase=e.target.value;
+$("ecgToggle").onclick=()=>showECG(ecg.hidden);
+reduce.addEventListener("change",()=>{spin(false);if(reduce.matches) play(false);});
+$("reset").onclick=()=>{
+  if(cath.active)cath.mode(true);
+  else location.replace(location.href.split("?")[0]);
+};
+const query=new URLSearchParams(location.search);
+for(const id of ["dom","rhythm","activity","view","layer"]){
+  const el=$(id);
+  if([...el.options].some(o=>!o.disabled&&o.value===query.get(id))) el.value=query.get(id);
+}
+$("ramus").checked=query.get("ramus")==="1";
+$("sa").checked=query.get("sa")==="lcx";
+state.phase=$("activity").value;S.rhythm=$("rhythm").value;
+m.view($("view").value);camera.tree=$("layer").value;
+if(Object.hasOwn(sim.OCCL_LABEL,query.get("occl")))$("stenWhere").value=query.get("occl");
+anatomy();showStage(0,true);spin(false);play(!state.paused);
+for(let i=0;i<120;i++){H.advance(.025);recordST();}
+m.step(0);
+let cutVisible=true,trendVisible=true;
+let w,h;
+function fitECG(){
+  if(ecg.hidden) return;
+  const rect=ecg.getBoundingClientRect(),dpr=window.__exportDpr||Math.min(2,devicePixelRatio);
+  w=rect.width;h=rect.height;
+  ecg.width=Math.round(w*dpr);ecg.height=Math.round(h*dpr);
+  plot.setTransform(dpr,0,0,dpr,0,0);redraw=true;
+}
+new ResizeObserver(fitECG).observe(ecg);
+fitECG();
+function drawECG(){
+  const cw=w/4,rh=h/3,now=S.t;
+  plot.clearRect(0,0,w,h);
+  plot.fillStyle="#0d1721";plot.fillRect(0,0,w,h);
+  plot.beginPath();
+  for(let i=1;i<40;i++){plot.moveTo(i*w/40,0);plot.lineTo(i*w/40,h);}
+  for(let i=1;i<15;i++){plot.moveTo(0,i*h/15);plot.lineTo(w,i*h/15);}
+  plot.strokeStyle="#1c2a38";plot.lineWidth=.8;plot.stroke();
+  plot.font="600 "+(w<500?10:12)+"px system-ui";
+  for(let r=0;r<3;r++) for(let c=0;c<4;c++){
+    const name=sim.GRID12[r][c], x=c*cw,y=r*rh,st=H.stFor(name),base=y+.64*rh;
+    if(name===$("leadPick").value){
+      plot.fillStyle="#30271f";plot.fillRect(x,y,cw,rh);
+    }
+    plot.strokeStyle="#324152";plot.lineWidth=1;plot.strokeRect(x,y,cw,rh);
+    plot.fillStyle=Math.abs(st)>=.06?"#ffbb86":"#c4d2e0";
+    plot.fillText(name+(st>=.06?" ▲ ST":st<=-.06?" ▼ ST":""),x+6,y+15);
+    let j=0;
+    sim.trace(plot,x+4,cw-8,now-1.5,now,t=>{
+      while(j+1<stHistory.length&&stHistory[j+1].time<=t)j++;
+      return base-H.ecg(name,t,stHistory[j]?.values[name]??st)*rh/3.5;
+    },"#5ae7ce",w<500?1.2:1.55,1);
+  }
+}
+function drawPanels(){
+  updateTimer();
+  if(trendVisible||redraw)drawTrend();
+  if(cutVisible||redraw)updateSection();
+  if(!ecg.hidden&&(ecgVisible||redraw))drawECG();
+  const phase=["Contraction","Ejection","Relaxation","Filling"][S.phase], rate=Math.round(H.beat.hr)+" bpm";
+  if($("phaseName").textContent!==phase)$("phaseName").textContent=phase;
+  if($("rate").textContent!==rate)$("rate").textContent=rate;
+  redraw=false;
+}
+$("save").onclick=()=>{
+  const canvas=document.createElement("canvas"),x=canvas.getContext("2d");
+  try{
+    window.__exportDpr=2;m.node.__fit();fitECG();m.draw();
+    if(!ecg.hidden)drawECG();
+    canvas.width=m.node.width;
+    const strip=ecg.hidden?0:Math.round(canvas.width*h/w);
+    canvas.height=m.node.height+strip;
+    x.fillStyle="#111924";x.fillRect(0,0,canvas.width,canvas.height);x.drawImage(m.node,0,0);
+    if(strip)x.drawImage(ecg,0,m.node.height,canvas.width,strip);
+    const link=document.createElement("a");link.download="pci-"+S.occl+"-"+S.pci+".png";link.href=canvas.toDataURL();link.click();
+  }finally{delete window.__exportDpr;m.node.__fit();fitECG();redraw=true;}
+};
+const observer=new IntersectionObserver(entries=>{
+  for(const e of entries) if(e.target===$("cathPanel"))panelVisible=e.isIntersecting; else if(e.target===$("fluoro"))filmVisible=e.isIntersecting; else if(e.target===ecg) ecgVisible=e.isIntersecting; else if(e.target===$("cut")) cutVisible=e.isIntersecting; else if(e.target===chart)trendVisible=e.isIntersecting; else visible=e.isIntersecting;
+  redraw=true;
+});
+let filmVisible=true,panelVisible=true;observer.observe($("cathPanel"));observer.observe($("fluoro"));observer.observe(m.node);observer.observe(ecg);observer.observe($("cut"));observer.observe(chart);
+// A constrained teaching model, not a reconstruction of device mechanics.
+// Device travel and rotation are unitless. Projection never changes contact.
+const cath=(()=>{
+  const film=$("fluoro"), strip=$("pressureStrip"), wire=$("cathWire"), shaft=$("cathShaft");
+  const depth=$("cathDepth"), turn=$("cathTurn"), angles=[...document.querySelectorAll("[data-angle]")];
+  const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+  const names=["Radial sheath","Radial artery","Brachial artery","Axillary artery","Subclavian artery","Brachiocephalic trunk","Aortic arch","Ascending aorta"];
+  const stops=[0,5,21,41,53,68,85,94];
+  const locationAt=p=>names[stops.findLastIndex(n=>p>=n)];
+  let active=false,root=false,guide=true,angle=35,confirmed=false,bolus=null,drag=null;
+  let elapsed=0,contact=false,seated=false,feed=null,release=null;
+  const setText=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text;};
+  const pressed=(b,yes)=>b.setAttribute("aria-pressed",yes);
+  function reset(){
+    root=confirmed=false;guide=true;angle=35;bolus=drag=feed=release=null;
+    wire.value=shaft.value=0;depth.value=26;turn.value=-82;
+    update();
+  }
+  function mode(on){
+    active=on;
+    document.body.classList.toggle("catheter",on);
+    pressed($("openCath"),on);pressed($("openPCI"),!on);
+    if(on){
+      // Start a consistent RCA case, including the underlying ECG territory.
+      $("stenWhere").value="rcaProx";
+      $("stenIn").value="80%";
+      showStage(0,true);
+      reset();
+    }else{
+      m.node.__fit();fitECG();
+      redraw=true;
+    }
+  }
+  $("openCath").onclick=()=>{if(!active)mode(true);};
+  $("openPCI").onclick=()=>{if(active)mode(false);};
+  $("retry").onclick=reset;
+  $("cathPlay").onclick=()=>play(state.paused);
+  $("roadmap").onclick=()=>{guide=!guide;update();};
+  for(const button of angles)button.onclick=()=>{angle=+button.dataset.angle;update();};
+
+  // In the root, shaft travel lowers the tip and lets the curve reach
+  // radially. The opening is a small patch on the right anterior sinus.
+  const rad=Math.PI/180, target=-31, radius=.29;
+  const polar=(a,h,r)=>[Math.sin(a*rad)*r,h,Math.cos(a*rad)*r];
+  const mouth=polar(target,0,radius);
+  function geometry(){
+    const d=+depth.value, yaw=-Number(turn.value);
+    const height=(64-d)*.006, reach=.29+(d-64)*.002;
+    const free=polar(yaw,height,reach);
+    const distance=Math.hypot(...free.map((x,i)=>x-mouth[i]));
+    const engaged=distance<.046 && d>=60 && d<=69;
+    const deep=d>69 && Math.abs(yaw-target)<11;
+    const wall=d>=68 && !engaged && !deep;
+    const tip=engaged?mouth:deep?polar(target,-.012,radius+.05):polar(yaw,height,Math.min(radius,reach));
+    return {yaw,height,tip,engaged,deep,wall};
+  }
+  function update(){
+    const w=+wire.value,c=+shaft.value,atRoot=c===100;
+    const g=geometry();
+    contact=root&&(g.deep||g.wall);seated=root&&g.engaged;
+    if(!seated)confirmed=false;
+    const step=root?(confirmed||guide&&seated?3:2):w===100?1:0;
+    for(const [i,li] of [...$("cathSteps").children].entries()){
+      li.classList.toggle("past",i<step);
+      li.setAttribute("aria-current",i===step?"step":"false");
+    }
+    $("introduce").hidden=root;$("manipulate").hidden=!root;
+    for(const b of angles){b.disabled=!root;pressed(b,root?angle===+b.dataset.angle:+b.dataset.angle===0);}
+    pressed($("roadmap"),guide);
+    setText("fieldName",root?"Aortic root":"Right radial access");
+    setText("filmTag",root?"SIM  /  "+angles.find(b=>+b.dataset.angle===angle).textContent+"  ·  ROOT":"SIM  /  AP  ·  ACCESS");
+    setText("dragHint",root?"Drag ↕ to move · ↔ to turn":atRoot?"Wire supports the catheter":"Drag up to advance "+(w===100?"catheter":"wire"));
+    setText("wireAt",root?"Removed":locationAt(w));setText("shaftAt",locationAt(c));
+    // Keep the full scale visible. Clamping in move() enforces the lead.
+    shaft.disabled=w<=4;wire.disabled=c>=96;
+    for(const input of [wire,shaft,depth,turn]){
+      input.style.setProperty("--p",100*(+input.value-input.min)/(input.max-input.min)+"%");
+    }
+    $("feedDevice").disabled=!!feed;
+    setText("feedDevice",atRoot?"Remove wire & view root →":w===100?"Advance catheter →":"Advance wire →");
+    let title,note,status;
+    if(!root){
+      status=atRoot?"Catheter in ascending aorta":w===100?"Catheter · "+locationAt(c):"Wire · "+locationAt(w);
+      if(atRoot){
+        title="Release the catheter curve";
+        note="The wire has kept the tip straight. Remove it in this model to see the right coronary curve form above the aortic root.";
+      }else if(w===100){
+        title="Follow the wire";
+        note="Slide the catheter over the wire into the ascending aorta. Watch the black shaft follow the fine wire around the arch.";
+      }else{
+        title=w?"Follow the arterial route":"Start at the right wrist";
+        note=w?"Trace the J-tip wire from the arm, through the brachiocephalic trunk and arch, into the ascending aorta.":"The radial sheath is in place. Drag the J-tip wire slider or use Advance wire to move through the arterial route in stages.";
+      }
+    }else{
+      const high=+depth.value<60,low=+depth.value>69;
+      const vertical=high?"Above opening":low?"Below opening":"At opening level";
+      const facing=(seated||Math.abs(g.yaw-target)<6)?"Facing opening":g.yaw>target?"Turn ↷":"Turn ↶";
+      setText("depthAt",guide?vertical:"");setText("turnAt",guide?facing:"");
+      if(release!==null){
+        title="Releasing the catheter curve";
+        note="The wire slides back and the tip takes its resting shape.";
+        status="Wire withdrawal";
+      }else if(contact){
+        title=g.deep?"Tip too deep":"Tip against the wall";
+        note="The tip pressure trace is damped. Contrast is locked. Pull back until the pulsatile waveform returns.";
+        status="Damped pressure · contrast locked";
+      }else if(confirmed){
+        title="Selective RCA filling";
+        note="Contrast outlines the right coronary artery and its branches. Replay in another projection or continue to the proximal RCA lesion.";
+        status="RCA confirmed";
+      }else if(seated&&guide){
+        title="Check the catheter position";
+        note="The tip is at the opening and pressure remains pulsatile. Test contrast to see which vessels fill.";
+        status="Tip at RCA opening";
+      }else{
+        title=bolus&&!bolus.selective?"Contrast stays in the root":"Find the RCA opening";
+        note=guide?"Move the tip to the level of the ring and rotate the curve to face it. Change projection to check apparent overlap.":"Use another projection and test contrast to locate the opening. Turn on Roadmap for alignment cues.";
+        status="Searching · aortic root";
+      }
+    }
+    setText("cathTitle",title);setText("cathNote",note);setText("filmStatus",status);
+    $("cathPanel").classList.toggle("contact",contact);
+    $("cathViewer").classList.toggle("contact",contact);
+    $("manipulate").inert=release!==null;
+    $("inject").disabled=contact||release!==null;$("toPCI").disabled=!confirmed;
+    setText("inject",contact?"Locked":confirmed?"Replay contrast":"Test contrast");
+    setText("waveLabel",!root||release!==null?"Wire in place":contact?"Damped":"Pulsatile");
+    redraw=true;
+  }
+  function move(input,value){
+    feed=null;
+    if(input===shaft)value=Math.min(value,+wire.value===100?100:Math.max(0,+wire.value-4));
+    if(input===wire&&+shaft.value)value=Math.max(value,Math.min(100,+shaft.value+4));
+    input.value=value;
+    bolus=null;
+    update();
+  }
+  for(const input of [wire,shaft,depth,turn])input.oninput=()=>move(input,input.value);
+  for(const b of document.querySelectorAll("[data-shift]"))b.onclick=()=>move(depth,+depth.value+Number(b.dataset.shift));
+  for(const b of document.querySelectorAll("[data-turn]"))b.onclick=()=>move(turn,+turn.value+Number(b.dataset.turn));
+  $("feedDevice").onclick=()=>{
+    if(+shaft.value===100){
+      root=true;
+      if(!state.paused&&!reduce.matches)release=S.t;
+      update();return;
+    }
+    const input=+wire.value===100?shaft:wire;
+    const end=[32,62,85,100].find(n=>n>+input.value);
+    if(state.paused||reduce.matches)move(input,end);
+    else{
+      feed={input,end,start:+input.value,time:S.t};
+      update();
+    }
+  };
+  $("inject").onclick=()=>{
+    if(!root||contact||release!==null)return;
+    bolus={time:S.t-(state.paused?1.1:0),selective:seated};
+    confirmed=seated;
+    update();
+    // Keep the short contrast run visible when using controls below a phone viewport.
+    if(film.getBoundingClientRect().top<0)$("cathViewer").scrollIntoView({block:"start"});
+  };
+  $("toPCI").onclick=()=>{
+    if(!confirmed)return;
+    mode(false);m.focusPart("rcaProx");detailView(true);
+    window.scrollTo(0,0);
+  };
+  function control(){return root?depth:+wire.value===100?shaft:wire;}
+  film.onkeydown=e=>{
+    if(release!==null)return;
+    const dx={ArrowLeft:-3,ArrowRight:3}[e.key],dy={ArrowUp:-3,ArrowDown:3}[e.key];
+    if(!dy&&!(root&&dx))return;
+    e.preventDefault();
+    const input=dx?turn:control();
+    move(input,+input.value+(dx||(root?dy:-dy)));
+  };
+  film.onpointerdown=e=>{
+    if(release!==null)return;
+    const input=control();
+    if(drag)return;
+    drag={input,id:e.pointerId,x:e.clientX,y:e.clientY,start:+input.value,rotation:+turn.value};
+    film.setPointerCapture(e.pointerId);
+  };
+  film.onpointermove=e=>{
+    if(drag?.id!==e.pointerId)return;
+    if(root)turn.value=drag.rotation+(e.clientX-drag.x)*.65;
+    move(drag.input,drag.start+(e.clientY-drag.y)*(root?.24:-.42));
+  };
+  film.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null;};
+
+  const ctx=film.getContext("2d"), plot=strip.getContext("2d");
+  const plate=document.createElement("canvas"),back=plate.getContext("2d");
+  let key="",W,Ht;
+  function fit(canvas,x){
+    const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio,2);
+    if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){
+      canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);
+    }
+    x.setTransform(r,0,0,r,0,0);
+    return [w,h];
+  }
+  function line(x,pts,color,width){
+    x.beginPath();
+    for(const [a,b] of pts)x.lineTo(a,b);
+    x.strokeStyle=color;x.lineWidth=width;x.lineCap=x.lineJoin="round";x.stroke();
+  }
+  function spline(pts){
+    const out=[];
+    for(let i=0;i<pts.length-1;i++){
+      for(let j=0;j<20;j++){
+        out.push(R3D.catmull(pts[Math.max(0,i-1)],pts[i],pts[i+1],pts[Math.min(pts.length-1,i+2)],j/20));
+      }
+    }
+    return out.concat([pts.at(-1)]);
+  }
+  // AP overview. The extra distal portion accommodates the J tip beyond
+  // the shaft even when both controls read full travel.
+  const path=spline([[132,458,0],[154,370,0],[185,297,0],[210,202,0],[237,119,0],
+    [272,93,0],[333,81,0],[373,110,0],[400,148,0],[396,195,0],[398,255,0]]);
+  function background(){
+    const id=[film.width,film.height,root,angle].join("/");
+    if(id===key)return;
+    key=id;
+    plate.width=film.width;plate.height=film.height;
+    const r=plate.width/W;
+    back.setTransform(r,0,0,r,0,0);
+    const s=root?Math.max(W/700,Ht/490):Math.min(W/610,Ht/505);
+    const g=back.createRadialGradient(W/2,Ht*.46,0,W/2,Ht*.46,Math.max(W*.63,Ht*.74));
+    g.addColorStop(0,"#c0c8cc");g.addColorStop(.58,"#96a0a6");g.addColorStop(.87,"#47535c");g.addColorStop(1,"#17212b");
+    back.fillStyle=g;back.fillRect(0,0,W,Ht);
+    back.save();back.translate(W/2,Ht/2);back.scale(s,s);back.translate(-360,-250);
+    if(root){back.translate(358+angle*3,250);back.scale(1.65,1.65);back.translate(-440,-260);}
+    function bone(pts,width){
+      const p=spline(pts.map(([x,y])=>[x,y,0]));
+      line(back,p,"#eef5ff34",width);line(back,p,"#434e5d23",width*.74);
+    }
+    for(let i=-1;i<13;i++){
+      const y=25+i*40;
+      bone([[425,y],[451,y+2]],35);
+      for(const d of [-1,1]){
+        const a=149-Math.abs(4-i)*5;
+        bone([[440+d*30,y],[440+d*a*.65,y+7],[440+d*a,y+42],[440+d*a*.86,y+78],[440+d*69,y+111]],12);
+      }
+    }
+    bone([[420,102],[340,80],[257,75]],16);
+    bone([[461,102],[539,80],[621,75]],16);
+    bone([[235,116],[207,192],[178,290]],25);
+    bone([[182,306],[159,370],[129,462]],14);
+    bone([[201,309],[181,370],[150,464]],12);
+    bone([[639,116],[669,190],[698,290]],25);
+    back.restore();
+    // Cache grain and the anatomical background at the display resolution.
+    const im=back.getImageData(0,0,plate.width,plate.height);
+    let seed=5;
+    for(let i=0;i<im.data.length;i+=4){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const n=(seed>>>28)-8;
+      for(let j=0;j<3;j++)im.data[i+j]+=n;
+    }
+    back.putImageData(im,0,0);
+  }
+  function label(text,x,y,tx,ty){
+    const size=Math.max(12,12/ctx.getTransform().a*Math.min(devicePixelRatio,2));
+    ctx.font="600 "+size+"px system-ui";
+    const tw=ctx.measureText(text).width;
+    line(ctx,[[tx,ty],[x,y]],"#14242fde",1.3);
+    ctx.fillStyle="#10212ee8";ctx.beginPath();ctx.roundRect(x-7,y-size*.8,tw+14,size*1.65,5);ctx.fill();
+    ctx.fillStyle="#e1fff9";ctx.textBaseline="middle";ctx.fillText(text,x,y);
+  }
+  function device(pts,width){
+    line(ctx,pts,"#f4fcff83",width+2);line(ctx,pts,"#161d25",width);
+    line(ctx,pts,"#657079",width*.34);line(ctx,pts.slice(-4),"#080e15",width+1);
+  }
+  function access(){
+    ctx.save();ctx.translate(W/2,Ht/2);
+    const s=Math.min(W/610,Ht/505);
+    ctx.scale(s,s);ctx.translate(-360,-250);
+    if(guide){
+      line(ctx,path,"#13566455",16);line(ctx,path,"#95fff48c",11);
+      line(ctx,spline([[398,270,0],[399,157,0],[431,131,0],[465,154,0],[474,245,0],[477,420,0]]),"#2854624d",42);
+      line(ctx,[[368,106],[370,39]],"#2854624d",15);
+      line(ctx,[[432,134],[443,40]],"#2854624d",14);
+      line(ctx,[[460,145],[524,90],[597,101]],"#2854624d",14);
+      label("Radial sheath",193,423,131,455);
+      label("Brachial",254,256,199,245);
+      label("Subclavian",198,40,303,85);
+      label("Arch",502,145,435,131);
+      label("Ascending aorta",405,295,398,237);
+    }
+    function portion(tip){
+      const t=tip/100*(path.length-1),k=Math.floor(t),a=path[k],b=path[k+1]||a;
+      return path.slice(0,k+1).concat([[a[0]+(b[0]-a[0])*(t-k),a[1]+(b[1]-a[1])*(t-k)]]);
+    }
+    const p=portion(+wire.value*.91+Math.max(0,+wire.value-90)*.9),q=portion(+shaft.value*.91);
+    const [x,y]=p.at(-1),[u,v]=p.at(-4)||[130,468];
+    const a=Math.atan2(y-v,x-u);
+    for(let j=1;j<=16;j++){
+      const t=j*Math.PI/14;
+      p.push([x+7*(Math.sin(a+t)-Math.sin(a)),y+7*(Math.cos(a)-Math.cos(a+t))]);
+    }
+    line(ctx,p,"#192029",2.5);
+    if(+shaft.value)device(q,6);
+    line(ctx,[[127,476],[139,432]],"#23313d",12);line(ctx,[[127,476],[139,432]],"#8cbfce",5);
+    if(guide){
+      const [x,y]=(+wire.value===100?q:p).at(-1);
+      ctx.strokeStyle="#035c60";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,15,0,7);ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function aorta(X,Y,scale){
+    const g=geometry(),cos=Math.cos(angle*rad),sin=Math.sin(angle*rad);
+    const project=([x,y,z])=>[X+scale*(x*cos-z*sin),Y-scale*y];
+    const [ox,oy]=project(mouth);
+    const age=bolus?S.t-bolus.time:Infinity;
+    const wash=clamp((2.3-age)/.95,0,1);
+    // The projected sinus is a teaching overlay. Only contrast shows
+    // the downstream arteries, projected from the existing posed cast.
+    const rim=[[-.215,1.6],[-.215,.39],[-.23,.2],[-.29,.02],[-.27,-.11],
+      [-.17,-.16],[0,-.12],[.16,-.16],[.27,-.11],[.29,.02],[.23,.2],[.215,.39],[.215,1.6]];
+    const contour=spline(rim.map(([u,h])=>[X+scale*u,Y-scale*h,0]));
+    if(guide){
+      line(ctx,contour,"#185663ad",1.7);ctx.fillStyle="#5ce4d732";ctx.fill();
+      ctx.beginPath();ctx.arc(ox,oy,Math.max(8,scale*.06),0,Math.PI*2);
+      ctx.strokeStyle="#005760";ctx.lineWidth=2.3;ctx.stroke();
+      if(!confirmed)label("RCA ostium",Math.max(13,ox-105),oy+55,ox,oy+9);
+    }
+    if(wash>0){
+      if(bolus.selective)angiogram(project,wash,age,scale);
+      else{
+        const [x,y]=project(g.tip),r=scale*(.18+Math.min(age,1)*.52);
+        ctx.save();ctx.clip(pathFromPoints(contour));
+        const pool=ctx.createRadialGradient(x,y,0,x,y,r);
+        pool.addColorStop(0,"#0e111be6");pool.addColorStop(1,"#252b3800");
+        ctx.globalAlpha=wash;ctx.fillStyle=pool;ctx.fillRect(0,0,W,Ht);ctx.restore();
+        // A nonselective puff can briefly reveal the root silhouette even
+        // without the roadmap. It never counts as selective filling.
+        ctx.save();ctx.globalAlpha=.38*wash;
+        line(ctx,contour,"#192536",2);
+        ctx.restore();
+      }
+    }
+    const curve=[[0,1.8,0],[.015,.83,0],polar(g.yaw,g.height+.4,-.038),
+      polar(g.yaw,g.height+.21,-.076),polar(g.yaw,g.height+.12,-.05),
+      polar(g.yaw,g.height+.04,.07),polar(g.yaw,g.tip[1]+.015,.17),g.tip];
+    if(release!==null){
+      const t=S.t-release,bend=clamp((t-.35)/.48,0,1);
+      const h=g.height-.19+t*.64;
+      if(h<g.height)line(ctx,[project([0,g.height,0]),project([0,h,0])],"#192029",2);
+      for(const p of curve){p[0]*=bend;p[2]*=bend;}
+    }
+    device(spline(curve).map(project),clamp(scale*.036,4,8));
+    if(guide&&release===null){
+      const [x,y]=project(g.tip);
+      ctx.strokeStyle=contact?"#9c3700":seated?"#035c60":"#fff";
+      ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.stroke();
+    }
+  }
+  function pathFromPoints(points){
+    const path=new Path2D();
+    for(const [x,y] of points)path.lineTo(x,y);
+    path.closePath();return path;
+  }
+  function angiogram(project,wash,age,scale){
+    const origin=m.vessels.find(v=>v.id==="rcaProx"),start=new Map();
+    m.poseTree();
+    const [x,y,z]=m.toChest(origin.hp);
+    ctx.save();ctx.globalAlpha=wash;
+    for(const v of m.vessels){
+      if(v.side!=="right")continue;
+      const base=v.parent?start.get(v.parent)+v.parent.distance[v.index]:0;
+      start.set(v,base);
+      let prev;
+      for(let i=0;i<v.n;i++){
+        const d=v.distance[i],along=base+d;
+        if(along>age*5.4)break;
+        const [a,b,c]=m.toChest(v.hp.subarray(i*3,i*3+3));
+        const p=project([mouth[0]+a-x,mouth[1]+b-y,mouth[2]+c-z]);
+        if(i){
+          // Subdivide the lesion so a coarse mobile sample cannot hide it.
+          const span=d-v.distance[i-1],parts=v===origin?10:1;
+          const point=t=>[prev[0]+t*(p[0]-prev[0]),prev[1]+t*(p[1]-prev[1])];
+          for(let j=0;j<parts;j++){
+            const mid=(j+.5)/parts;
+            const t=(d-(1-mid)*span-S.site.lo)/(S.site.hi-S.site.lo);
+            const lumen=v===origin&&t>0&&t<1?1-S.sten*.01*Math.sin(t*Math.PI)**2:1;
+            const radius=v.radius[i-1]+mid*(v.radius[i]-v.radius[i-1]);
+            line(ctx,[point(j/parts),point((j+1)/parts)],"#131625",Math.max(.65,scale*radius*2*lumen));
+          }
+        }
+        prev=p;
+      }
+    }
+    ctx.restore();
+  }
+  function monitor(){
+    const [w,h]=fit(strip,plot);
+    plot.clearRect(0,0,w,h);
+    for(let i=10;i<w;i+=16)line(plot,[[i,0],[i,h]],"#192737",1);
+    for(let i=10;i<h;i+=16)line(plot,[[0,i],[w,i]],"#192737",1);
+    const color=contact?"#ffb170":"#ff8b93";
+    plot.font="600 11px system-ui";
+    plot.fillStyle=color;plot.fillText("P",9,36);
+    plot.fillStyle="#53e0ca";plot.fillText("II",9,88);
+    if(root&&release===null){
+      const r=H.rec,points=[];
+      for(let j=0;j<r.n;j++){
+        const i=(r.i-1-j+r.t.length)%r.t.length;
+        const age=S.t-r.t[i];
+        if(age>1.5)break;
+        const p=contact?72+.14*(r.pao[i]-90):r.pao[i];
+        points.push([w-8-(w-33)*age/1.5,clamp(36-(p-90)*.66,6,56)]);
+      }
+      line(plot,points,color,1.65);
+    }else{
+      plot.fillStyle="#9daebe";plot.fillText("Pressure shown after wire removal",27,36);
+    }
+    sim.trace(plot,25,w-33,S.t-1.5,S.t,t=>91-H.ecg("II",t,H.stFor("II"))*20,"#53e0ca",1.5,1);
+  }
+  function frame(dt,real){
+    elapsed+=real;
+    if(release!==null&&(state.paused||S.t-release>.85)){
+      release=null;
+      update();
+    }
+    if(feed){
+      const {input,start,end,time}=feed;
+      const t=state.paused?1:clamp((S.t-time)/.65,0,1);
+      input.value=start+(end-start)*t*t*(3-2*t);
+      if(t===1)feed=null;
+      update();
+    }
+    if(!redraw&&(!dt||elapsed<1/30))return;
+    elapsed=0;
+    setText("cathPlay",state.paused?"Play":"Pause");
+    setText("cathRate",Math.round(H.beat.hr)+" bpm");
+    [W,Ht]=fit(film,ctx);
+    if(!W||!Ht)return;
+    background();
+    ctx.drawImage(plate,0,0,W,Ht);
+    if(root)aorta(W*.49,Ht*.36,Math.min(W/2.95,Ht/2.9));
+    else access();
+    monitor();
+    if(!ecg.hidden&&(ecgVisible||redraw))drawECG();
+    redraw=false;
+  }
+  new ResizeObserver(()=>{redraw=true;}).observe(film);
+  return {mode,frame,get active(){return active;}};
+})();
+
+let last=0,held=false;
+function frame(now){
+  const real=last?Math.min(.05,(now-last)/1000):0;
+  last=now;
+  if(!held&&!document.hidden&&(visible||cutVisible||trendVisible||filmVisible||panelVisible||ecgVisible&&!ecg.hidden)){
+    const dt=state.paused?0:real*state.speed;
+    advanceCase(dt);
+    if(cath.active)cath.frame(dt,real);
+    else if(m.frame(dt,real,redraw,visible)) drawPanels();
+  }
+  requestAnimationFrame(frame);
+}
+window.__heart=H;window.__cor3d=m;
+window.__corLab={state,sim,caseState,stHistory,trend,advanceCase,drawECG,hold(on){held=on;}};
+m.draw();drawPanels();
+if(query.get("mode")==="catheter"||location.pathname.endsWith("/catheter-lab.html"))cath.mode(true);
+requestAnimationFrame(frame);
+})();
+</script>
+</body></html>

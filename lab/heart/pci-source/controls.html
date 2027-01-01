@@ -1,0 +1,22 @@
+<section id="pci" class="panel" aria-label="Stenting demonstration">
+<div class="row heading"><h2>Coronary stenting</h2><span class="tag">PCI demo</span></div>
+<div class="settings">
+<div><label class="field" for="stenWhere">Target artery</label><div class="menu"><select id="stenWhere"></select></div></div>
+<div><label class="field" for="stenIn">Initial narrowing</label><div class="menu"><select id="stenIn"><option>60%</option><option>70%</option><option selected>80%</option><option>90%</option></select></div></div>
+</div>
+<div id="steps" role="group" aria-label="Compare PCI stages">
+<button>Before</button><button>Delivery</button><button>Inflation</button><button>After</button>
+</div>
+<div id="cutaway">
+<canvas id="cut" width="960" height="360" role="img"></canvas>
+<div class="row key"><span>Artery wall</span><span>Plaque</span><span>Stent</span><span>Balloon</span></div>
+</div>
+<div id="countdown"></div>
+<div id="status"><div class="row heading"><h3 id="stageTitle" role="status"></h3><span id="remaining" hidden></span></div><div id="caption"></div></div>
+<div id="metrics" class="row">
+<div>Diameter narrowing<strong id="narrow"></strong></div>
+<div>Lumen area <span title="Compared with the normal cross-section of a circular artery">vs normal</span><strong id="area"></strong></div>
+</div>
+<div class="row nextRow"><button id="restart">Restart</button><button id="next"></button></div>
+<div id="resultRow" class="row"><label for="duration">Demo hold</label><div class="menu"><select id="duration"><option value="4">4 s</option><option value="8" selected>8 s</option><option value="12">12 s</option></select></div><label for="result">Residual narrowing</label><div class="menu"><select id="result"><option selected>10%</option><option>20%</option><option>30%</option></select></div></div>
+</section>

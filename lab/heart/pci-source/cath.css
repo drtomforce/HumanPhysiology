@@ -1,0 +1,68 @@
+#cathModes,#projections{display:flex;padding:3px;border-radius:10px;background:#0b121b;border:1px solid var(--edge)}
+#cathModes button,#projections button{font-size:14px;min-height:32px;padding:5px 13px;color:#b9c9d8;border-radius:7px}
+#cathModes button[aria-pressed=true],#projections button[aria-pressed=true],#roadmap[aria-pressed=true]{color:var(--mint);background:#173439}
+body:not(.catheter) :is(#cathViewer,#cathPanel,#cathHelp),body.catheter main.wrap>:not(#cathViewer,#cathPanel,#analysis),
+body.catheter #save,body.catheter #help>:not(form,#cathHelp){display:none!important}
+#cathViewer{display:flex;align-self:stretch;overflow:hidden;flex-direction:column;background:#101823}
+.filmBar{padding:11px 15px;gap:12px}
+.filmBar strong{margin-right:auto;font-size:15px}
+#projections button{font-size:12px;padding:5px 10px}
+#projections:has(:disabled){display:none}
+#roadmap,#cathPlay,#manipulate button:not(.cathPrimary){border:1px solid #354658;background:#1a2634}
+#roadmap[aria-pressed=true]{border-color:#408981}
+#dragHint{margin:auto;color:#b3c3d2;font-size:13px;text-align:center}
+#cathRate{color:var(--mint);white-space:nowrap;font-variant-numeric:tabular-nums}
+#screen{flex:1;position:relative;min-height:435px;overflow:hidden;background:#080e14}
+#fluoro{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+#fluoro:active{cursor:grabbing}
+#screen span{position:absolute;background:#08121bd6;border-radius:5px;padding:5px 9px;left:15px;font:12px/1.35 monospace;pointer-events:none}
+#filmTag{top:14px;color:#d9e7f2}
+#screen #filmStatus{bottom:14px;left:auto;right:14px;color:var(--mint)}
+#cathPanel{padding:20px 22px;display:grid;gap:16px}
+#cathPanel .row{justify-content:space-between;gap:9px}
+#cathSteps{display:flex;list-style:none;padding:0;margin:0;gap:5px;color:var(--muted);font-size:13px}
+#cathSteps li{flex:1;text-align:center;padding-top:7px;border-top:3px solid #334455}
+#cathSteps li.past{border-color:#347e79}
+#cathSteps [aria-current=step]{border-color:var(--mint);color:var(--mint)}
+#instruction{min-height:99px;color:#c4d2e0;line-height:1.55}
+#instruction h3{margin:0 0 4px;color:#fff;font-size:16px}
+#cathPanel output,#waveLabel{color:#8fcbff;font-size:13px;text-align:right}
+#cathPanel input[type=range]{width:100%;margin:5px 0 12px;min-width:0;height:28px;accent-color:var(--mint)}
+#cathPanel .adjust{margin:5px 0 13px}
+#cathPanel .adjust input{margin:0}
+#cathPanel .adjust button{width:57px;flex-shrink:0;padding:4px;font-size:13px}
+#cathPanel [data-turn]{font-size:21px!important}
+#cathPanel .cathPrimary{background:var(--mint);color:#082122;font-weight:650;width:100%;min-height:42px}
+#cathPanel .cathPrimary:enabled:hover{background:#83f5df}
+#cathPanel .cathActions button{flex:1;min-height:42px;padding:8px}
+#cathPanel button:disabled{opacity:.42;cursor:default}
+#cathMonitor{border-top:1px solid var(--edge);padding-top:14px}
+#pressureStrip{display:block;width:100%;height:112px;background:#0a121b;margin-top:9px;border-radius:8px}
+#cathPanel small{color:var(--muted);font-size:12px}
+#cathPanel.contact :is(#waveLabel,#cathTitle),.contact #screen #filmStatus{color:#ffb170}
+@media(max-width:950px){
+  header .slash,header h1{display:none}
+  #cathPanel{gap:12px;padding:15px}
+  #screen{min-height:clamp(280px,44svh,440px)}
+  .filmBar{padding:8px 10px;gap:6px}
+  .filmBar strong{font-size:13px}
+  #projections button,#roadmap,#cathPlay{padding:5px 7px;font-size:12px}
+  #dragHint,#cathRate,#screen span{font-size:11px}
+  #instruction{min-height:0}
+}
+@media(max-width:520px){
+  header .wrap{gap:6px}
+  #cathModes button{font-size:13px;padding:4px 8px}
+  body.catheter main.wrap{margin-top:9px;gap:9px}
+  #cathPanel h2{font-size:16px}
+  #cathPanel .adjust{margin-bottom:7px}
+  #cathPanel .cathActions button{font-size:13px}
+  #cathPanel{gap:10px}
+  #cathNote{font-size:13px}
+  #screen span{left:10px}
+}
+@media(max-width:370px){
+  #cathModes button{font-size:12px;padding-inline:6px}
+  .filmBar:has(#projections :enabled) strong{display:none}
+  #roadmap{margin-left:auto}
+}

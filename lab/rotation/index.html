@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the new rendering · 3D physiology lab</title><link rel="stylesheet" href="../shared/style.css">
+<h1>Try the new rendering</h1>
+<p id="status">The organ pages with the new way of drawing the 3D figures. Nothing here changes the site.</p>
+<ul id="list"></ul>
+<p>A mark at the bottom of the page shows that you are in the trial, and the quality a turning figure is drawn in: <b>full</b>, <b>medium</b> or <b>low</b>. Reloading, or following a link, takes you to the live site. Come back here to start again.</p>
+<script type="module">
+// Nothing is copied: the live page is fetched, patched here by candidate.mjs, and shown at its own address.
+import {candidate,pages} from "./candidate.mjs";
+const names={throat:"Throat",skin:"Skin",muscles:"Muscles",pancreas:"Pancreas",spleen:"Spleen",ears:"Ears",eyes:"Eyes",gut:"Gut"};
+const status=document.getElementById("status"), here=location.href.split(/[?#]/)[0];
+const name=new URLSearchParams(location.search).get("page");
+document.getElementById("list").innerHTML=pages.map(p=>`<li><a href="?page=${p}">${names[p]}</a> · <a href="../../organs/${p}.html">live</a></li>`).join("");
+if(pages.includes(name)) try{
+  status.textContent="Loading…";
+  const url=new URL("../../organs/"+name+".html",here).href, reply=await fetch(url);
+  if(!reply.ok) throw Error("The page did not load ("+reply.status+")");
+  const mark=`<div style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:99999;padding:5px 12px;border-radius:99px;background:#222;color:#fff;font:13px system-ui;white-space:nowrap">New rendering <b id="trialQuality"></b> · <a style="color:#9cf" href="${here}">All pages</a> · <a style="color:#9cf" href="${url}?live">Live</a></div>`;
+  const html=candidate(name,await reply.text())
+    .replace("cam.detail=detail;",'cam.detail=detail;\n      if(detail) document.getElementById("trialQuality").textContent=["","full","medium","low"][detail];')
+    .replace(/<body[^>]*>/,tag=>tag+mark);
+  history.replaceState(null,"",url);   // so that links and shared files resolve as on the live page
+  document.open(); document.write(html); document.close();
+}catch(error){
+  // The patch refuses a page that has changed where it edits.
+  status.textContent="This page can't be shown in the trial now: "+error.message;
+}
+</script>
+</html>

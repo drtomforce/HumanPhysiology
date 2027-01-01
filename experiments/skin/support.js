@@ -7,7 +7,7 @@ const examples={hollow:[0,4,4],fold:[4,0,3],jaw:[4,4,0],all:[1,1,1]};
 const legends={
 skin:"Both faces have the same lighting, pigment and expression. Change one setting on B and follow the contour from the lower eyelid to the jaw.",
 fat:"Gold marks the superficial cheek fat. The darker amber opening shows a deeper fat compartment. Adjust deep cheek fat and compare its extent.",
-tissue:"The pale strands represent connective tissue attachments. Adjust soft tissue support to see how the position of the overlying cheek changes relative to these anchors.",
+tissue:"The pale strands are fibres that anchor the cheek. Adjust soft tissue support to see how the cheek moves against these anchors.",
 bone:"Ivory marks the bony support of the midface. Turn to Oblique and adjust bone projection. The model holds the lower jaw bone fixed."
 };
 const {sin,cos,abs,exp,min,max}=Math;
@@ -102,7 +102,7 @@ const match=Object.keys(examples).find(key=>examples[key].every((v,i)=>v===state
 for(const b of document.querySelectorAll("[data-support]")) b.setAttribute("aria-pressed",b.dataset.support===match);
 const notes=[];
 if(state.fat<4) notes.push("Less deep fat leaves a hollow below the eye.");
-if(state.bone<4) notes.push("Less forward projection beside the nose changes the slope into the nasolabial fold.");
+if(state.bone<4) notes.push("Less forward projection beside the nose changes the slope into the nose-to-mouth fold.");
 if(state.tissue<4) notes.push("The cheek sits lower and the jawline looks fuller beside the chin.");
 by("Finding").textContent=notes.length?"In sample B, "+notes.join(" ").replace(/^./,c=>c.toLowerCase()):"The two faces match. Change just one setting to see its effect.";
 right.update();

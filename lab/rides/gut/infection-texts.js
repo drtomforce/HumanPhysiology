@@ -1,0 +1,8 @@
+Object.assign(STOPS, {
+  thinned: ["A thinned-out colon", "Antibiotics can’t tell harmful bacteria from helpful ones. Many residents are gone, and with them much of the colon’s resistance to newcomers. The risk of C. difficile infection is highest during the course and in the month after it."],
+  feast: ["A feast for the newcomer", "Sugars and amino acids that the residents would have eaten are left over, and C. difficile uses them. The bacteria that changed bile acids and made natural antibiotics have gone too. Nothing holds it back."],
+  toxins: ["Toxins get into the lining", "C. difficile harms you with toxins A and B, and strains that make neither can live in the gut without causing illness. The toxins enter the lining cells and switch off proteins that keep the cell’s skeleton in order. The cells round up, the seals between them fail, and the wall starts to leak."],
+  neutrophils: ["Neutrophils pour in", "Damaged cells send out chemical alarms that call neutrophils from the blood. The colon becomes inflamed (colitis), and fluid leaks into it: watery diarrhoea, cramps and fever. In bad cases yellowish patches called pseudomembranes cover the wall."],
+  treated: ["Treated, but spores remain", "Vancomycin or fidaxomicin kills the active bacteria. Spores survive, and the community is still thin, so they can wake and start again. In about one person in four the infection comes back."],
+  return: ["The residents return", "In a faecal microbiota transplant, bacteria from the stool of a healthy, carefully screened donor are put into the gut. They rebuild the community, and resistance returns. It is used for infections that keep coming back, not for a first one."],
+});

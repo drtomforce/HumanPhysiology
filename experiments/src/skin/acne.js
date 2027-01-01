@@ -9,12 +9,12 @@
   let squeeze=0;
   const options={
     clear:["Clear follicle","Oil travels past the hair and spreads over the skin. A visible opening is normal.",9,"#a36649","#c58861","#e2a883"],
-    closed:["Whitehead","A closed comedone has a covered plug. The overlying skin forms a small pale or skin-coloured bump.",38,"none","#fff0d6","#edb08b"],
-    open:["Blackhead","An open comedone exposes the top of a plug. Pigment and oxidation contribute to the dark tip. It is not dirt.",27,"#4e3028","#c48b66","#dc9c7d"],
-    inflamed:["Inflamed papule","Swelling around the follicle raises the surface. Its colour may look red, violet or darker than nearby skin.",60,"none","#ef9782","#d65348"]
+    closed:["Whitehead","The pore is plugged, and skin covers the plug. It forms a small pale or skin-coloured bump. Its other name is a closed comedone.",38,"none","#fff0d6","#edb08b"],
+    open:["Blackhead","The pore is plugged, and the top of the plug meets the air. Pigment and contact with air darken the tip. It is not dirt. Its other name is an open comedone.",27,"#4e3028","#c48b66","#dc9c7d"],
+    inflamed:["Inflamed spot","Swelling around the follicle raises the surface. Its colour may look red, violet or darker than nearby skin.",60,"none","#ef9782","#d65348"]
   };
   const labels={
-    gland:"The lobules on the right make sebum. Follow the gold droplets along the short duct into the side of the hair follicle.",
+    gland:"The gold pouches on the right make oil, called sebum. Follow the gold droplets along the short duct into the side of the hair follicle.",
     hair:"The dark shaft grows from the bulb at the base. The hair and the oil gland share one opening in the skin.",
     pore:"This pore is the opening of a hair follicle. Compare the surface above a covered plug with the exposed tip of a blackhead.",
     plug:"Shed cells and oil can collect in the upper follicle. A plug restricts the route by which sebum reaches the surface."

@@ -16,6 +16,8 @@
        A change to the code sends it back to "unchecked"; look at its git diff to see whether a
        physiological number or rule changed.
        Names listed under ledger.ignore[<page>] (drawing, layout, UI, helpers) are left out.
+   Page "experiments" is the Go deeper notes of the Hands-on experiments, one item each, keyed
+   "note:<skin|brain|larynx>/<experiment>" and read from experiments/src/ (fact-check/notes.mjs).
 
      node fact-check/scan.mjs                     summary: new / changed / removed since the ledger, and counts
      node fact-check/scan.mjs --update            write new and changed items into the ledger as "unchecked"
@@ -58,7 +60,8 @@
      node fact-check/scan.mjs --check-quotes      for every look-up linked to a paper in Europe PMC, PubMed or PMC: is its
                                                   quote in that paper's text, and is it the paper its source id names?
      node fact-check/scan.mjs --check-links       fetch every look-up link in the selection and report dead ones
-         [--max-age <days>]                       (only links not checked in the last 30 days; results in
+         [--max-age <days>]                       (links not checked in the last 30 days, or broken
+                                                  when last checked; results in
                                                   fact-check/links.json)
      node fact-check/scan.mjs --recheck-stats     re-check and verification results by page, batch, method, checker
      node fact-check/scan.mjs --sources           each source with how many rows looked it up or recalled it,
@@ -78,9 +81,10 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, appendFileSync } 
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { useEnvProxy, whyFailed } from "./net.mjs";
+import { useEnvProxy, probeLinks, linkDue } from "./net.mjs";
 import { checkQuote, citeDoi, paperFromUrl } from "./epmc.mjs";
 import { checkPageQuote } from "./pages.mjs";
+import { experimentNotes } from "./notes.mjs";
 /* a look-up's quote against what its link shows: a paper (Europe PMC, PubMed, PMC) or an open textbook page */
 const checkLookup = async (url, quote, id) => (await checkQuote(url, quote, paperIds(id))) ?? (await checkPageQuote(url, quote, sources[id] || {}));
 
@@ -162,23 +166,12 @@ function die(msg){ console.error(msg); process.exit(2); }
 
 /* ---------- links: a look-up citation must carry a link that works for a verifier ---------- */
 const links = existsSync(LINKS) ? JSON.parse(readFileSync(LINKS, "utf8")) : {};
-async function probe(url){
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
-  try {
-    const res = await fetch(url, { redirect: "follow", signal: ctl.signal, headers: { "user-agent": "Mozilla/5.0 (compatible; fact-check link checker)", accept: "text/html,application/pdf,*/*" } });
-    res.body?.cancel?.();
-    /* 401 / 403 / 429: the server answered but wants a login or blocks robots; a person can still follow it */
-    const state = res.ok ? "ok" : [401, 402, 403, 429].includes(res.status) ? "login" : "broken";
-    return { state, code: res.status, final: res.url !== url ? res.url : undefined };
-  } catch (e){ return { code: 0, ...(await whyFailed(url, e)) }; } /* "blocked": the proxy won't let this environment reach the host */
-  finally { clearTimeout(timer); }
-}
 async function probeAll(urls){
-  const out = {};
-  for (let i = 0; i < urls.length; i += 6) await Promise.all(urls.slice(i, i + 6).map(async u => {
-    out[u] = { ...(await probe(u)), checked: new Date().toISOString().slice(0, 10) };
+  const out = await probeLinks(urls), checked = new Date().toISOString().slice(0, 10);
+  for (const u of urls){
+    out[u].checked = checked;
     if (out[u].state !== "blocked") links[u] = out[u]; /* not recorded: still due for a check from an environment that allows the host */
-  }));
+  }
   writeFileSync(LINKS, JSON.stringify(Object.fromEntries(Object.entries(links).sort()), null, 1) + "\n");
   return out;
 }
@@ -223,7 +216,9 @@ function pageFiles(){
   const files = [{ id: "body", path: join(root, "index.html") }, ...organs.map(f => ({ id: f.replace(/\.html$/, ""), path: join(root, "organs", f) })),
     ...explore.map(f => ({ id: f.replace(/\.html$/, ""), path: join(root, "explore", f) })),
     /* the shared ORGAN ENGINE JS, once (it is synced into every organ page): phase vitals, schedule, rhythm */
-    { id: "engine", path: join(root, "organs", "_template.html"), engine: true }];
+    { id: "engine", path: join(root, "organs", "_template.html"), engine: true },
+    /* the Go deeper notes of the Hands-on experiments */
+    { id: "experiments", path: join(root, "experiments"), notes: true }];
   const seen = new Set();
   for (const { id, path } of files){ if (seen.has(id)) die(`two pages have the id "${id}" (${path.slice(root.length + 1)}): rename one`); seen.add(id); }
   return files;
@@ -376,12 +371,15 @@ if (existsSync(RECHECKS)) for (const l of readFileSync(RECHECKS, "utf8").split("
 const report = [];
 let dirty = false, unchecked = 0, marked = 0, narrowed = 0, viaFixed = 0;
 
-for (const { id: page, path, engine } of pageFiles()){
+for (const { id: page, path, engine, notes } of pageFiles()){
   if (!selected(page)) continue;
-  const html = readFileSync(path, "utf8");
   const items = new Map();
-  if (!engine) jsonItems(html, items, page);
-  codeItems(html, new Set(ledger.ignore[page] || []), items, engine);
+  if (notes) for (const [key, text] of Object.entries(experimentNotes(root))) items.set(key, text);
+  else {
+    const html = readFileSync(path, "utf8");
+    if (!engine) jsonItems(html, items, page);
+    codeItems(html, new Set(ledger.ignore[page] || []), items, engine);
+  }
 
   const rows = ledger.pages[page] || {};
   const fresh = [], changed = [], removed = Object.keys(rows).filter(k => !items.has(k));
@@ -536,10 +534,11 @@ const SECTION_LABELS = {
   "organ-content:rhythms": "Rhythms", "organ-content:stages": "Sleep stages", "organ-content:strokes": "Strokes",
   "organ-content:dx": "Diagnosis", "organ-content:hp": "H. pylori", "organ-content:msgs": "Messages",
   "organ-content:nacOpts": "Paracetamol antidote", "organ-content:ab": "Acid–base", "organ-content:adh": "ADH",
-  "organ-content:cycle": "Cross-bridge cycle", "organ-content:fibres": "Fibre types", "organ-content:adapt": "Training table",
+  "organ-content:cycle": "Cross-bridge cycle", "note:brain": "Cognition", "note:larynx": "Voice", "organ-content:fibres": "Fibre types", "organ-content:adapt": "Training table",
 };
 const sectionOf = key => {
   const i = key.indexOf(":"), block = key.slice(0, i), first = key.slice(i + 1).split(".")[0];
+  if (block === "note") return `note:${first.split("/")[0]}`;
   if (/^(const|mod|fn)$/.test(block)) return "code";
   if (block.endsWith("-glossary")) return "glossary";
   if (block === "organ-meta" || block === "body-hours") return block;
@@ -585,7 +584,8 @@ function refsList(){
 const SECTION_ORDER = ["organ-meta", "code", "glossary"];   /* these go last, in this order; the rest keep first-seen order */
 function statusJs(){
   const pageName = {};
-  for (const { id, path, engine } of pageFiles()){
+  for (const { id, path, engine, notes } of pageFiles()){
+    if (notes){ pageName[id] = "Hands-on experiments: Go deeper"; continue; }
     if (engine){ pageName[id] = "Shared organ engine"; continue; }
     if (id === "body"){ pageName[id] = "Body view (main page)"; continue; }
     const m = readFileSync(path, "utf8").match(/<script type="application\/json" id="organ-meta">([\s\S]*?)<\/script>/);
@@ -677,10 +677,12 @@ if (flag("--check-quotes")){
   for (const [page, rows] of Object.entries(ledger.pages)) if (selected(page)) for (const [key, row] of Object.entries(rows))
     for (const c of row.src || []) if (typeof c === "object" && keyed(key) && rowOk(row)) todo.push({ page, key, c });
   let checked = 0, other = 0;
-  const bad = [], unchecked = [], loose = [];
+  const bad = [], unchecked = [], loose = [], unreached = [];
   for (const t of todo){
     const r = await checkLookup(t.c.url, t.c.quote, t.c.id);
     if (!r){ other++; continue; }
+    /* the service didn't answer: that says nothing about the quote (--mark refuses it, so a new quote is always checked) */
+    if (r.state === "error"){ unreached.push(`${t.page} ${t.key} (${t.c.id}): ${r.why}`); continue; }
     checked++;
     const why = quoteProblem(r);
     /* not verbatim (case or punctuation only) is a warning here: the passage is there; --mark refuses it for new quotes */
@@ -688,10 +690,11 @@ if (flag("--check-quotes")){
     else if (why) bad.push(`${t.page} ${t.key} (${t.c.id}:${t.c.at}): ${why}\n      quote: ${JSON.stringify(t.c.quote)}\n      url:   ${t.c.url}`);
     else if (r.state === "unchecked") unchecked.push(`${t.page} ${t.key} (${t.c.id}): ${r.why}`);
   }
-  console.log(`Quotes: ${todo.length} look-up citation(s) in the selection; ${checked} link to a paper (Europe PMC, PubMed, PMC) or an open textbook page (OpenStax, Klabunde, Neuroscience Online) and were checked, ${other} link elsewhere. ${bad.length} problem(s).`);
+  console.log(`Quotes: ${todo.length} look-up citation(s) in the selection; ${checked} link to a paper (Europe PMC, PubMed, PMC) or an open textbook page (OpenStax, Klabunde, Neuroscience Online) and were checked, ${other} link elsewhere${unreached.length ? `, ${unreached.length} NOT CHECKED (no answer from the site)` : ""}. ${bad.length} problem(s).`);
   if (bad.length) console.log("\n" + bad.join("\n\n"));
   if (loose.length) console.log(`\n${loose.length} quote(s) differ from the source only in case, spacing or punctuation (re-cite with the source's wording when the row is next checked):\n  ` + loose.join("\n  "));
   if (unchecked.length) console.log(`\n${unchecked.length} couldn't be checked (closed full text, or a robot check):\n  ` + unchecked.join("\n  "));
+  if (unreached.length) console.log(`\n${unreached.length} not checked, because the site didn't answer; run --check-quotes again later:\n  ` + unreached.join("\n  "));
   process.exit(bad.length ? 1 : 0);
 }
 
@@ -700,7 +703,7 @@ if (flag("--check-links")){
   const maxAge = Number(one("--max-age") ?? 30), uses = {};
   for (const [page, rows] of Object.entries(ledger.pages)) if (selected(page)) for (const [key, row] of Object.entries(rows))
     for (const c of row.src || []) if (typeof c === "object" && keyed(key) && rowOk(row)) (uses[c.url] ||= []).push(`${page} ${key} (${c.id})`);
-  const due = Object.keys(uses).filter(u => !(links[u] && days(links[u].checked, today) < maxAge));
+  const due = Object.keys(uses).filter(u => linkDue(links[u], links[u] && days(links[u].checked, today), maxAge));
   const res = await probeAll(due);
   const bad = Object.entries(uses).filter(([u]) => (res[u] || links[u])?.state === "broken");
   const blocked = due.filter(u => res[u]?.state === "blocked");

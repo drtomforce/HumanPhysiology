@@ -217,7 +217,7 @@
   const strength=by("Strength");
   function describe(){
     const brow=state.part==="brow";
-    by("Action").textContent=(brow?"Frontalis lifts the eyebrows. Skin above the brows gathers into horizontal forehead lines.":"Orbicularis oculi narrows the eyelid opening. Lines can fan out from the outer corner of the eye. These are called crow’s feet.")+(state.muscle?" Red bands mark the active muscle.":"");
+    by("Action").textContent=(brow?"A muscle in the forehead, frontalis, lifts the eyebrows. Skin above the brows gathers into horizontal forehead lines.":"A ring of muscle around the eye, orbicularis oculi, narrows the opening. Lines can fan out from the outer corner of the eye. These are called crow’s feet.")+(state.muscle?" Red bands mark the active muscle.":"");
     by("Guide").textContent=state.muscle?"Hide the muscle to see the creases in the overlying skin.":state.lines?"Choose Relax. The muscle stops pulling, but some grooves remain. These are called static lines.":"Choose Relax. In this example the folds disappear when movement stops. These are called dynamic lines.";
     by("Muscle").setAttribute("aria-pressed",state.muscle);
     by("Muscle").textContent=state.muscle?"Hide muscle":"Show muscle";

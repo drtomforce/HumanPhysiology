@@ -24,7 +24,7 @@ task.innerHTML=`
 <input id="nightHour" type="range" min="18" max="30.5" step=".5" value="27">
 <div class="ends"><span>18:00</span><span>06:30</span></div>
 <div class="scale">Sleep pressure <strong id="pressureValue"></strong><meter id="loadS"></meter></div>
-<small>Sleep pressure is one contributor to fatigue. The percentage is a model scale. It cannot measure concentration, exhaustion or readiness to drive.</small>`;
+<small>Sleep pressure, the need for sleep, is one cause of fatigue. The percentage is a model scale. It cannot tell you how tired you are or whether you can drive.</small>`;
 const wake=18.2, sleep=4.2;
 const a=Math.exp(-16.5/wake), b=Math.exp(-7.5/sleep);
 const evening=(1-a)/(1-a*b);
@@ -40,8 +40,8 @@ $("#pressureValue").textContent=Math.round(100*pressure(hours,awake))+"%";
 const asleep=!awake&&hours>=23&&hours<30.5;
 viewer.network(asleep?["hypothalamus","thalamus"]:["hypothalamus","stem","pfc"]);
 result.textContent=hours<23?"Both schedules start alike. Sleep pressure builds during waking. The body clock can still help you feel alert this evening.":awake?
-"Staying awake lets sleep pressure keep rising. Lack of sleep can make prefrontal tasks such as holding a plan in mind harder. Compare the same hour after sleep.":
-"Sleep lets pressure fall. The hypothalamus helps regulate sleep and waking. An earlier break from work and a night of sleep are different forms of recovery.";
+"Staying awake lets sleep pressure keep rising. Lack of sleep can make it harder to hold a plan in mind, a job of the prefrontal cortex. Compare the same hour after sleep.":
+"Sleep lets pressure fall. The hypothalamus helps control when you sleep and wake. A break from work helps in another way. It does not replace sleep.";
 }
 alternatives("#nightChoices",id=>{awake=id==="stayUp";refresh()});
 $("#nightHour").oninput=refresh;

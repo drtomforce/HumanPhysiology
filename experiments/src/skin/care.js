@@ -175,21 +175,23 @@
       const k=transmission();
       state.a=t;state.b=t*k;
       left.set("bare");right.set("filter");
-      card("A","Bare skin","100%","Burning UV transmitted");
-      card("B","SPF "+spf.value+" · "+coverage.value+"% covered",(100*k).toFixed(1)+"%","Mean transmission");
+      card("A","Bare skin","100%","Burning UV let through");
+      card("B","SPF "+spf.value+" · "+coverage.value+"% covered",(100*k).toFixed(1)+"%","Average let through");
       by("Guide").textContent="Purple rays show UV arriving. Teal marks the sunscreen film.";
       by("Result").textContent="Over "+t+" minutes at constant UV, the average burning dose equals "+(t*k).toFixed(1)+" minutes on bare skin. Each missed spot still gets the full dose. This cannot tell you how long to stay in the sun.";
-      by("Mechanism").textContent="UV filters absorb or scatter light at the surface. Choose Above and reduce coverage to see why a gap matters. The drawing marks where rays meet the film. Some UV still passes through.";
-      by("Evidence").textContent="SPF is a standardised measure of protection against sunburn. It does not specify UVA protection. Look for broad-spectrum protection. Reapply after swimming, sweating or towelling.";
+      by("Mechanism").textContent="The filters in a sunscreen absorb or scatter UV at the surface. Choose Above and reduce coverage to see why a gap matters. The drawing marks where rays meet the film. Some UV still passes through.";
+      by("Evidence").textContent="SPF is measured in a standard test of sunburn. It does not tell you about UVA, the rays that reach deeper. Look for “broad spectrum” on the label. Reapply after swimming, sweating or towelling.";
+      by("More").innerHTML="Share let through = (1 − c) + c / SPF, where c is the share of skin covered. With SPF 50 and c = 0.8 that is 0.2 + 0.016, or 21.6%. The gap makes up nearly all of it. SPF also depends on the amount used, and thinner layers protect less (<a href='https://doi.org/10.1111/j.1600-0781.2009.00408.x'>Schalka 2009</a>).";
       by("Math").textContent="The model assumes labelled performance on covered skin at the SPF test thickness of 2 mg/cm². The average fraction transmitted is the uncovered fraction plus the covered fraction divided by SPF. The film stays constant. Real applications can be thinner, uneven or worn away.";
     }else if(binding){
       left.set("less");right.set("more");state.a=state.b=null;
       card("A","Less water binding","Less retained","Inside the cells");
       card("B","More water binding","More retained","Inside the cells");
       by("Guide").textContent="Blue dots represent water held inside the flattened outer cells.";
-      by("Result").textContent="Compare the blue dots inside the cells with the gold lipid sheets between them. The lipid pattern stays the same here.";
-      by("Mechanism").textContent="As filaggrin breaks down, it supplies amino acids that form part of the skin’s natural moisturising factor. These substances hold water inside corneocytes and help the outer layer stay supple.";
-      by("Evidence").textContent="This is a physiological mechanism. The diagram does not measure product performance or show how much water a particular ingredient adds.";
+      by("Result").textContent="Compare the blue dots inside the cells with the gold layers of fat between them. The fat stays the same here.";
+      by("Mechanism").textContent="A protein in the outer skin breaks down into small molecules that hold water inside the flat outer cells. This is the skin’s own moisturiser. It helps the outer layer stay supple.";
+      by("Evidence").textContent="This is how skin itself works. The picture does not show how well a product works or how much water an ingredient adds.";
+      by("More").innerHTML="The protein is filaggrin. Its breakdown supplies amino acids for the natural moisturising factor inside the corneocytes. About 9% of people of European origin carry one of two variants that switch the gene off, and these strongly raise the risk of eczema (<a href='https://doi.org/10.1038/ng1767'>Palmer 2006</a>).";
       by("Math").textContent="This view holds the lipid barrier constant. Dot counts have no numerical scale. Water content and the rate at which water escapes are different measurements.";
     }else{
       const b=condition.value;
@@ -197,10 +199,11 @@
       state.a=TEWL.eczema*t/60;state.b=TEWL[b]*t/60;
       card("A","Eczema without emollient",TEWL.eczema+" g/m²/h",state.a.toFixed(1)+" g/m² lost");
       card("B",names[b],TEWL[b]+" g/m²/h",state.b.toFixed(1)+" g/m² lost");
-      by("Guide").textContent="Blue dots show escaping water. Gold seams show lipids between cells.";
+      by("Guide").textContent="Blue dots show escaping water. Gold seams show the fats between cells.";
       by("Result").textContent="Over "+t+" minutes, the "+(b==="healthy"?"intact barrier":"emollient example")+" loses "+(state.a-state.b).toFixed(1)+" g/m² less water than the untreated eczema example. Both rates are held constant.";
-      by("Mechanism").textContent="Ceramides, cholesterol and free fatty acids form sheets between the outer cells. Eczema can disrupt these sheets. An emollient can help restore the barrier and slow water loss.";
-      by("Evidence").textContent="The rates come from the site’s forearm model. They illustrate a mechanism and cannot predict a particular cream’s effect. A 2022 Cochrane review found that routine emollient use in healthy babies probably does not prevent eczema. Two later trials reported fewer cases, so the question is still open.";
+      by("Mechanism").textContent="Layers of fat seal the spaces between the outer cells. Eczema can damage this seal. A plain moisturiser, called an emollient, can help restore it, so less water escapes.";
+      by("Evidence").textContent="The rates come from this site’s model of forearm skin. They cannot predict what a particular cream does. A large review in 2022 found that using emollients on healthy babies probably does not prevent eczema. Two later trials found fewer cases, so the question is still open.";
+      by("More").innerHTML="The seal is made of sheets of ceramides, cholesterol and free fatty acids. The type matters too. In a computer simulation, membranes with ceramide NP let through almost half as much water as those with ceramide NS, which is associated with an impaired barrier (<a href='https://doi.org/10.1021/acs.molpharmaceut.5c00580'>Reuter 2025</a>). Water loss = rate × time, so 16 g/m²/h for 90 minutes is 24 g/m².";
       by("Math").textContent="Transepidermal water loss is measured in grams per square metre per hour. Multiply the rate by elapsed hours. This excludes sweat. The clock starts with each barrier already in the state shown and does not model treatment onset.";
     }
     dirty=true;

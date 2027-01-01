@@ -47,6 +47,7 @@ The scope is defined by pattern, not by a list of today's pages, so new pages an
 3. **Organ-page models**: the parameters of each "how it works" simulation (the page's constants and functions), the `alter.scenarios` values and `look` lines (JSON; does the figure really do what the line says?), and the healthy references passed to `OrganPage.delta()`.
 4. **Text drawn outside the JSON**: hero stats, fact pins, figure labels and the part-inspector text.
 5. **`README.md`**: each new page adds a row of claims to the organ table.
+6. **The Hands-on experiments**: their Go deeper notes, as ledger page `experiments`. The rest of their text is checked by hand, in [`experiments/FACTS.md`](experiments/FACTS.md).
 
 ## Keeping up with nightly builds
 
@@ -69,6 +70,7 @@ A committed file, `fact-check/ledger.json`, holds one row per checkable item, gr
   - `const:<NAME>` also for a numeric `UPPERCASE` constant (`const HB = 150, N_HILL = 2.7;`), one item per statement, keyed by its first name;
   - `fn:<name>` for a top-level function, declared or as an arrow function in a lowercase `const` (`const makeLung = () => { … }`), which catches the organ models and the numbers inside drawing code. Code between two declarations that is not itself one (an `App.registerTopic({ … })` call, say) goes with the declaration before it.
   When a code item changes, look at its `git diff` to see whether a physiological number or rule changed.
+- **Note keys**: page `experiments` holds the Go deeper notes of the Hands-on experiments, one item each, as `note:<skin|brain|larynx>/<experiment>` (`note:brain/stress`). `fact-check/notes.mjs` reads them from `experiments/src/`, and stops the scan if one is missing. The rest of the experiments' text isn't scanned: its record is [`experiments/FACTS.md`](experiments/FACTS.md).
 - **Ignore list**: `ledger.ignore[<page>]` names the constants, modules and functions that are only drawing, layout or UI. The scan leaves them out. Add a name there when a new page brings one.
 - **Status** is one of `unchecked`, `ok`, `fixed`, `n/a` (no factual claim: a button label, an id) or `issue #<n>`.
 - **Sources** record what the check was made against, and **how**: see [Looked up or from memory](#looked-up-or-from-memory).
@@ -96,8 +98,8 @@ A small Node script, `fact-check/scan.mjs`, keeps the ledger up to date. Like `t
 - `--sample <n>` prints `n` approved items picked at random for a re-check, with their text, sources and note (see [Random re-checks](#random-re-checks)). `--seed <s>` (default: today's date) makes the pick repeatable; `--min-age <days>` (default 60) skips items checked or re-checked more recently.
 - `--recheck`, with `--mark` and `--key`, records the result of a re-check: it sets `rechecked`, keeps the original `checked` date when the item passes, and appends the outcome to `fact-check/rechecks.jsonl`.
 - `--verify-sample <n> --by <verifier>` prints `n` look-up citations picked at random for [independent verification](#independent-verification), leaving out any the verifier made. `--verify <result> --page <page> --key <key> --cite <id> --by <verifier>` records the result.
-- `--check-links` fetches every look-up link in the selection that hasn't been checked in the last 30 days (`--max-age <days>`) and lists dead ones with the rows that use them. It exits non-zero if any are dead. Results are kept in `fact-check/links.json`.
-- `--check-quotes` checks every look-up linked to a paper in Europe PMC, PubMed or PMC, or to an open textbook page (OpenStax, Klabunde, Neuroscience Online): is the quote in that text, and is it the paper or site the source id names (see [Links](#links))? It exits non-zero on a missing quote or a wrong paper or source; a quote that differs only in case or punctuation is listed as a warning.
+- `--check-links` fetches every look-up link in the selection that hasn't been checked in the last 30 days (`--max-age <days>`) or was broken last time, tries one that gives no answer or a server error twice, and lists dead ones with the rows that use them. It exits non-zero if any are dead. Results are kept in `fact-check/links.json`.
+- `--check-quotes` checks every look-up linked to a paper in Europe PMC, PubMed or PMC, or to an open textbook page (OpenStax, Klabunde, Neuroscience Online): is the quote in that text, and is it the paper or site the source id names (see [Links](#links))? It exits non-zero on a missing quote or a wrong paper or source; a quote that differs only in case or punctuation is listed as a warning. When the site doesn't answer, the quote is counted as **not checked**, not as missing, and doesn't fail the check: run it again later. (`--mark` still refuses a new quote it couldn't check.)
 - `--uncite <id> --by <who> --note "<why>"`, with `--key`, `--keys-from <file>` (one key per line) or `--prefix`, takes a **recalled** source off rows it doesn't bear on (see [Cite what supports the row](#looked-up-or-from-memory)). It is a provenance fix, not a re-check: status, `checked` and `by` stay, the row's note says who removed what and why, and every removal goes into `fact-check/narrowed.jsonl`. It never removes a look-up citation, and never leaves an approved row citing nothing; `via` becomes `lookup` if only looked-up sources remain.
 - `--recheck-stats` prints re-check failure rates by page, approval batch and method, and verification failure rates by checker, page and result.
 - `--sources` lists each source with the number of rows that looked it up and that recalled it, its `access`, guidelines due for review, sources with no `access` recorded, unknown ids, and approved or filed rows that cite nothing (`--full` lists them). The summary table counts approved rows per page by `lookup`, `memory` and `via?` (unknown).
@@ -395,7 +397,8 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8t ✅ | Lifespan page (`explore/lifespan.html`) | 1,000 | 2026-12-27 | #169, #170 |
 | 8u ✅ | High blood pressure page (`explore/hypertension.html`) | 536 | 2026-12-25 | #171, #172 |
 | 8v ✅ | Obesity page (`explore/obesity.html`) | 685 | 2026-12-22 | |
-| 8w | The *what to watch* line of every scenario (the `look` rows on the 26 organ and explore pages) — next: all pages, starting with the heart | 0 of 339 | | |
+| 8w ✅ | The *what to watch* line of every scenario (the `look` rows on the 26 organ and explore pages) | 339 | 2026-12-31 | |
+| 8x ✅ | Go deeper notes of the Hands-on experiments (`experiments/`; the rest of their text is in `experiments/FACTS.md`) | 35 | 2026-12-31 | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-12-15 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 
@@ -403,9 +406,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,900 re-checked, 63 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-30 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,455 verified, 504 failed, 675 partial | 2026-12-30 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,201 citations removed | 2026-12-29 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,910 re-checked, 63 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-31 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,469 verified, 505 failed, 685 partial | 2026-12-31 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,232 citations removed | 2026-12-31 |
 
 ## First steps
 

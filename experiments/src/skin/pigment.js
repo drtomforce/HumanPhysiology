@@ -3,10 +3,10 @@
   const node=by("Cut"),ctx=node.getContext("2d"),cam={yaw:-18,pitch:24,spin:false};
   const state={kind:"mark",tone:2,phase:0},motion=matchMedia("(prefers-reduced-motion: reduce)");
   const cases={
-    base:["Baseline","The branching cells make melanin even without a recent tan. Brown granules gather above the purple nuclei of nearby skin cells."],
-    sun:["Delayed tanning","After UV exposure, damaged skin cells can signal melanocytes to make more pigment. This response takes days and varies between people. Gold flashes mark UV stopped by a pigment cap. Pink ones mark UV that got past."],
+    base:["Baseline","The branching cells make a brown pigment, melanin, even without a recent tan. Brown granules gather above the purple nuclei of nearby skin cells."],
+    sun:["Delayed tanning","After UV, damaged skin cells can tell the pigment cells to make more pigment. This response takes days and varies between people. Gold flashes mark UV stopped by a pigment cap. Pink ones mark UV that got past."],
     melasma:["Melasma","Brown patches often appear on both cheeks or the forehead. Sunlight can worsen melasma. Hormonal changes, including pregnancy, can also play a role."],
-    mark:["A mark after acne","Inflammation can stimulate extra melanin production where a spot healed. The remaining flat mark is called post-inflammatory hyperpigmentation. It can fade gradually."]
+    mark:["A mark after acne","Inflammation can make the pigment cells produce more where a spot healed. The flat mark it leaves can fade gradually. Its full name is post-inflammatory hyperpigmentation."]
   };
   const tones=["#f6d5bd","#eab18a","#c9875f","#985938","#663824","#472518"];
   // Seconds left of a flash of UV, and of extra pigment from one tapped cell.

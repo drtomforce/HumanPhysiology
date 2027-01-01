@@ -382,3 +382,6 @@ main:has(#simple:checked):not(:has(#quest.active)){
 #motion{gap:6px;padding-inline:8px}
 #speed{font-size:12px;max-width:102px}
 }
+main>.deeper{grid-column:1/-1;margin:0;padding:0 4px 12px}
+.deeper p{font-size:15px;line-height:1.6;max-width:74ch;margin:8px 0}
+main:has(#quest.active)>.deeper{display:none}

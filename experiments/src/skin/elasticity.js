@@ -7,7 +7,7 @@
   const cases={
     firm:["Greater resistance","Less resistance","Apply the same pull. Compare the height of the folds before release.","The same pull produces a smaller fold here.","This sample lifts further. Both recover the same fraction of their lift at each step.","The two samples differ in resistance. Their recovery rates match."],
     age:["Younger adult","Older adult","Start at the same height and release. Which fold stays raised longer?","More continuous collagen bundles are shown in this sample.","Fewer collagen bundles and slower recoil illustrate one possible pattern of ageing.","The older sample settles more slowly in this example. Age alone cannot predict how firm skin will feel."],
-    uv:["Less lifetime UV","More lifetime UV","Compare two samples of the same age at equal lift. Look for changes in the fibre network.","The teal elastic fibres form a more regular network.","Chronic sun exposure can fragment collagen and leave tangled elastic material.","Abnormal elastic material can accumulate in sun-damaged skin. More visible material does not imply better recoil."]
+    uv:["Less lifetime UV","More lifetime UV","Compare two samples of the same age at equal lift. Look for changes in the fibre network.","The teal elastic fibres form a more regular network.","Years of sun can break up collagen and leave tangled elastic material.","Abnormal elastic material can build up in sun-damaged skin. More of it does not mean better recoil."]
   };
   let dirty=true;
   // Fast and slow components model a relative recovery, with exact endpoints.

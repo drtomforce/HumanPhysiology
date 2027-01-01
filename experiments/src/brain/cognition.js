@@ -47,8 +47,8 @@ function emotion(){
       "They might need help planning a meeting. You could ask what to prepare.":
       "You notice a racing heart and feel an urge to avoid the conversation.";
     result.textContent=review?
-      "Considering another explanation engages prefrontal control. It can dampen amygdala responses. The situation is still uncertain, and the feeling may persist.":
-      "A cue associated with threat can engage the amygdala. Through the hypothalamus it can help prepare the body for action. That response cannot tell you what your colleague meant.";
+      "Looking for another explanation uses the prefrontal cortex, which helps you steer your thoughts. It can calm the response of the amygdala. The situation is still uncertain, and the feeling may persist.":
+      "Something that feels like a threat can activate the amygdala. Through the hypothalamus, it helps prepare the body for action. That response cannot tell you what your colleague meant.";
   }
   $("#alarm").onclick=()=>compare(false);
   $("#review").onclick=()=>compare(true);
@@ -69,7 +69,7 @@ function reward(){
     viewer.show(["vta","striatum"]);
     $("#value").textContent=input.value;
     $("#bar").style.width="0";
-    result.textContent="The ventral tegmental area sends dopamine to reward circuits. Some dopamine neurons signal a difference between the outcome and the prediction. What if the prize matches your prediction?";
+    result.textContent="A small area in the brainstem, the ventral tegmental area, sends dopamine to reward circuits. Some of its nerve cells signal the difference between what you got and what you expected. What if the prize matches your prediction?";
   }
   input.oninput=prepare;
   for(const button of task.querySelectorAll("[data-prize]")){
@@ -204,8 +204,22 @@ function loadExperiment(){
   $("canvas").setAttribute("aria-label","Rotate the "+(micro?"synapse":"brain")+" with arrow keys or drag");
   $("#view").setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
   viewer.reset(view);
+  $("#deeper").open=false;
+  $("#deeper div").innerHTML="";
   start();
 }
+// The notes are a file of their own, fetched when a reader first opens one.
+const deeper=$("#deeper");
+deeper.ontoggle=()=>{
+  if(!deeper.open) return;
+  const fill=()=>{$("#deeper div").innerHTML=DEEPER[$("#experimentMenu").value]};
+  if(window.DEEPER) return fill();
+  const file=document.createElement("script");
+  file.src="deeper.js";
+  file.onload=fill;
+  file.onerror=()=>{$("#deeper div").textContent="This note could not be loaded. Close it and try again."};
+  document.head.append(file);
+};
 window.addEventListener("hashchange",loadExperiment);
 $("#reset").onclick=loadExperiment;
 loadExperiment();

@@ -5,11 +5,13 @@
      alongside "body" and "engine"
    - explore/questions.html (the questions hub, whose questions are copied from the pages) is not one
    - the explore pages' rows are in fact-check/ledger.json and in step with the pages (nothing new, changed or
-     removed), and each has its ledger.ignore list of drawing and UI names */
+     removed), and each has its ledger.ignore list of drawing and UI names
+   - "experiments" has one row for the Go deeper note of every experiment that ends in one, in step with the notes */
 import { readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { experimentNotes } from "../fact-check/notes.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let failed = 0;
@@ -38,6 +40,16 @@ for (const id of explore){
   check(fresh === 0 && changed === 0 && removed === 0, `${id}: ledger in step with the page`, { fresh, changed, removed });
   check(Array.isArray(ledger.ignore[id]) && ledger.ignore[id].length > 0, `${id}: has a ledger.ignore list`);
 }
+
+/* counted apart from the reader in notes.mjs: a page or script that gets a note must get a row */
+const src = join(root, "experiments", "src"), read = f => readFileSync(join(src, f), "utf8"), notes = Object.keys(experimentNotes(root));
+const skin = readdirSync(join(src, "skin")).filter(f => f.endsWith(".html") && read(`skin/${f}`).includes("Go deeper")).length;
+const brain = readdirSync(join(src, "brain")).filter(f => f.endsWith(".js")).flatMap(f => [...new Set([...read(`brain/${f}`).matchAll(/^(\w+):`<p>/gm)].map(m => m[1]))]).length;
+for (const [group, n] of [["skin", skin], ["brain", brain], ["larynx", 4]])
+  check(n > 0 && notes.filter(k => k.startsWith(`note:${group}/`)).length === n, `experiments: a note for each of the ${n} ${group} experiments`, notes);
+const e = rows.experiments || [];
+check(e[0] === notes.length && Object.keys(ledger.pages.experiments || {}).length === notes.length, `experiments: ${notes.length} rows, all in the ledger`, e[0]);
+check(e[10] === 0 && e[11] === 0 && e[12] === 0, "experiments: ledger in step with the notes", e.slice(10));
 
 console.log(failed ? `\n${failed} failed` : "\nall passed");
 process.exit(failed ? 1 : 0);

@@ -1,5 +1,5 @@
 /* The bar of an experiment, and its talk with the page that shows it in a frame. The page passes its wishes in the frame's name:
-   { experiment: 1, page: "skin", still }. The experiment answers with { experiment: "ready" | "close" } and
+   { experiment: 1, page: "skin", still, level }. The experiment answers with { experiment: "ready" | "close" } and
    { experiment: "goto", section }. Opened on its own, an experiment links back to its organ instead. Loaded before the models. */
 (() => {
   let ask = null; try { const o = JSON.parse(window.name); if (o && o.experiment === 1 && parent !== window) ask = o; } catch(e){}
@@ -25,8 +25,12 @@
     }
     document.querySelector("h1").insertAdjacentHTML("afterend", `<p class="exp-set">Starts with your settings from the ${organ} page.</p>`);
   };
-  addEventListener("load", match); addEventListener("hashchange", () => setTimeout(match));
-  addEventListener("click", e => { if (/reset$/i.test(e.target.id)) document.querySelector(".exp-set")?.remove(); });
+  /* Go deeper is open from the start for a reader at College or PhD / MD, until they close it */
+  let deep = /college|phd/.test(ask.level);
+  const deepen = () => { for (const d of document.querySelectorAll(".deeper")) d.open = deep; }, start = () => { match(); deepen(); };
+  addEventListener("toggle", e => { if (e.target.matches?.(".deeper")) deep = e.target.open; }, true);
+  addEventListener("load", start); addEventListener("hashchange", () => setTimeout(start));
+  addEventListener("click", e => { if (/reset$/i.test(e.target.id)){ document.querySelector(".exp-set")?.remove(); deepen(); } });
   const close = document.createElement("button"); close.type = "button"; close.className = "exp-close"; close.setAttribute("aria-label", "Close");
   close.innerHTML = `<svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
   close.onclick = () => tell({ experiment: "close" }); bar.append(close);

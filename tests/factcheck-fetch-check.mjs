@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Offline check of fact-check/epmc.mjs, the text handling behind fact-check/fetch.mjs (no network):
+/* Offline check of fact-check/epmc.mjs, the text handling and quote check behind fact-check/fetch.mjs (no network):
      node tests/factcheck-fetch-check.mjs
    - fullTextUnits: JATS full text → paragraphs named by section path and number, figure and table captions
      by label, table rows; references, front matter and funding left out; entities and inline tags handled
@@ -8,11 +8,16 @@
      differ (with the source's own wording); nothing for an excerpt that isn't there
    - agrees: a record matches its cite when the cite drops the subtitle, and not when it is another paper
    - paperFromUrl: which paper (and which text) a Europe PMC, PubMed or PMC link points to; null for other links
+   - checkQuote with a stand-in Europe PMC: a true quote found, a false one missing; while the full-text service is down
+     no quote is called missing and the next papers aren't retried; a paper with no full text is "unchecked"
    - pages.mjs: open textbook pages as units (headings, entities, inline tags), quotes across a line break, and a
      link filed under the wrong source refused before anything is fetched */
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+const cache = process.env.FACT_CHECK_CACHE = mkdtempSync(join(tmpdir(), "fetch-check-"));   /* never the real cache */
 const lib = await import(pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), "..", "fact-check", "epmc.mjs")).href);
 const { fullTextUnits, abstractUnits, locate, agrees, canon, citeDoi, paperFromUrl } = lib;
 let failed = 0;
@@ -95,6 +100,30 @@ check(ws?.state === "wrong-source", "an OpenStax link filed under Klabunde: wron
 const wb = await pg.checkPageQuote("https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels", "any quote here", { home: "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction" });
 check(wb?.state === "wrong-source", "another OpenStax book than the source's: wrong source", wb);
 check((await pg.checkPageQuote("https://www.frontiersin.org/articles/x", "any quote here", {})) === null, "a site this doesn't read: no check (the link rule alone)");
+
+/* checkQuote against a stand-in Europe PMC: which papers' full text answers 500 */
+let broken = () => false, asked = [];
+const real = { fetch: globalThis.fetch, setTimeout: globalThis.setTimeout, now: Date.now };
+globalThis.setTimeout = (f, ms, ...a) => real.setTimeout(f, 0, ...a);   /* no waiting between retries */
+globalThis.fetch = async url => {
+  const u = decodeURIComponent(String(url)), full = u.match(/(PMC\d+)\/fullTextXML$/)?.[1], id = u.match(/PMCID:(PMC\d+)/)?.[1];
+  if (full){ asked.push(full); return broken(full) ? new Response("down", { status: 500 }) : new Response(xml); }
+  if (id) return Response.json({ resultList: { result: [{ pmcid: id, title: "T", isOpenAccess: "Y", inEPMC: "Y", abstractText: "An abstract sentence." }] } });
+  return Response.json({ message: {} });
+};
+const ask = (id, quote) => lib.checkQuote(lib.fullTextUrl(id), quote, {}), TRUE = "Forearm flow & core temperature", FALSE = "a sentence nobody wrote";
+let q = await ask("PMC901", TRUE); check(q.state === "ok", "service up: a true quote is found in the full text", q);
+q = await ask("PMC901", FALSE); check(q.state === "missing", "service up: a false quote is missing", q);
+broken = id => id === "PMC902";
+q = await ask("PMC902", TRUE); check(q.state === "unchecked", "500 for one paper only: it has no full text, so the quote is unchecked, not missing", q);
+broken = () => true;
+q = await ask("PMC903", TRUE); check(q.state === "error" && /not answering/.test(q.why), "500 for every paper: the service is down, not the quote missing", q);
+q = await ask("PMC903", "An abstract sentence."); check(q.state === "ok", "service down: a quote from the abstract still passes", q);
+asked = []; q = await ask("PMC904", TRUE); check(q.state === "error" && asked.length === 0, "service down: the next paper fails at once, with no retries", asked);
+broken = () => false; Date.now = () => real.now() + 6 * 60000;
+q = await ask("PMC904", TRUE); check(q.state === "ok", "a few minutes later it is asked again", q);
+Object.assign(globalThis, { fetch: real.fetch, setTimeout: real.setTimeout }); Date.now = real.now;
+rmSync(cache, { recursive: true, force: true });
 
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll checks passed");
 process.exit(failed ? 1 : 0);

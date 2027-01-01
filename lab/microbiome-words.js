@@ -1,5 +1,6 @@
 // The stops of War of the microbiome at the four reading levels, word for word from microbiome-ride-script.md, in the form
 // the organ pages keep their texts in (sections.<section>.<id>). For organs/gut.html when the rides are promoted.
+// Each text is a row of the fact-check ledger: after changing one, run node fact-check/scan.mjs --update, and check its row again.
 const MICROBIOME_WORDS = {
  "spore": {
   "name": "A spore in the stomach",
@@ -13,7 +14,7 @@ const MICROBIOME_WORDS = {
   "ms": "Your body squirts bile into the small intestine to help digest fat. For the spore, bile is an alarm clock: it tells it that it has reached a gut. It wakes up and climbs out of its coat.",
   "hs": "Bile salts, helped by the amino acid glycine, tell the spore that it is inside a gut. It germinates: it takes up water, sheds its coat and becomes an active bacterium that can feed and divide.",
   "college": "Cholate derivatives such as taurocholate, a primary bile salt, act together with glycine as co-germinants. In mice, spores could germinate in the contents of the small intestine both with and without antibiotics, so waking up is not where a healthy gut wins.",
-  "phd": "The co-germinants were identified in vitro (Sorg and Sonenshein, 2008). In mice, spores germinated within 6 hours, and ex vivo work pointed to the small intestine as the site; caecal contents blocked germination unless antibiotics had been given (Koenigsknecht et al., 2015). Other authors place germination in the colon, and the site in humans has not been shown directly."
+  "phd": "The co-germinants were identified in vitro (Sorg and Sonenshein, 2008). In mice, spores germinated within 6 hours, and ex vivo work pointed to the small intestine as the site; in caecal contents they did not germinate (Koenigsknecht et al., 2015). In another study, antibiotics lifted that block (Theriot et al., 2014). Other authors place germination in the colon, and the site in humans has not been shown directly."
  },
  "crowd": {
   "name": "Into the crowd",

@@ -14,6 +14,17 @@ The root is a schematic sinus with a single target. The model tests the tip agai
 
 Before extending to other routes or catheter shapes, compare the modeled projections, engagement cues and waveform changes with reviewed angiograms and catheter pressure recordings. The device mechanics and contrast timing have no clinical calibration.
 
+## Comparing images and tracking contrast
+
+Choose a case before the first injection. The examples pair eGFR values of 90 and 30 mL/min/1.73 m² with exercise targets of 100 and 40 mL respectively. The pairings are arbitrary teaching choices. **There is no calculation of a safe contrast volume, kidney injury risk or patient dose.**
+
+- **Puff** spends 2 mL on a short view of the root or proximal vessel. **Cine** spends 6 mL on a longer acquisition. Both add to the total even when contrast misses the opening. The target is a prompt for review. Cancelling an injection leaves the totals unchanged.
+- Choose **Last image** to hold a representative still at the original projection. Choose **Live view** to return. The ECG continues during review. The case log keeps smaller stills so you can compare an earlier image with the latest one. Review consumes no contrast or simulated radiation.
+- Choose **Angiography** in the stent exercise. This view assumes an engaged catheter for the selected coronary tree. Compare **Before** with **Delivery** in the same projection. Watch the guidewire and marker bands while the contrast clears. Injection is disabled during the simulated inflation. In **After**, acquire another run and open **Case log** to compare the lumen. The saved frame retains the geometry at acquisition. A new stage or projection clears the live contrast.
+- **Retry**, navigation between exercises, target changes and **Restart** preserve the case totals. Header **Reset** or reloading the page clears them. The case is held locally in memory.
+
+The fluoroscopy timer follows the visible live X-ray view on the simulation clock, excluding pauses, image review, open dialogs and cine acquisition. The air kerma illustration assumes 0.2 mGy per fluoroscopy second and 4 mGy per cine run. It does not account for equipment settings, patient size, geometry, overlapping fields or automatic exposure control. The illustration shows why time and acquisition count convey different information. The example constants, puff reach and contrast washout need clinical review.
+
 ## The first teaching question
 
 **Why can opening a short narrowing change flow through an entire tree, and why might the ECG lag behind?** The prototype follows a single uncomplicated example of balloon-expandable coronary stenting. The tree shows *where* the intervention acts. A magnified longitudinal section shows *what* changes at that site.
@@ -66,7 +77,9 @@ The ECG uses the original reversible ischaemia signal and its illustrative 2.5 s
 
 ## Verification and reproducibility
 
-The offline prototype uses the existing coronary viewer as its source. It changes no published page. In `pci-source`, run `python3 build.py` to recreate the single HTML file and run `node check.cjs` and `node cath-check.cjs` for the browser checks where Playwright and Chromium are available. The test serves the document from memory with external requests blocked.
+The offline prototype uses the existing coronary viewer as its source. It changes no published page. In `pci-source`, run `python3 build.py` to recreate the single HTML file and run `node check.cjs`, `node cath-check.cjs` and `node exposure-check.cjs` for the browser checks where Playwright and Chromium are available. The test serves the document from memory with external requests blocked.
+
+The exposure checks cover both injection types, unsuccessful engagement, case totals across handoff and retries, pressure and inflation lockouts, cancellation at the target, image review, simulated exposure during live imaging and the nine treatment targets.
 
 The catheter checks cover constrained wire travel, release, projection changes, missed engagement, wall contact, deep seating, contrast washout and the handoff to stenting. They exercise desktop, 390 and 320 pixel layouts.
 

@@ -8,16 +8,18 @@ const cath=(()=>{
   const stops=[0,5,21,41,53,68,85,94];
   const locationAt=p=>names[stops.findLastIndex(n=>p>=n)];
   let active=false,root=false,guide=true,angle=35,confirmed=false,bolus=null,drag=null;
+  let angio=false,holding=false,viewKey="";
   let elapsed=0,contact=false,seated=false,feed=null,release=null;
   const setText=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text;};
   const pressed=(b,yes)=>b.setAttribute("aria-pressed",yes);
   function reset(){
-    root=confirmed=false;guide=true;angle=35;bolus=drag=feed=release=null;
+    holding=root=confirmed=false;guide=true;angle=35;bolus=drag=feed=release=null;
     wire.value=shaft.value=0;depth.value=26;turn.value=-82;
     update();
   }
   function mode(on){
     active=on;
+    filmMode(false);
     document.body.classList.toggle("catheter",on);
     pressed($("openCath"),on);pressed($("openPCI"),!on);
     if(on){
@@ -26,9 +28,6 @@ const cath=(()=>{
       $("stenIn").value="80%";
       showStage(0,true);
       reset();
-    }else{
-      m.node.__fit();fitECG();
-      redraw=true;
     }
   }
   $("openCath").onclick=()=>{if(!active)mode(true);};
@@ -36,7 +35,7 @@ const cath=(()=>{
   $("retry").onclick=reset;
   $("cathPlay").onclick=()=>play(state.paused);
   $("roadmap").onclick=()=>{guide=!guide;update();};
-  for(const button of angles)button.onclick=()=>{angle=+button.dataset.angle;update();};
+  for(const button of angles)button.onclick=()=>{angle=+button.dataset.angle;bolus=null;refreshView();};
 
   // In the root, shaft travel lowers the tip and lets the curve reach
   // radially. The opening is a small patch on the right anterior sinus.
@@ -65,7 +64,6 @@ const cath=(()=>{
       li.setAttribute("aria-current",i===step?"step":"false");
     }
     $("introduce").hidden=root;$("manipulate").hidden=!root;
-    for(const b of angles){b.disabled=!root;pressed(b,root?angle===+b.dataset.angle:+b.dataset.angle===0);}
     pressed($("roadmap"),guide);
     setText("fieldName",root?"Aortic root":"Right radial access");
     setText("filmTag",root?"SIM  /  "+angles.find(b=>+b.dataset.angle===angle).textContent+"  ·  ROOT":"SIM  /  AP  ·  ACCESS");
@@ -106,24 +104,22 @@ const cath=(()=>{
         status="Damped pressure · contrast locked";
       }else if(confirmed){
         title="Selective RCA filling";
-        note="Contrast outlines the right coronary artery and its branches. Replay in another projection or continue to the proximal RCA lesion.";
+        note="Contrast entered the right coronary artery. Review Last image without injecting again, acquire another projection or continue to stenting.";
         status="RCA confirmed";
       }else if(seated&&guide){
         title="Check the catheter position";
-        note="The tip is at the opening and pressure remains pulsatile. Test contrast to see which vessels fill.";
+        note="Pressure remains pulsatile. Try a short puff to check the opening, or use cine to see the full tree.";
         status="Tip at RCA opening";
       }else{
         title=bolus&&!bolus.selective?"Contrast stays in the root":"Find the RCA opening";
-        note=guide?"Move the tip to the level of the ring and rotate the curve to face it. Change projection to check apparent overlap.":"Use another projection and test contrast to locate the opening. Turn on Roadmap for alignment cues.";
+        note=guide?"Move the tip to the level of the ring and rotate the curve to face it. Change projection to check apparent overlap.":"Try another projection or a small puff to locate the opening. Turn on Roadmap for alignment cues.";
         status="Searching · aortic root";
       }
     }
     setText("cathTitle",title);setText("cathNote",note);setText("filmStatus",status);
     $("cathPanel").classList.toggle("contact",contact);
-    $("cathViewer").classList.toggle("contact",contact);
-    $("manipulate").inert=release!==null;
-    $("inject").disabled=contact||release!==null;$("toPCI").disabled=!confirmed;
-    setText("inject",contact?"Locked":confirmed?"Replay contrast":"Test contrast");
+    $("toPCI").disabled=!confirmed;
+    imagingControls();
     setText("waveLabel",!root||release!==null?"Wire in place":contact?"Damped":"Pulsatile");
     redraw=true;
   }
@@ -152,14 +148,79 @@ const cath=(()=>{
       update();
     }
   };
-  $("inject").onclick=()=>{
-    if(!root||contact||release!==null)return;
-    bolus={time:S.t-(state.paused?1.1:0),selective:seated};
-    confirmed=seated;
-    update();
-    // Keep the short contrast run visible when using controls below a phone viewport.
-    if(film.getBoundingClientRect().top<0)$("cathViewer").scrollIntoView({block:"start"});
+  function filmMode(on){
+    angio=on;holding=false;bolus=drag=null;viewKey="";
+    document.body.classList.toggle("angio",on);
+    pressed($("showFilm"),on);
+    setText("showFilm",on?"3D arteries":"Angiography");
+    if(on)syncStage();
+    else if(!active){m.node.__fit();fitECG();}
+    redraw=true;
+  }
+  $("showFilm").onclick=()=>filmMode(!angio);
+  const projection=()=>angles.find(b=>+b.dataset.angle===angle).textContent;
+  const phaseName=()=>["Before","Delivery","Inflation","After"][S.pci];
+  function syncStage(){
+    const next=[S.occl,S.pci,S.sten,S.dom,S.rhythm,S.position,S.extent,$("ramus").checked,$("sa").checked].join("/");
+    if(next===viewKey)return;
+    viewKey=next;bolus=null;redraw=true;
+    setText("fieldName",phaseName());
+    setText("dragHint",S.pci===2?"Contrast locked during inflation":"Assumed engagement · "+$("stenWhere").selectedOptions[0].textContent);
+    setText("filmStatus",S.pci===3?"Check result with contrast":S.pci===2?"Balloon inflated":S.pci===1?"Guidewire and balloon markers":"Catheter engaged");
+    imagingControls();
+  }
+  function imagingControls(){
+    const lock=holding||(active?contact||release!==null||!root:S.pci===2);
+    $("acquire").hidden=!angio&&!root;
+    $("inject").disabled=$("puff").disabled=lock;
+    $("holdImage").disabled=!exposure.last;
+    $("cathViewer").classList.toggle("held",holding);
+    $("cathViewer").classList.toggle("contact",active&&contact);
+    $("manipulate").inert=holding||release!==null;
+    $("roadmap").disabled=holding;
+    for(const b of angles){
+      b.disabled=holding||!(angio||root);
+      pressed(b,+b.dataset.angle===angle);
+    }
+    pressed($("holdImage"),holding);
+    setText("holdImage",holding?"Live view":"Last image");
+    if(holding){
+      const last=exposure.last;
+      setText("filmTag","HOLD  /  "+last.view+" · "+last.kind);
+      setText("filmStatus",last.label+" · "+last.result);
+    }else if(angio)setText("filmTag","SIM  /  "+projection()+" · "+phaseName().toUpperCase());
+  }
+  function refreshView(){
+    if(active)update();
+    else{viewKey="";syncStage();}
+  }
+  $("holdImage").onclick=()=>{
+    if(!exposure.last)return;
+    holding=!holding;drag=bolus=null;
+    refreshView();
   };
+  function inject(kind){
+    if(holding||(!active&&!angio)||(active?(!root||contact||release!==null):S.pci===2))return;
+    if(angio)syncStage();
+    const selective=angio||seated;
+    const label=active?"RCA search":$("stenWhere").selectedOptions[0].textContent+" · "+phaseName();
+    const result=selective?kind==="puff"?"Limited fill":"Selective fill":"Root only";
+    const peak=kind==="puff" ? .45 : 1.1;
+    bolus={time:S.t-(state.paused?peak:0),selective,kind};
+    if(active){confirmed=seated;update();}
+    // Store pixels at representative opacification, not a reference to the
+    // mutable artery tree. The saved frame retains its original projection.
+    renderFilm(peak);
+    const match=[S.occl,S.position,S.extent,S.dom,caseState.before,angle,kind,selective].join("/");
+    exposure.record({kind,label,view:projection(),result,match,stage:active?"Access":phaseName()},film);
+    if(angio)setText("filmStatus",kind==="puff"?"Limited fill · puff saved":S.pci===3?"Final cine saved · see Case log":"Cine saved · see Case log");
+    if(!state.paused)renderFilm(0);
+    imagingControls();
+    redraw=true;
+    if(film.getBoundingClientRect().top<0)$("cathViewer").scrollIntoView({block:"start"});
+  }
+  for(const [id,kind] of [["puff","puff"],["inject","cine"]])
+    $(id).onclick=()=>exposure.request(kind,()=>inject(kind));
   $("toPCI").onclick=()=>{
     if(!confirmed)return;
     mode(false);m.focusPart("rcaProx");detailView(true);
@@ -167,7 +228,7 @@ const cath=(()=>{
   };
   function control(){return root?depth:+wire.value===100?shaft:wire;}
   film.onkeydown=e=>{
-    if(release!==null)return;
+    if(!active||holding||release!==null)return;
     const dx={ArrowLeft:-3,ArrowRight:3}[e.key],dy={ArrowUp:-3,ArrowDown:3}[e.key];
     if(!dy&&!(root&&dx))return;
     e.preventDefault();
@@ -175,7 +236,7 @@ const cath=(()=>{
     move(input,+input.value+(dx||(root?dy:-dy)));
   };
   film.onpointerdown=e=>{
-    if(release!==null)return;
+    if(!active||holding||release!==null)return;
     const input=control();
     if(drag)return;
     drag={input,id:e.pointerId,x:e.clientX,y:e.clientY,start:+input.value,rotation:+turn.value};
@@ -218,7 +279,7 @@ const cath=(()=>{
   const path=spline([[132,458,0],[154,370,0],[185,297,0],[210,202,0],[237,119,0],
     [272,93,0],[333,81,0],[373,110,0],[400,148,0],[396,195,0],[398,255,0]]);
   function background(){
-    const id=[film.width,film.height,root,angle].join("/");
+    const id=[film.width,film.height,root||angio,angle].join("/");
     if(id===key)return;
     key=id;
     plate.width=film.width;plate.height=film.height;
@@ -229,7 +290,7 @@ const cath=(()=>{
     g.addColorStop(0,"#c0c8cc");g.addColorStop(.58,"#96a0a6");g.addColorStop(.87,"#47535c");g.addColorStop(1,"#17212b");
     back.fillStyle=g;back.fillRect(0,0,W,Ht);
     back.save();back.translate(W/2,Ht/2);back.scale(s,s);back.translate(-360,-250);
-    if(root){back.translate(358+angle*3,250);back.scale(1.65,1.65);back.translate(-440,-260);}
+    if(root||angio){back.translate(358+angle*3,250);back.scale(1.65,1.65);back.translate(-440,-260);}
     function bone(pts,width){
       const p=spline(pts.map(([x,y])=>[x,y,0]));
       line(back,p,"#eef5ff34",width);line(back,p,"#434e5d23",width*.74);
@@ -308,12 +369,11 @@ const cath=(()=>{
     ctx.restore();
   }
 
-  function aorta(X,Y,scale){
+  function aorta(X,Y,scale,age){
     const g=geometry(),cos=Math.cos(angle*rad),sin=Math.sin(angle*rad);
     const project=([x,y,z])=>[X+scale*(x*cos-z*sin),Y-scale*y];
     const [ox,oy]=project(mouth);
-    const age=bolus?S.t-bolus.time:Infinity;
-    const wash=clamp((2.3-age)/.95,0,1);
+    const wash=washout(age);
     // The projected sinus is a teaching overlay. Only contrast shows
     // the downstream arteries, projected from the existing posed cast.
     const rim=[[-.215,1.6],[-.215,.39],[-.23,.2],[-.29,.02],[-.27,-.11],
@@ -361,29 +421,99 @@ const cath=(()=>{
     for(const [x,y] of points)path.lineTo(x,y);
     path.closePath();return path;
   }
+  function washout(age){
+    if(!bolus)return 0;
+    return bolus.kind==="puff"?clamp((1.1-age)/.55,0,1)*.84:clamp((2.3-age)/.95,0,1);
+  }
+  // The stent exercise assumes a guide already seated at the ostium.
+  // Frame the selected tree by its resting bounds so the beating heart
+  // cannot cause a change in magnification or camera position.
+  let bounds=null;
+  function stentFilm(age){
+    const lesion=m.vessels.find(v=>v.id===S.occl);
+    const tree=m.vessels.filter(v=>v.side===lesion.side);
+    const origin=tree[0],cos=Math.cos(angle*rad),sin=Math.sin(angle*rad);
+    function plane(arr,i){
+      const [x,y,z]=m.toChest(arr.subarray(i*3,i*3+3));
+      return [x*cos-z*sin,-y];
+    }
+    if(bounds?.vessel!==origin||bounds.angle!==angle){
+      const pts=tree.flatMap(v=>Array.from({length:v.n},(_,i)=>plane(v.rest,i)));
+      const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+      const left=Math.min(...xs),top=Math.min(...ys);
+      bounds={vessel:origin,angle,left,top,width:Math.max(...xs)-left,height:Math.max(...ys)-top};
+    }
+    const scale=Math.min(W*.78/bounds.width,Ht*.73/bounds.height);
+    const X=W/2-scale*(bounds.left+bounds.width/2);
+    const Y=Ht*.525-scale*(bounds.top+bounds.height/2);
+    m.poseTree();
+    const position=(v,i)=>{
+      const [x,y]=plane(v.hp,i);
+      return [X+x*scale,Y+y*scale];
+    };
+    const [x,y]=position(origin,0);
+    const bend=(lesion.side==="right"?1:-1)*scale;
+    device(spline([[x+.21*bend,-5,0],[x+.22*bend,y*.46,0],[x+.24*bend,y-.1*scale,0],
+      [x+.18*bend,y-.02*scale,0],[x,y,0]]),clamp(scale*.033,3,7));
+    const wash=washout(age);
+    if(wash>0)fillTree(tree,position,lesion,wash,age,scale);
+    if(!S.pci)return;
+    const chain=[];
+    for(let v=lesion;v;v=v.parent)chain.unshift(v);
+    const wirePath=[];
+    for(const [j,v] of chain.entries()){
+      const end=chain[j+1]?.index??v.n-1;
+      for(let i=0;i<=end;i++)wirePath.push(position(v,i));
+    }
+    line(ctx,wirePath,"#191e2a",1.3);
+    const at=d=>{
+      let k=1;
+      while(k<lesion.n-1&&lesion.distance[k]<d)k++;
+      const a=position(lesion,k-1),b=position(lesion,k);
+      const t=(d-lesion.distance[k-1])/(lesion.distance[k]-lesion.distance[k-1]||1);
+      return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];
+    };
+    const segment=Array.from({length:25},(_,j)=>at(S.site.lo+j*(S.site.hi-S.site.lo)/24));
+    if(S.pci===3){
+      // The deployed mesh remains faint. Lumen assessment needs fresh contrast.
+      line(ctx,segment,"#28334244",Math.max(3,scale*lesion.radius[0]*1.6));
+    }else{
+      line(ctx,segment,"#29313eaa",Math.max(3,scale*lesion.radius[0]*(.65+S.balloon*1.35)));
+      for(const [x,y] of [segment[0],segment.at(-1)]){
+        ctx.beginPath();ctx.arc(x,y,3.2,0,2*Math.PI);
+        ctx.fillStyle="#101721";ctx.fill();ctx.strokeStyle="#f1f8fe";ctx.lineWidth=1;ctx.stroke();
+      }
+    }
+  }
   function angiogram(project,wash,age,scale){
-    const origin=m.vessels.find(v=>v.id==="rcaProx"),start=new Map();
+    const tree=m.vessels.filter(v=>v.side==="right"),origin=tree[0];
     m.poseTree();
     const [x,y,z]=m.toChest(origin.hp);
+    fillTree(tree,(v,i)=>{
+      const [a,b,c]=m.toChest(v.hp.subarray(i*3,i*3+3));
+      return project([mouth[0]+a-x,mouth[1]+b-y,mouth[2]+c-z]);
+    },origin,wash,age,scale);
+  }
+  function fillTree(tree,position,lesion,wash,age,scale){
+    const start=new Map();
+    const reach=bolus.kind==="puff"?Math.min(.95,age*3.2):age*5.4;
     ctx.save();ctx.globalAlpha=wash;
-    for(const v of m.vessels){
-      if(v.side!=="right")continue;
+    for(const v of tree){
       const base=v.parent?start.get(v.parent)+v.parent.distance[v.index]:0;
       start.set(v,base);
       let prev;
       for(let i=0;i<v.n;i++){
         const d=v.distance[i],along=base+d;
-        if(along>age*5.4)break;
-        const [a,b,c]=m.toChest(v.hp.subarray(i*3,i*3+3));
-        const p=project([mouth[0]+a-x,mouth[1]+b-y,mouth[2]+c-z]);
+        if(along>reach)break;
+        const p=position(v,i);
         if(i){
           // Subdivide the lesion so a coarse mobile sample cannot hide it.
-          const span=d-v.distance[i-1],parts=v===origin?10:1;
+          const span=d-v.distance[i-1],parts=v===lesion?10:1;
           const point=t=>[prev[0]+t*(p[0]-prev[0]),prev[1]+t*(p[1]-prev[1])];
           for(let j=0;j<parts;j++){
             const mid=(j+.5)/parts;
             const t=(d-(1-mid)*span-S.site.lo)/(S.site.hi-S.site.lo);
-            const lumen=v===origin&&t>0&&t<1?1-S.sten*.01*Math.sin(t*Math.PI)**2:1;
+            const lumen=v===lesion&&t>0&&t<1?1-S.sten*.01*Math.sin(t*Math.PI)**2:1;
             const radius=v.radius[i-1]+mid*(v.radius[i]-v.radius[i-1]);
             line(ctx,[point(j/parts),point((j+1)/parts)],"#131625",Math.max(.65,scale*radius*2*lumen));
           }
@@ -419,11 +549,15 @@ const cath=(()=>{
   }
   function frame(dt,real){
     elapsed+=real;
-    if(release!==null&&(state.paused||S.t-release>.85)){
+    if(angio){syncStage();m.step(dt,real);}
+    // Cine has its own output per acquisition. Do not double-count the
+    // acquisition window as fluoroscopy, or expose while reviewing stills.
+    if(filmVisible&&!holding&&!(bolus?.kind==="cine"&&S.t-bolus.time<2.3))exposure.advance(dt);
+    if(active&&release!==null&&(state.paused||S.t-release>.85)){
       release=null;
       update();
     }
-    if(feed){
+    if(active&&feed){
       const {input,start,end,time}=feed;
       const t=state.paused?1:clamp((S.t-time)/.65,0,1);
       input.value=start+(end-start)*t*t*(3-2*t);
@@ -434,16 +568,32 @@ const cath=(()=>{
     elapsed=0;
     setText("cathPlay",state.paused?"Play":"Pause");
     setText("cathRate",Math.round(H.beat.hr)+" bpm");
+    if(holding)drawHeld();
+    else renderFilm(bolus?S.t-bolus.time:Infinity);
+    if(angio)drawPanels();
+    else{
+      monitor();
+      if(!ecg.hidden&&(ecgVisible||redraw))drawECG();
+      redraw=false;
+    }
+  }
+  function renderFilm(age){
     [W,Ht]=fit(film,ctx);
     if(!W||!Ht)return;
     background();
     ctx.drawImage(plate,0,0,W,Ht);
-    if(root)aorta(W*.49,Ht*.36,Math.min(W/2.95,Ht/2.9));
+    if(angio)stentFilm(age);
+    else if(root)aorta(W*.49,Ht*.36,Math.min(W/2.95,Ht/2.9),age);
     else access();
-    monitor();
-    if(!ecg.hidden&&(ecgVisible||redraw))drawECG();
-    redraw=false;
+  }
+  function drawHeld(){
+    [W,Ht]=fit(film,ctx);
+    const saved=exposure.still;
+    const scale=Math.min(W/saved.width,Ht/saved.height);
+    const w=saved.width*scale,h=saved.height*scale;
+    ctx.fillStyle="#080e14";ctx.fillRect(0,0,W,Ht);
+    ctx.drawImage(saved,(W-w)/2,(Ht-h)/2,w,h);
   }
   new ResizeObserver(()=>{redraw=true;}).observe(film);
-  return {mode,frame,get active(){return active;}};
+  return {mode,frame,get active(){return active;},get imaging(){return active||angio;}};
 })();

@@ -1,0 +1,39 @@
+<section id="caseStrip" aria-label="Simulated contrast and imaging monitor">
+  <div id="quantity">
+    <div><span>Contrast</span><strong id="contrastUsed"></strong></div>
+    <div id="meter"><i></i></div>
+    <div id="contrastLeft" role="status"></div>
+  </div>
+  <div id="caseVitals">
+    <div>Fluoro<strong id="beamTime">00:00</strong></div>
+    <div>Cine runs<strong id="runs">0</strong></div>
+    <div>Sim. air kerma<strong id="kerma">0.0 mGy</strong></div>
+  </div>
+  <div id="caseTools">
+    <button id="historyBtn" aria-haspopup="dialog">Case log</button>
+    <button id="showFilm" aria-pressed="false">Angiography</button>
+    <label class="menu" id="patientMenu"><select id="patient" aria-label="Simulated patient and contrast target">
+      <option value="100">eGFR 90 · 100 mL target</option>
+      <option value="40">eGFR 30 · 40 mL target</option>
+    </select></label>
+  </div>
+</section>
+<dialog id="caseHistory" aria-labelledby="historyTitle">
+  <form method="dialog"><button data-icon="close" aria-label="Close case log"></button></form>
+  <h2 id="historyTitle">Case log</h2>
+  <p id="patientInfo"></p>
+  <div id="comparison" hidden>
+    <figure id="reference"><img alt="Selected earlier acquisition"><figcaption></figcaption></figure>
+    <figure id="latest"><img alt="Last acquisition"><figcaption></figcaption></figure>
+  </div>
+  <div id="ledger"></div>
+  <p id="caseTotal"></p>
+  <p>Every injection counts, including misses. Reviewing an image adds no contrast or X-ray exposure. Retry and stage changes keep the totals. Reset starts a new case.</p>
+  <p>All values are simulated. The two example targets are teaching choices. They cannot establish a safe volume from eGFR. Air kerma assumes 0.2 mGy per live fluoroscopy second and 4 mGy per cine run. It cannot predict patient dose or injury.</p>
+</dialog>
+<dialog id="overTarget" aria-labelledby="limitHeading">
+  <h2 id="limitHeading">Review contrast use</h2>
+  <p id="limitMessage"></p>
+  <p>The case target is illustrative. Review the saved image before deciding whether another injection adds useful information.</p>
+  <form method="dialog" class="row"><button id="cancelRun" autofocus>Cancel</button><button id="allowRun">Inject anyway</button></form>
+</dialog>

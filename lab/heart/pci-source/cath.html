@@ -12,6 +12,11 @@
     <canvas id="fluoro" tabindex="0" aria-label="Catheter view. Use the controls or arrow keys to move the active device."></canvas>
     <span id="filmTag"></span><span id="filmStatus"></span>
   </div>
+  <div id="acquire" hidden>
+    <button id="puff">Puff · 2 mL</button>
+    <button id="inject">Cine · 6 mL</button>
+    <button id="holdImage" aria-pressed="false" disabled>Last image</button>
+  </div>
   <div class="row filmBar">
     <button id="cathPlay">Pause</button>
     <span id="dragHint"></span><span id="cathRate"></span>
@@ -33,7 +38,7 @@
     <div class="row adjust"><button data-shift="-3" aria-label="Withdraw slightly">Pull</button><input id="cathDepth" type="range" min="0" max="100" value="26"><button data-shift="3" aria-label="Advance slightly">Push</button></div>
     <div class="row"><label for="cathTurn">Rotation</label><output id="turnAt" for="cathTurn"></output></div>
     <div class="row adjust"><button data-turn="-3" aria-label="Rotate left">↶</button><input id="cathTurn" type="range" min="-90" max="90" value="-82"><button data-turn="3" aria-label="Rotate right">↷</button></div>
-    <div class="row cathActions"><button id="inject">Test contrast</button><button id="toPCI" class="cathPrimary" disabled>RCA stenting →</button></div>
+    <div class="row cathActions"><button id="toPCI" class="cathPrimary" disabled>RCA stenting →</button></div>
   </div>
   <div id="cathMonitor">
     <div class="row"><strong>Tip pressure</strong><span id="waveLabel"></span></div>

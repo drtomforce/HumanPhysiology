@@ -14,7 +14,7 @@ Values are typical for a healthy adult and simplified for teaching. This is not 
 - **Real sleep stages**: five 90-minute cycles of N1, N2, N3 and REM, shown as a hypnogram above the timeline, with slow waves, spindles, darting eyes and limp limbs where they belong.
 - **Live vitals**: heart rate with a scrolling ECG (including respiratory sinus arrhythmia), stroke volume, breathing, blood glucose, core temperature, blood pressure, cardiac output, arterial and venous O₂, and the main hormones.
 - **Everyday questions** ("Why do marathon runners hit the wall?"): pick one in the side panel and the exploration or organ page that answers it opens at the right section, with its scenario on.
-- **When something goes wrong**: give the whole body an asthma attack, a heart attack, dehydration, heat stroke or a cold day (`?cond=<id>`), and compare its vital signs and body systems with the healthy body's, hour by hour.
+- **When something goes wrong**: give the whole body an asthma attack, a heart attack, a heavy bleed, dehydration, diabetic ketoacidosis, heat stroke or a cold day (`?cond=<id>`), and compare its vital signs and body systems with the healthy body's, hour by hour.
 - **Four reading levels**: Middle school, High school, College and PhD / MD, with a glossary that links terms and shows their definitions as tooltips.
 
 ### Ten body systems

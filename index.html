@@ -41,7 +41,7 @@ window.loadBodyText = (() => {
   let p = null;
   return () => p = p || new Promise((ok, no) => {
     const s = document.createElement("script"), fail = () => { p = null; s.remove(); no(new Error("static/body-text.js did not load")); };
-    s.src = "static/body-text.js?v=69e18eadf0";
+    s.src = "static/body-text.js?v=c6f62341a2";
     s.onload = () => window.BODY_TEXT ? ok(window.BODY_TEXT) : fail();
     s.onerror = fail;
     document.head.appendChild(s);
@@ -4405,7 +4405,8 @@ const STRINGS = {
   condSystems: "Switch to another body system to see what this does to it. The longer texts below describe the healthy day.",
   condTopic: name => `${name}: the picture follows it, and the text describes the healthy body.`,
   condHeld: "Held still: each hour shows the same state at that time of day, not how it starts or ends. Simplified for teaching; not medical advice.",
-  condWhy: { lungs: "See it in the lungs", heart: "See it in the heart", kidneys: "See it in the kidneys", skin: "See it in the skin" },
+  condWhy: { lungs: "See it in the lungs", heart: "See it in the heart", kidneys: "See it in the kidneys", skin: "See it in the skin",
+             blood: "See it in the blood", pancreas: "See it in the pancreas" },
   condWhyBlurb: "The organ’s own page, with this condition set and the controls to change it",
   noRun: "No run with this condition",
   runBack: "This journey needs the evening run, so the body is healthy again.",
@@ -4779,7 +4780,8 @@ function sampleKF(kf, h){
                    Returns what the derived values need: symp (added to sympathetic tone), paco2 (mmHg added),
                    aa (mmHg added to the A–a gradient), renin (added), gfr, urine, motility (factors), bed (a factor
                    for each organ's share of the flow), air (°C) and rh around the body, dry (a factor for dry heat
-                   loss), evapMax (W), muscleVO2 (mL/min added), sweatRate (L/h), goose, lymph (a factor)
+                   loss), evapMax (W), muscleVO2 (mL/min added), sweatRate (L/h), goose, lymph, urine and osm (factors
+                   on urine flow and its concentration, for an osmotic diuresis)
    The sizes are typical teaching values: in an attack, a heart attack or a heat stroke people differ widely. */
 const CONDS = [
   /* a moderate attack, as on the lungs page: PaCO₂ 34, PaO₂ ~76 mmHg, SpO₂ 95%. The rate (22/min) and the pulse (~100)
@@ -4804,6 +4806,41 @@ const CONDS = [
       o.lactate += .9; o.neutrophils += 4; o.lymphocytes *= .75; o.il6 += .35; o.adh += .25;
       o.skinTemp -= 1.5; o.skinFlow *= .5;
       return { symp: .45, paco2: -3, aa: 8, renin: .35, gfr: .85, motility: .6, sweatRate: .1, bed: { gut: .75, kidneys: .75, arms: .5 } };
+    } },
+  /* 1.5 L lost at the roadside and still bleeding nowhere: an ATLS class III haemorrhage (1.5–2 L, 30–40% of the
+     blood volume) about half an hour on, untreated, as the shock page's "bleed" gives it (mean pressure ~76 mmHg,
+     cardiac output ~3 L/min, rate ~110). The pulse pressure narrows first: the reflex raises the resistance, so the
+     diastolic falls less than the systolic. Cold, pale skin, a lactate of ~2.5 mmol/L and oliguria follow. The blood
+     left behind is still fully saturated; what falls is how much oxygen arrives, so the venous saturation drops.
+     Haemoglobin takes hours to fall as fluid moves into the circulation, and isn't a channel here. */
+  { id: "bleed", page: "blood", query: "scenario=bleed1500", sys: "circulatory", noRun: true, hour: () => null, show: ["lactate", "svo2", "urineFlow", "adrenaline"],
+    day(o){
+      o.heartRate += 38; o.strokeVol *= .40; o.sbp -= 22; o.dbp -= 10;
+      o.breathRate += 10; o.tidalVol *= 1.05; o.spo2 -= .5;
+      o.adrenaline += .6; o.cortisol += .4; o.glucagon += .25; o.insulin *= .7; o.glucose += 25;   /* +1.4 mmol/L */
+      o.lactate += 1.5; o.neutrophils += 2.5; o.lymphocytes *= .8; o.il6 += .2;
+      o.adh = .95; o.skinTemp -= 2.5; o.skinFlow *= .35; o.coreTemp -= .2 * o.awake;
+      /* the cold sweat of shock is light: ~30 mL/h, which with the cool skin keeps heat lost near heat made */
+      return { symp: .55, paco2: -8, aa: 4, renin: .55, gfr: .6, urine: .8, motility: .5, sweatRate: .03,
+               bed: { gut: .5, kidneys: .55, arms: .45 } };
+    } },
+  /* a day without insulin in type 1 diabetes, as on the pancreas page (t1dka) and the homeostasis page's stopped
+     pump: glucose ~17–23 mmol/L, ketones ~7 mmol/L, bicarbonate ~11 mmol/L and pH ~7.28 (JBDS: ketones ≥ 3.0 with
+     bicarbonate < 15 or venous pH < 7.3). Kussmaul breathing — deep rather than merely quick — blows PaCO₂ down to
+     about 24 mmHg, Winters' prediction for that bicarbonate. The sugar spilt in the urine drags water with it: about
+     3 L short by now, which is why the heart is fast and the kidneys filter less. Ketones and pH aren't channels of
+     the body; the text gives them, and the pancreas page models them. */
+  { id: "dka", page: "pancreas", query: "scenario=t1dka", sys: "endocrine", noRun: true, hour: () => null, show: ["glucose", "ve", "paco2", "urineFlow"],
+    day(o){
+      o.glucose = 230 + 1.1 * o.glucose;   /* ~18 mmol/L fasting and ~21 after a meal: the healthy day's shape, lifted and stretched, rather than a model of its own */
+      o.insulin *= .05; o.glucagon = clamp(o.glucagon + .35); o.glycogen *= .45;
+      o.breathRate += 9; o.tidalVol *= 1.7;   /* the work of breathing raises O2 uptake a little; left out, so heat made still matches heat lost */
+      o.heartRate += 22; o.strokeVol *= .68; o.sbp -= 10; o.dbp -= 4;   /* ~3 L short: output a little below normal despite the faster rate */
+      o.adh = .85; o.cortisol += .3; o.adrenaline += .25; o.lactate += .5;
+      o.neutrophils += 5; o.lymphocytes *= .85; o.il6 += .15;
+      o.skinTemp -= .4; o.skinFlow *= .85; o.sweat *= .6; o.coreTemp -= .1;   /* warm, dry skin, unlike the cold sweat of a bleed */
+      return { symp: .3, paco2: -16, renin: .35, gfr: .7, urine: 4.5, osm: .55, motility: .5,
+               bed: { gut: .7, kidneys: .8 } };
     } },
   /* about 2 L short, 3% of body weight: ADH near its maximum and urine ~1,050 mOsm/kg (the kidneys page's "dry": 1,073),
      the core ~0.15 °C warmer at rest and ~0.5 °C in the run (0.1–0.2 °C for each 1% of body mass lost) */
@@ -4979,8 +5016,9 @@ const Physio = {
        Renin rises with the sympathetic drive and low kidney flow of the run.
        voiding = the bladder emptying, a few minutes around each VOIDS hour. */
     out.gfr = 125 * (1 - .15 * (1 - out.awake)) * (1 - .25 * out.muscle) * (1 + .25 * pp) * (m.gfr ?? 1);
-    out.urineFlow = (.3 + 1.4 * (1 - out.adh)) * (1 - .25 * out.muscle);
-    out.urineOsm = 150 + 950 * out.adh;
+    /* a condition can set urine and osm: an osmotic diuresis passes more, weaker urine than its ADH alone would */
+    out.urineFlow = (.3 + 1.4 * (1 - out.adh)) * (1 - .25 * out.muscle) * (m.urine ?? 1);
+    out.urineOsm = (150 + 950 * out.adh) * (m.osm ?? 1);
     out.renin = clamp(.12 + .7 * out.muscle + .15 * out.sympathetic + (m.renin || 0));
     out.voiding = Math.max(...VOIDS.map(v => clamp(1 - Math.abs(((wrapH(h - v) + 12) % 24) - 12) / .05)));
     /* immune and lymphatic. chyle = fat-laden gut lymph, peaking ~1.5 h after

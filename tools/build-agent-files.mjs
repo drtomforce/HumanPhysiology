@@ -377,7 +377,7 @@ function llms(ps){
     "- `hour=0–24`: the time of day (10.5 is rest, 17.5 the evening run). Without it, the body opens at the visitor's own time.",
     "- `view=full` unfolds everything. `units=si|us` sets the units on screen.", "",
     "On the body (index.html), where `cond`, `topic` and `live` can be combined:", "",
-    "- `cond=asthma|infarct|dehydration|heatstroke|cold`: a condition, which changes the vital signs and body systems.",
+    "- `cond=asthma|infarct|bleed|dehydration|dka|heatstroke|cold`: a condition, which changes the vital signs and body systems.",
     "- `topic=<organ id>`: an organ's close-up.",
     "- `live=circulatory|nervous|endocrine|respiratory|digestive|urinary|immune|musculoskeletal|integumentary|reproductive`: the body system that is animated.",
     "- `ride=<kind>:<id>`: a journey through the body (ids in llms-full.txt). `sex=f|m` and `day=1–28`: the reproductive organs.", "",
